@@ -2,14 +2,13 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Play } from 'lucide-react';
-import type { GalleryImage, ResolvedProductContent } from '@/lib/content/types';
+import type { GalleryImage } from '@/lib/content/types';
 import { buildProductGallery, type GalleryVideo, type ProductGalleryMedia } from '@/lib/content/gallery';
 import ManagedProductImage from '@/components/ManagedProductImage';
 import VideoModal from '@/components/VideoModal';
 
 interface ProductGalleryProps {
   images: GalleryImage[];
-  richContent?: ResolvedProductContent['richContent'];
   selectionKey: string;
 }
 
@@ -27,20 +26,13 @@ function GalleryMedia({ item, priority, onPlay, interactive = true }: { item: Pr
     src={item.src} fallbackSrc={item.fallbackSrc} isPlaceholder={item.isPlaceholder} alt={item.alt}
     fill priority={priority} loading={priority ? undefined : 'lazy'} decoding="async" sizes="(max-width: 767px) 100vw, 650px"
   />;
-  return <div className="absolute inset-0 grid grid-rows-[minmax(0,1fr)_auto] bg-white px-3 pb-4 pt-9 sm:px-4 sm:pb-5 sm:pt-10" data-gallery-video={item.key}>
-    {/* Equal gaps around the poster center it between the counters and caption. */}
-    <div className="relative my-3 min-h-0 sm:my-4" data-gallery-poster>
-      <ManagedProductImage src={item.src} fallbackSrc={item.fallbackSrc} isPlaceholder={item.isPlaceholder}
-        alt={item.alt} fill loading="lazy" decoding="async" sizes="(max-width: 767px) 100vw, 650px" style={{ objectFit: 'contain' }} />
-      <button type="button" onClick={() => onPlay(item)} tabIndex={interactive ? 0 : -1} aria-label={`Відтворити відео: ${item.title}`}
-        className="absolute left-1/2 top-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white/60 bg-black/65 text-white shadow-lg transition-colors hover:bg-black/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5ce4ab] sm:h-16 sm:w-16">
-        <Play className="ml-1 h-6 w-6 fill-current sm:h-7 sm:w-7" aria-hidden="true" />
-      </button>
-    </div>
-    <div className="px-1 text-[#111111]" data-gallery-caption>
-      <h3 className="mb-2 text-[22px] font-semibold leading-[1.1] tracking-[-0.045em] sm:text-[26px]">{item.title}</h3>
-      <div className="inline-flex max-w-full items-center rounded-full border border-[#333333] bg-[#0a0a0a] px-3 py-1 text-[10px] font-extralight uppercase leading-4 tracking-[0.12em] text-[#5ce4ab] sm:text-[11px]">{item.subtitle}</div>
-    </div>
+  return <div className="absolute inset-0 bg-gray-100" data-gallery-video={item.key}>
+    <ManagedProductImage src={item.src} fallbackSrc={item.fallbackSrc} isPlaceholder={item.isPlaceholder}
+      alt={item.alt} fill loading="lazy" decoding="async" sizes="(max-width: 767px) 100vw, 650px" />
+    <button type="button" onClick={() => onPlay(item)} tabIndex={interactive ? 0 : -1} aria-label={`Відтворити відео: ${item.title}`}
+      className="absolute left-1/2 top-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-[#111111] shadow-lg transition-colors hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#777777] focus-visible:ring-offset-2 sm:h-16 sm:w-16">
+      <Play className="ml-1 h-6 w-6 fill-current sm:h-7 sm:w-7" aria-hidden="true" />
+    </button>
   </div>;
 }
 
@@ -54,8 +46,8 @@ function Thumbnail({ item, active, index, onClick }: { item: ProductGalleryMedia
   </button>;
 }
 
-export default function ProductGallery({ images, richContent, selectionKey }: ProductGalleryProps) {
-  const items = useMemo(() => buildProductGallery(images, richContent), [images, richContent]);
+export default function ProductGallery({ images, selectionKey }: ProductGalleryProps) {
+  const items = useMemo(() => buildProductGallery(images), [images]);
   const [active, setActive] = useState(0);
   const [mobileInteracted, setMobileInteracted] = useState(false);
   const [playingVideo, setPlayingVideo] = useState<GalleryVideo | null>(null);

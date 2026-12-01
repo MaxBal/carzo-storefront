@@ -29,7 +29,6 @@ export default function ProductPageClient({ params, content, siteFlag }: Product
               <ProductGallery
                 key={`desktop:${gallerySelection}`}
                 images={content.gallery}
-                richContent={content.richContent}
                 selectionKey={gallerySelection}
               />
             </div>
@@ -44,7 +43,6 @@ export default function ProductPageClient({ params, content, siteFlag }: Product
           <ProductGallery
             key={`mobile:${gallerySelection}`}
             images={content.gallery}
-            richContent={content.richContent}
             selectionKey={gallerySelection}
           />
           <div className="px-3 pt-4">
