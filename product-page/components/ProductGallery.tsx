@@ -81,9 +81,8 @@ export default function ProductGallery({ images, richContent, selectionKey }: Pr
   const videos = items.filter(item => item.kind === 'video').length;
   const summary = `${items.length - videos} фото${videos ? ` · ${videos} відео` : ''}`;
   const select = (index: number) => { setMobileInteracted(true); setActive(index); };
-  const counters = <div className="pointer-events-none absolute inset-x-3 top-3 z-10 flex items-start justify-between gap-2 sm:inset-x-4 sm:top-4" data-gallery-counters>
-    <span className="rounded-full bg-black/80 px-2.5 py-1 text-[11px] font-medium leading-4 text-white sm:text-xs">{summary}</span>
-    <span className="shrink-0 rounded-full bg-black/80 px-2.5 py-1 text-[11px] font-medium leading-4 text-white sm:text-xs" aria-live="polite" aria-atomic="true">{safeActive + 1} / {items.length}</span>
+  const counters = <div className="pointer-events-none absolute inset-x-3 top-3 z-10 flex items-start justify-end sm:inset-x-4 sm:top-4" data-gallery-counters>
+    <span className="shrink-0 rounded-full bg-black/80 px-2.5 py-1 text-[11px] font-medium leading-4 text-white sm:text-xs" aria-live="polite" aria-atomic="true">{safeActive === 0 ? summary : `${safeActive + 1} / ${items.length}`}</span>
   </div>;
   const keyDown = (event: React.KeyboardEvent) => {
     if (event.key === 'ArrowRight') { event.preventDefault(); select(Math.min(safeActive + 1, items.length - 1)); }
