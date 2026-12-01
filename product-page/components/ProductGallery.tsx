@@ -27,7 +27,7 @@ function GalleryMedia({ item, priority, onPlay, interactive = true }: { item: Pr
     src={item.src} fallbackSrc={item.fallbackSrc} isPlaceholder={item.isPlaceholder} alt={item.alt}
     fill priority={priority} loading={priority ? undefined : 'lazy'} decoding="async" sizes="(max-width: 767px) 100vw, 650px"
   />;
-  return <div className="absolute inset-0 grid grid-rows-[minmax(0,1fr)_auto] bg-white px-3 pb-4 pt-10 sm:px-4 sm:pb-5 sm:pt-12" data-gallery-video={item.key}>
+  return <div className="absolute inset-0 grid grid-rows-[minmax(0,1fr)_auto] bg-white px-3 pb-4 pt-9 sm:px-4 sm:pb-5 sm:pt-10" data-gallery-video={item.key}>
     {/* Equal gaps around the poster center it between the counters and caption. */}
     <div className="relative my-3 min-h-0 sm:my-4" data-gallery-poster>
       <ManagedProductImage src={item.src} fallbackSrc={item.fallbackSrc} isPlaceholder={item.isPlaceholder}
@@ -82,8 +82,8 @@ export default function ProductGallery({ images, richContent, selectionKey }: Pr
   const summary = `${items.length - videos} фото${videos ? ` · ${videos} відео` : ''}`;
   const select = (index: number) => { setMobileInteracted(true); setActive(index); };
   const counters = <div className="pointer-events-none absolute inset-x-3 top-3 z-10 flex items-start justify-between gap-2 sm:inset-x-4 sm:top-4" data-gallery-counters>
-    <span className="rounded-full bg-black/80 px-3 py-1.5 text-xs font-semibold text-white sm:text-sm">{summary}</span>
-    <span className="shrink-0 rounded-full bg-black/80 px-3 py-1.5 text-xs font-semibold text-white sm:text-sm" aria-live="polite" aria-atomic="true">{safeActive + 1} / {items.length}</span>
+    <span className="rounded-full bg-black/80 px-2.5 py-1 text-[11px] font-medium leading-4 text-white sm:text-xs">{summary}</span>
+    <span className="shrink-0 rounded-full bg-black/80 px-2.5 py-1 text-[11px] font-medium leading-4 text-white sm:text-xs" aria-live="polite" aria-atomic="true">{safeActive + 1} / {items.length}</span>
   </div>;
   const keyDown = (event: React.KeyboardEvent) => {
     if (event.key === 'ArrowRight') { event.preventDefault(); select(Math.min(safeActive + 1, items.length - 1)); }
@@ -121,10 +121,6 @@ export default function ProductGallery({ images, richContent, selectionKey }: Pr
           </div>)}
         </div>
         {counters}
-        {activeItem.kind === 'photo' && <div className="absolute bottom-3 left-1/2 z-10 flex -translate-x-1/2 items-center gap-1.5 rounded-full bg-white px-2.5 py-1.5 shadow-sm">
-          {items.map((item, i) => <button key={item.key} type="button" onClick={() => select(i)} aria-label={mediaLabel(item, i)} aria-current={i === safeActive ? 'true' : undefined}
-            className={`h-2 rounded-full transition-all motion-reduce:transition-none ${i === safeActive ? 'w-5 bg-[#858585]' : 'w-2 bg-[#d1d5db]'}`} />)}
-        </div>}
       </div>
       <div ref={mobileThumbnails} className="relative flex gap-2 overflow-x-auto px-3 py-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" aria-label="Мініатюри галереї">
         {items.map((item, i) => <Thumbnail key={item.key} item={item} active={i === safeActive} index={i} onClick={() => select(i)} />)}
