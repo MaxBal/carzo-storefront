@@ -6,6 +6,7 @@ import VideoReviewsSection from '@/components/VideoReviewsSection';
 import type { ProductParams, ResolvedProductContent } from '@/lib/content/types';
 import '@/app/video-reviews.css';
 import '@/app/product-nav.css';
+import '@/app/video-modal.css';
 
 interface ProductPageClientProps {
   params: ProductParams;
