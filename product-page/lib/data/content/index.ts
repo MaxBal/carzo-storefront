@@ -101,13 +101,6 @@ function reportEditorialFallback(scope: string, error: unknown): void {
  * commerce data is never replaced by editorial fallback.
  */
 export const getContentSource = cache(async (): Promise<ContentSource> => {
-  // This review branch has no production credentials. Render the real product
-  // page from public, published content instead of a separate gallery demo.
-  // Production and every other branch retain the normal live, fail-closed path.
-  if (process.env.VERCEL_ENV === 'preview' && process.env.VERCEL_GIT_COMMIT_REF === 'codex/rich-videos-gallery') {
-    const { default: source } = await import('@/lib/content/review/gallery-source.json');
-    return source as unknown as ContentSource;
-  }
   const catalogBackend = resolveCatalogStoreBackend();
   const contentBackend = resolveContentStoreBackend();
 
