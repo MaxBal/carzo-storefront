@@ -27,8 +27,9 @@ function GalleryMedia({ item, priority, onPlay, interactive = true }: { item: Pr
     src={item.src} fallbackSrc={item.fallbackSrc} isPlaceholder={item.isPlaceholder} alt={item.alt}
     fill priority={priority} loading={priority ? undefined : 'lazy'} decoding="async" sizes="(max-width: 767px) 100vw, 650px"
   />;
-  return <div className="absolute inset-0 bg-white" data-gallery-video={item.key}>
-    <div className="absolute inset-x-3 bottom-[108px] top-12 sm:inset-x-4 sm:bottom-[120px]">
+  return <div className="absolute inset-0 grid grid-rows-[minmax(0,1fr)_auto] bg-white px-3 pb-4 pt-10 sm:px-4 sm:pb-5 sm:pt-12" data-gallery-video={item.key}>
+    {/* Equal gaps around the poster center it between the counters and caption. */}
+    <div className="relative my-3 min-h-0 sm:my-4" data-gallery-poster>
       <ManagedProductImage src={item.src} fallbackSrc={item.fallbackSrc} isPlaceholder={item.isPlaceholder}
         alt={item.alt} fill loading="lazy" decoding="async" sizes="(max-width: 767px) 100vw, 650px" style={{ objectFit: 'contain' }} />
       <button type="button" onClick={() => onPlay(item)} tabIndex={interactive ? 0 : -1} aria-label={`Відтворити відео: ${item.title}`}
@@ -36,9 +37,9 @@ function GalleryMedia({ item, priority, onPlay, interactive = true }: { item: Pr
         <Play className="ml-1 h-6 w-6 fill-current sm:h-7 sm:w-7" aria-hidden="true" />
       </button>
     </div>
-    <div className="absolute inset-x-4 bottom-5 text-[#111111] sm:inset-x-5 sm:bottom-6">
-      <h3 className="mb-3 text-[26px] font-semibold leading-[1.1] tracking-[-0.045em] lg:text-[34px]">{item.title}</h3>
-      <div className="inline-flex max-w-full items-center rounded-full border border-[#333333] bg-[#0a0a0a] px-3 py-1 text-[11px] font-extralight uppercase tracking-[0.14em] text-[#5ce4ab]">{item.subtitle}</div>
+    <div className="px-1 text-[#111111]" data-gallery-caption>
+      <h3 className="mb-2 text-[22px] font-semibold leading-[1.1] tracking-[-0.045em] sm:text-[26px]">{item.title}</h3>
+      <div className="inline-flex max-w-full items-center rounded-full border border-[#333333] bg-[#0a0a0a] px-3 py-1 text-[10px] font-extralight uppercase leading-4 tracking-[0.12em] text-[#5ce4ab] sm:text-[11px]">{item.subtitle}</div>
     </div>
   </div>;
 }
@@ -46,7 +47,7 @@ function GalleryMedia({ item, priority, onPlay, interactive = true }: { item: Pr
 function Thumbnail({ item, active, index, onClick }: { item: ProductGalleryMedia; active: boolean; index: number; onClick: () => void }) {
   return <button type="button" onClick={onClick} aria-label={mediaLabel(item, index)} aria-pressed={active}
     data-gallery-thumbnail={item.kind}
-    className={`relative h-14 w-14 flex-shrink-0 overflow-hidden rounded-[10px] border-2 bg-gray-100 transition-[opacity,border-color] motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5ce4ab] focus-visible:ring-offset-2 md:h-20 md:w-20 ${active ? 'border-[#5ce4ab] opacity-100' : 'border-transparent opacity-50 hover:opacity-100'}`}>
+    className={`relative h-[60px] w-[60px] flex-shrink-0 overflow-hidden rounded-[10px] border-[1.5px] bg-gray-100 transition-[border-color,background-color] motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#777777] focus-visible:ring-offset-2 md:h-20 md:w-20 ${active ? 'border-[#1A1A1A]' : 'border-[#E5E7EB]'}`}>
     <ManagedProductImage src={item.src} fallbackSrc={item.fallbackSrc} isPlaceholder={item.isPlaceholder}
       alt={item.kind === 'video' ? `Обкладинка відео: ${item.title}` : item.alt} fill loading="lazy" decoding="async" sizes="80px" />
     {item.kind === 'video' && <span className="absolute inset-0 flex items-center justify-center bg-black/20 text-white" aria-hidden="true"><Play className="h-5 w-5 fill-current drop-shadow-md md:h-6 md:w-6" /></span>}
@@ -80,7 +81,7 @@ export default function ProductGallery({ images, richContent, selectionKey }: Pr
   const videos = items.filter(item => item.kind === 'video').length;
   const summary = `${items.length - videos} фото${videos ? ` · ${videos} відео` : ''}`;
   const select = (index: number) => { setMobileInteracted(true); setActive(index); };
-  const counters = <div className="pointer-events-none absolute inset-x-3 top-3 z-10 flex items-start justify-between gap-2 sm:inset-x-4 sm:top-4">
+  const counters = <div className="pointer-events-none absolute inset-x-3 top-3 z-10 flex items-start justify-between gap-2 sm:inset-x-4 sm:top-4" data-gallery-counters>
     <span className="rounded-full bg-black/80 px-3 py-1.5 text-xs font-semibold text-white sm:text-sm">{summary}</span>
     <span className="shrink-0 rounded-full bg-black/80 px-3 py-1.5 text-xs font-semibold text-white sm:text-sm" aria-live="polite" aria-atomic="true">{safeActive + 1} / {items.length}</span>
   </div>;
@@ -120,9 +121,9 @@ export default function ProductGallery({ images, richContent, selectionKey }: Pr
           </div>)}
         </div>
         {counters}
-        {activeItem.kind === 'photo' && <div className="absolute bottom-3 left-1/2 z-10 flex -translate-x-1/2 items-center gap-1.5 rounded-full bg-black/20 px-2.5 py-2">
+        {activeItem.kind === 'photo' && <div className="absolute bottom-3 left-1/2 z-10 flex -translate-x-1/2 items-center gap-1.5 rounded-full bg-white px-2.5 py-1.5 shadow-sm">
           {items.map((item, i) => <button key={item.key} type="button" onClick={() => select(i)} aria-label={mediaLabel(item, i)} aria-current={i === safeActive ? 'true' : undefined}
-            className={`h-2 rounded-full transition-all motion-reduce:transition-none ${i === safeActive ? 'w-5 bg-white' : 'w-2 bg-white/50'}`} />)}
+            className={`h-2 rounded-full transition-all motion-reduce:transition-none ${i === safeActive ? 'w-5 bg-[#858585]' : 'w-2 bg-[#d1d5db]'}`} />)}
         </div>}
       </div>
       <div ref={mobileThumbnails} className="relative flex gap-2 overflow-x-auto px-3 py-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" aria-label="Мініатюри галереї">

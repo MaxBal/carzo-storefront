@@ -1,0 +1,2301 @@
+{
+  "origin": "fallback",
+  "editorialFallbackUsed": false,
+  "designs": [
+    {
+      "slug": "2-0",
+      "version": "2.0",
+      "label": "Дизайн Carzo 2.0",
+      "selectorImage": "https://media.carzo.com.ua/content/products/case/designs/selector-default.jpg",
+      "sort": 1
+    },
+    {
+      "slug": "3-0",
+      "version": "3.0",
+      "label": "Дизайн Carzo 3.0",
+      "selectorImage": "https://media.carzo.com.ua/content/products/case/designs/selector-default.jpg",
+      "sort": 2
+    },
+    {
+      "slug": "4-0",
+      "version": "4.0",
+      "label": "Дизайн Carzo 4.0",
+      "selectorImage": "https://media.carzo.com.ua/content/products/case/designs/selector-default.jpg",
+      "sort": 3
+    }
+  ],
+  "sizes": [
+    {
+      "id": "S",
+      "slug": "s",
+      "label": "S 40×30×30 см",
+      "widthCm": 40,
+      "heightCm": 30,
+      "depthCm": 30,
+      "contentGroup": "S",
+      "shippingProfile": null,
+      "sort": 1
+    },
+    {
+      "id": "M",
+      "slug": "m",
+      "label": "M 50×30×30 см",
+      "widthCm": 50,
+      "heightCm": 30,
+      "depthCm": 30,
+      "contentGroup": "M",
+      "shippingProfile": null,
+      "sort": 2
+    },
+    {
+      "id": "L",
+      "slug": "l",
+      "label": "L 60×30×30 см",
+      "widthCm": 60,
+      "heightCm": 30,
+      "depthCm": 30,
+      "contentGroup": "LXL",
+      "shippingProfile": null,
+      "sort": 3
+    },
+    {
+      "id": "XL",
+      "slug": "xl",
+      "label": "XL 80×30×30 см",
+      "widthCm": 80,
+      "heightCm": 30,
+      "depthCm": 30,
+      "contentGroup": "LXL",
+      "shippingProfile": null,
+      "sort": 4
+    }
+  ],
+  "brands": [
+    {
+      "id": "none",
+      "name": null,
+      "flag": "",
+      "price": 0,
+      "logoImage": "",
+      "sort": 0
+    },
+    {
+      "id": "audi",
+      "name": "Audi",
+      "flag": "🇩🇪",
+      "price": 290,
+      "logoImage": "https://media.carzo.com.ua/content/products/case/logo/brands/audi.webp",
+      "sort": 1
+    },
+    {
+      "id": "bmw",
+      "name": "BMW",
+      "flag": "🇩🇪",
+      "price": 290,
+      "logoImage": "https://media.carzo.com.ua/content/products/case/logo/brands/bmw.webp",
+      "sort": 2
+    },
+    {
+      "id": "toyota",
+      "name": "Toyota",
+      "flag": "🇯🇵",
+      "price": 290,
+      "logoImage": "https://media.carzo.com.ua/content/products/case/logo/brands/toyota.webp",
+      "sort": 3
+    },
+    {
+      "id": "tesla",
+      "name": "Tesla",
+      "flag": "🇺🇸",
+      "price": 290,
+      "logoImage": "https://media.carzo.com.ua/content/products/case/logo/brands/tesla.webp",
+      "sort": 4
+    },
+    {
+      "id": "kia",
+      "name": "Kia",
+      "flag": "🇰🇷",
+      "price": 290,
+      "logoImage": "https://media.carzo.com.ua/content/products/case/logo/brands/kia.webp",
+      "sort": 5
+    },
+    {
+      "id": "rr",
+      "name": "Range Rover",
+      "flag": "🇬🇧",
+      "price": 290,
+      "logoImage": "https://media.carzo.com.ua/content/products/case/logo/brands/range-rover.webp",
+      "sort": 6
+    },
+    {
+      "id": "renault",
+      "name": "Renault",
+      "flag": "🇫🇷",
+      "price": 290,
+      "logoImage": "https://media.carzo.com.ua/content/products/case/logo/brands/renault.webp",
+      "sort": 7
+    },
+    {
+      "id": "alfa",
+      "name": "Alfa Romeo",
+      "flag": "🇮🇹",
+      "price": 290,
+      "logoImage": "",
+      "sort": 8
+    },
+    {
+      "id": "volvo",
+      "name": "Volvo",
+      "flag": "🇸🇪",
+      "price": 290,
+      "logoImage": "https://media.carzo.com.ua/content/products/case/logo/brands/volvo.webp",
+      "sort": 9
+    },
+    {
+      "id": "bmw-m",
+      "name": "BMW M",
+      "flag": "🇩🇪",
+      "price": 290,
+      "logoImage": "https://media.carzo.com.ua/content/products/case/logo/brands/bmw-m.webp",
+      "sort": 10
+    },
+    {
+      "id": "ford",
+      "name": "Ford",
+      "flag": "🇺🇸",
+      "price": 290,
+      "logoImage": "https://media.carzo.com.ua/content/products/case/logo/brands/ford.webp",
+      "sort": 11
+    },
+    {
+      "id": "honda",
+      "name": "Honda",
+      "flag": "🇯🇵",
+      "price": 290,
+      "logoImage": "https://media.carzo.com.ua/content/products/case/logo/brands/honda.webp",
+      "sort": 12
+    },
+    {
+      "id": "hyundai",
+      "name": "Hyundai",
+      "flag": "🇰🇷",
+      "price": 290,
+      "logoImage": "https://media.carzo.com.ua/content/products/case/logo/brands/hyundai.webp",
+      "sort": 13
+    },
+    {
+      "id": "jeep",
+      "name": "Jeep",
+      "flag": "🇺🇸",
+      "price": 290,
+      "logoImage": "https://media.carzo.com.ua/content/products/case/logo/brands/jeep.webp",
+      "sort": 14
+    },
+    {
+      "id": "land-rover",
+      "name": "Land Rover",
+      "flag": "🇬🇧",
+      "price": 290,
+      "logoImage": "https://media.carzo.com.ua/content/products/case/logo/brands/land-rover.webp",
+      "sort": 15
+    },
+    {
+      "id": "lexus",
+      "name": "Lexus",
+      "flag": "🇯🇵",
+      "price": 290,
+      "logoImage": "https://media.carzo.com.ua/content/products/case/logo/brands/lexus.webp",
+      "sort": 16
+    },
+    {
+      "id": "mazda",
+      "name": "Mazda",
+      "flag": "🇯🇵",
+      "price": 290,
+      "logoImage": "https://media.carzo.com.ua/content/products/case/logo/brands/mazda.webp",
+      "sort": 17
+    },
+    {
+      "id": "mercedes",
+      "name": "Mercedes",
+      "flag": "🇩🇪",
+      "price": 290,
+      "logoImage": "https://media.carzo.com.ua/content/products/case/logo/brands/mercedes.webp",
+      "sort": 18
+    },
+    {
+      "id": "mitsubishi",
+      "name": "Mitsubishi",
+      "flag": "🇯🇵",
+      "price": 290,
+      "logoImage": "https://media.carzo.com.ua/content/products/case/logo/brands/mitsubishi.webp",
+      "sort": 19
+    },
+    {
+      "id": "nissan",
+      "name": "Nissan",
+      "flag": "🇯🇵",
+      "price": 290,
+      "logoImage": "https://media.carzo.com.ua/content/products/case/logo/brands/nissan.webp",
+      "sort": 20
+    },
+    {
+      "id": "peugeot",
+      "name": "Peugeot",
+      "flag": "🇫🇷",
+      "price": 290,
+      "logoImage": "https://media.carzo.com.ua/content/products/case/logo/brands/peugeot.webp",
+      "sort": 21
+    },
+    {
+      "id": "porsche",
+      "name": "Porsche",
+      "flag": "🇩🇪",
+      "price": 290,
+      "logoImage": "https://media.carzo.com.ua/content/products/case/logo/brands/porsche.webp",
+      "sort": 22
+    },
+    {
+      "id": "s-line",
+      "name": "S-Line",
+      "flag": "🇩🇪",
+      "price": 290,
+      "logoImage": "https://media.carzo.com.ua/content/products/case/logo/brands/s-line.webp",
+      "sort": 23
+    },
+    {
+      "id": "subaru",
+      "name": "Subaru",
+      "flag": "🇯🇵",
+      "price": 290,
+      "logoImage": "https://media.carzo.com.ua/content/products/case/logo/brands/subaru.webp",
+      "sort": 24
+    },
+    {
+      "id": "volkswagen",
+      "name": "Volkswagen",
+      "flag": "🇩🇪",
+      "price": 290,
+      "logoImage": "https://media.carzo.com.ua/content/products/case/logo/brands/volkswagen.webp",
+      "sort": 25
+    }
+  ],
+  "fixations": [
+    {
+      "value": "none",
+      "label": "без фіксації",
+      "extra": 0,
+      "extraBySize": {
+        "S": 0,
+        "s": 0,
+        "M": 0,
+        "m": 0,
+        "L": 0,
+        "l": 0,
+        "XL": 0,
+        "xl": 0
+      },
+      "sort": 1
+    },
+    {
+      "value": "bottom",
+      "label": "фікс.на дні",
+      "extra": 0,
+      "extraBySize": {
+        "S": 0,
+        "s": 0,
+        "M": 0,
+        "m": 0,
+        "L": 0,
+        "l": 0,
+        "XL": 0,
+        "xl": 0
+      },
+      "sort": 2
+    },
+    {
+      "value": "wall",
+      "label": "фікс.на стінці",
+      "extra": 0,
+      "extraBySize": {
+        "S": 0,
+        "s": 0,
+        "M": 0,
+        "m": 0,
+        "L": 0,
+        "l": 0,
+        "XL": 0,
+        "xl": 0
+      },
+      "sort": 3
+    },
+    {
+      "value": "both",
+      "label": "фікс.дно+стінка",
+      "extra": 80,
+      "extraBySize": {
+        "S": 60,
+        "s": 60,
+        "M": 80,
+        "m": 80,
+        "L": 100,
+        "l": 100,
+        "XL": 120,
+        "xl": 120
+      },
+      "sort": 4
+    }
+  ],
+  "variants": [
+    {
+      "key": "4-0:M",
+      "designSlug": "4-0",
+      "size": "M",
+      "price": 2349,
+      "oldPrice": 2700,
+      "inStock": true,
+      "quantityDiscountEligible": true
+    },
+    {
+      "key": "2-0:XL",
+      "designSlug": "2-0",
+      "size": "XL",
+      "price": 3090,
+      "oldPrice": 3500,
+      "inStock": true,
+      "quantityDiscountEligible": true
+    },
+    {
+      "key": "2-0:L",
+      "designSlug": "2-0",
+      "size": "L",
+      "price": 2649,
+      "oldPrice": 3000,
+      "inStock": true,
+      "quantityDiscountEligible": true
+    },
+    {
+      "key": "4-0:XL",
+      "designSlug": "4-0",
+      "size": "XL",
+      "price": 3090,
+      "oldPrice": 3500,
+      "inStock": true,
+      "quantityDiscountEligible": true
+    },
+    {
+      "key": "2-0:S",
+      "designSlug": "2-0",
+      "size": "S",
+      "price": 1849,
+      "oldPrice": 2200,
+      "inStock": true,
+      "quantityDiscountEligible": true
+    },
+    {
+      "key": "3-0:M",
+      "designSlug": "3-0",
+      "size": "M",
+      "price": 2349,
+      "oldPrice": 2700,
+      "inStock": true,
+      "quantityDiscountEligible": true
+    },
+    {
+      "key": "3-0:XL",
+      "designSlug": "3-0",
+      "size": "XL",
+      "price": 3090,
+      "oldPrice": 3500,
+      "inStock": true,
+      "quantityDiscountEligible": true
+    },
+    {
+      "key": "2-0:M",
+      "designSlug": "2-0",
+      "size": "M",
+      "price": 2349,
+      "oldPrice": 2700,
+      "inStock": true,
+      "quantityDiscountEligible": true
+    },
+    {
+      "key": "3-0:S",
+      "designSlug": "3-0",
+      "size": "S",
+      "price": 1849,
+      "oldPrice": 2200,
+      "inStock": true,
+      "quantityDiscountEligible": true
+    },
+    {
+      "key": "4-0:L",
+      "designSlug": "4-0",
+      "size": "L",
+      "price": 2649,
+      "oldPrice": 3000,
+      "inStock": true,
+      "quantityDiscountEligible": true
+    },
+    {
+      "key": "3-0:L",
+      "designSlug": "3-0",
+      "size": "L",
+      "price": 2649,
+      "oldPrice": 3000,
+      "inStock": true,
+      "quantityDiscountEligible": true
+    },
+    {
+      "key": "4-0:S",
+      "designSlug": "4-0",
+      "size": "S",
+      "price": 1849,
+      "oldPrice": 2200,
+      "inStock": true,
+      "quantityDiscountEligible": true
+    }
+  ],
+  "discountTiers": [
+    {
+      "key": "quantity-2",
+      "minQuantity": 2,
+      "amount": 200,
+      "sort": 1
+    },
+    {
+      "key": "quantity-3",
+      "minQuantity": 3,
+      "amount": 500,
+      "sort": 2
+    }
+  ],
+  "galleryImages": [
+    {
+      "key": "gallery:2.0:XL:1",
+      "designSlug": "2-0",
+      "size": "XL",
+      "src": "https://media.carzo.com.ua/content/products/case/gallery/design-2.0/size-xl/01.webp",
+      "alt": "",
+      "sort": 1,
+      "fallbackSrc": "",
+      "isPlaceholder": false
+    },
+    {
+      "key": "gallery:4-0:L:1",
+      "designSlug": "4-0",
+      "size": "L",
+      "src": "https://media.carzo.com.ua/content/products/case/gallery/design-4.0/size-l/01.webp",
+      "alt": "",
+      "sort": 1,
+      "fallbackSrc": "",
+      "isPlaceholder": false
+    },
+    {
+      "key": "gallery:3.0:XL:1",
+      "designSlug": "3-0",
+      "size": "XL",
+      "src": "https://media.carzo.com.ua/content/products/case/gallery/design-3.0/size-xl/01.webp",
+      "alt": "",
+      "sort": 1,
+      "fallbackSrc": "",
+      "isPlaceholder": false
+    },
+    {
+      "key": "gallery:3.0:L:1",
+      "designSlug": "3-0",
+      "size": "L",
+      "src": "https://media.carzo.com.ua/content/products/case/gallery/design-3.0/size-l/01.webp",
+      "alt": "",
+      "sort": 1,
+      "fallbackSrc": "",
+      "isPlaceholder": false
+    },
+    {
+      "key": "gallery:2.0:L:1",
+      "designSlug": "2-0",
+      "size": "L",
+      "src": "https://media.carzo.com.ua/content/products/case/gallery/design-2.0/size-l/01.webp",
+      "alt": "",
+      "sort": 1,
+      "fallbackSrc": "",
+      "isPlaceholder": false
+    },
+    {
+      "key": "gallery:2.0:M:1",
+      "designSlug": "2-0",
+      "size": "M",
+      "src": "https://media.carzo.com.ua/content/products/case/gallery/design-2.0/size-m/01.webp",
+      "alt": "",
+      "sort": 1,
+      "fallbackSrc": "",
+      "isPlaceholder": false
+    },
+    {
+      "key": "gallery:4.0:XL:1",
+      "designSlug": "4-0",
+      "size": "XL",
+      "src": "https://media.carzo.com.ua/content/products/case/gallery/design-4.0/size-xl/01.webp",
+      "alt": "",
+      "sort": 1,
+      "fallbackSrc": "",
+      "isPlaceholder": false
+    },
+    {
+      "key": "gallery:4.0:S:1",
+      "designSlug": "4-0",
+      "size": "S",
+      "src": "https://media.carzo.com.ua/content/products/case/gallery/design-4.0/size-s/01.webp",
+      "alt": "",
+      "sort": 1,
+      "fallbackSrc": "",
+      "isPlaceholder": false
+    },
+    {
+      "key": "gallery:2.0:S:1",
+      "designSlug": "2-0",
+      "size": "S",
+      "src": "https://media.carzo.com.ua/content/products/case/gallery/design-2.0/size-s/01.webp",
+      "alt": "",
+      "sort": 1,
+      "fallbackSrc": "",
+      "isPlaceholder": false
+    },
+    {
+      "key": "gallery:3.0:M:1",
+      "designSlug": "3-0",
+      "size": "M",
+      "src": "https://media.carzo.com.ua/content/products/case/gallery/design-3.0/size-m/01.webp",
+      "alt": "",
+      "sort": 1,
+      "fallbackSrc": "",
+      "isPlaceholder": false
+    },
+    {
+      "key": "gallery:3.0:S:1",
+      "designSlug": "3-0",
+      "size": "S",
+      "src": "https://media.carzo.com.ua/content/products/case/gallery/design-3.0/size-s/01.webp",
+      "alt": "",
+      "sort": 1,
+      "fallbackSrc": "",
+      "isPlaceholder": false
+    },
+    {
+      "key": "gallery:4.0:M:1",
+      "designSlug": "4-0",
+      "size": "M",
+      "src": "https://media.carzo.com.ua/content/products/case/gallery/design-4.0/size-m/01.webp",
+      "alt": "",
+      "sort": 1,
+      "fallbackSrc": "",
+      "isPlaceholder": false
+    },
+    {
+      "key": "gallery:4.0:XL:2",
+      "designSlug": "4-0",
+      "size": "XL",
+      "src": "https://media.carzo.com.ua/content/products/case/gallery/design-4.0/size-xl/02.webp",
+      "alt": "",
+      "sort": 2,
+      "fallbackSrc": "",
+      "isPlaceholder": false
+    },
+    {
+      "key": "gallery:2.0:XL:2",
+      "designSlug": "2-0",
+      "size": "XL",
+      "src": "https://media.carzo.com.ua/content/products/case/gallery/design-2.0/size-xl/02.webp",
+      "alt": "",
+      "sort": 2,
+      "fallbackSrc": "",
+      "isPlaceholder": false
+    },
+    {
+      "key": "gallery:4.0:S:2",
+      "designSlug": "4-0",
+      "size": "S",
+      "src": "https://media.carzo.com.ua/content/products/case/gallery/design-4.0/size-s/02.webp",
+      "alt": "",
+      "sort": 2,
+      "fallbackSrc": "",
+      "isPlaceholder": false
+    },
+    {
+      "key": "gallery:3.0:S:2",
+      "designSlug": "3-0",
+      "size": "S",
+      "src": "https://media.carzo.com.ua/content/products/case/gallery/design-3.0/size-s/02.webp",
+      "alt": "",
+      "sort": 2,
+      "fallbackSrc": "",
+      "isPlaceholder": false
+    },
+    {
+      "key": "gallery:4-0:L:2",
+      "designSlug": "4-0",
+      "size": "L",
+      "src": "https://media.carzo.com.ua/content/products/case/gallery/design-4.0/size-l/02.webp",
+      "alt": "",
+      "sort": 2,
+      "fallbackSrc": "",
+      "isPlaceholder": false
+    },
+    {
+      "key": "gallery:3.0:M:2",
+      "designSlug": "3-0",
+      "size": "M",
+      "src": "https://media.carzo.com.ua/content/products/case/gallery/design-3.0/size-m/02.webp",
+      "alt": "",
+      "sort": 2,
+      "fallbackSrc": "",
+      "isPlaceholder": false
+    },
+    {
+      "key": "gallery:2.0:M:2",
+      "designSlug": "2-0",
+      "size": "M",
+      "src": "https://media.carzo.com.ua/content/products/case/gallery/design-2.0/size-m/02.webp",
+      "alt": "",
+      "sort": 2,
+      "fallbackSrc": "",
+      "isPlaceholder": false
+    },
+    {
+      "key": "gallery:3.0:XL:2",
+      "designSlug": "3-0",
+      "size": "XL",
+      "src": "https://media.carzo.com.ua/content/products/case/gallery/design-3.0/size-xl/02.webp",
+      "alt": "",
+      "sort": 2,
+      "fallbackSrc": "",
+      "isPlaceholder": false
+    },
+    {
+      "key": "gallery:3.0:L:2",
+      "designSlug": "3-0",
+      "size": "L",
+      "src": "https://media.carzo.com.ua/content/products/case/gallery/design-3.0/size-l/02.webp",
+      "alt": "",
+      "sort": 2,
+      "fallbackSrc": "",
+      "isPlaceholder": false
+    },
+    {
+      "key": "gallery:2.0:S:2",
+      "designSlug": "2-0",
+      "size": "S",
+      "src": "https://media.carzo.com.ua/content/products/case/gallery/design-2.0/size-s/02.webp",
+      "alt": "",
+      "sort": 2,
+      "fallbackSrc": "",
+      "isPlaceholder": false
+    },
+    {
+      "key": "gallery:4.0:M:2",
+      "designSlug": "4-0",
+      "size": "M",
+      "src": "https://media.carzo.com.ua/content/products/case/gallery/design-4.0/size-m/02.webp",
+      "alt": "",
+      "sort": 2,
+      "fallbackSrc": "",
+      "isPlaceholder": false
+    },
+    {
+      "key": "gallery:2.0:L:2",
+      "designSlug": "2-0",
+      "size": "L",
+      "src": "https://media.carzo.com.ua/content/products/case/gallery/design-2.0/size-l/02.webp",
+      "alt": "",
+      "sort": 2,
+      "fallbackSrc": "",
+      "isPlaceholder": false
+    },
+    {
+      "key": "gallery:4.0:S:3",
+      "designSlug": "4-0",
+      "size": "S",
+      "src": "https://media.carzo.com.ua/content/products/case/gallery/design-4.0/size-s/03.webp",
+      "alt": "",
+      "sort": 3,
+      "fallbackSrc": "",
+      "isPlaceholder": false
+    },
+    {
+      "key": "gallery:3.0:L:3",
+      "designSlug": "3-0",
+      "size": "L",
+      "src": "https://media.carzo.com.ua/content/products/case/gallery/design-3.0/size-l/03.webp",
+      "alt": "",
+      "sort": 3,
+      "fallbackSrc": "",
+      "isPlaceholder": false
+    },
+    {
+      "key": "gallery:2.0:L:3",
+      "designSlug": "2-0",
+      "size": "L",
+      "src": "https://media.carzo.com.ua/content/products/case/gallery/design-2.0/size-l/03.webp",
+      "alt": "",
+      "sort": 3,
+      "fallbackSrc": "",
+      "isPlaceholder": false
+    },
+    {
+      "key": "gallery:2.0:M:3",
+      "designSlug": "2-0",
+      "size": "M",
+      "src": "https://media.carzo.com.ua/content/products/case/gallery/design-2.0/size-m/03.webp",
+      "alt": "",
+      "sort": 3,
+      "fallbackSrc": "",
+      "isPlaceholder": false
+    },
+    {
+      "key": "gallery:2.0:S:3",
+      "designSlug": "2-0",
+      "size": "S",
+      "src": "https://media.carzo.com.ua/content/products/case/gallery/design-2.0/size-s/03.webp",
+      "alt": "",
+      "sort": 3,
+      "fallbackSrc": "",
+      "isPlaceholder": false
+    },
+    {
+      "key": "gallery:3.0:M:3",
+      "designSlug": "3-0",
+      "size": "M",
+      "src": "https://media.carzo.com.ua/content/products/case/gallery/design-3.0/size-m/03.webp",
+      "alt": "",
+      "sort": 3,
+      "fallbackSrc": "",
+      "isPlaceholder": false
+    },
+    {
+      "key": "gallery:2.0:XL:3",
+      "designSlug": "2-0",
+      "size": "XL",
+      "src": "https://media.carzo.com.ua/content/products/case/gallery/design-2.0/size-xl/03.webp",
+      "alt": "",
+      "sort": 3,
+      "fallbackSrc": "",
+      "isPlaceholder": false
+    },
+    {
+      "key": "gallery:3.0:S:3",
+      "designSlug": "3-0",
+      "size": "S",
+      "src": "https://media.carzo.com.ua/content/products/case/gallery/design-3.0/size-s/03.webp",
+      "alt": "",
+      "sort": 3,
+      "fallbackSrc": "",
+      "isPlaceholder": false
+    },
+    {
+      "key": "gallery:3.0:XL:3",
+      "designSlug": "3-0",
+      "size": "XL",
+      "src": "https://media.carzo.com.ua/content/products/case/gallery/design-3.0/size-xl/03.webp",
+      "alt": "",
+      "sort": 3,
+      "fallbackSrc": "",
+      "isPlaceholder": false
+    },
+    {
+      "key": "gallery:4-0:L:3",
+      "designSlug": "4-0",
+      "size": "L",
+      "src": "https://media.carzo.com.ua/content/products/case/gallery/design-4.0/size-l/03.webp",
+      "alt": "",
+      "sort": 3,
+      "fallbackSrc": "",
+      "isPlaceholder": false
+    },
+    {
+      "key": "gallery:4.0:M:3",
+      "designSlug": "4-0",
+      "size": "M",
+      "src": "https://media.carzo.com.ua/content/products/case/gallery/design-4.0/size-m/03.webp",
+      "alt": "",
+      "sort": 3,
+      "fallbackSrc": "",
+      "isPlaceholder": false
+    },
+    {
+      "key": "gallery:4.0:XL:3",
+      "designSlug": "4-0",
+      "size": "XL",
+      "src": "https://media.carzo.com.ua/content/products/case/gallery/design-4.0/size-xl/03.webp",
+      "alt": "",
+      "sort": 3,
+      "fallbackSrc": "",
+      "isPlaceholder": false
+    },
+    {
+      "key": "gallery:3.0:XL:4",
+      "designSlug": "3-0",
+      "size": "XL",
+      "src": "https://media.carzo.com.ua/content/products/case/gallery/design-3.0/size-xl/04.webp",
+      "alt": "",
+      "sort": 4,
+      "fallbackSrc": "",
+      "isPlaceholder": false
+    },
+    {
+      "key": "gallery:2.0:XL:4",
+      "designSlug": "2-0",
+      "size": "XL",
+      "src": "https://media.carzo.com.ua/content/products/case/gallery/design-2.0/size-xl/04.webp",
+      "alt": "",
+      "sort": 4,
+      "fallbackSrc": "",
+      "isPlaceholder": false
+    },
+    {
+      "key": "gallery:4.0:S:4",
+      "designSlug": "4-0",
+      "size": "S",
+      "src": "https://media.carzo.com.ua/content/products/case/gallery/design-4.0/size-s/04.webp",
+      "alt": "",
+      "sort": 4,
+      "fallbackSrc": "",
+      "isPlaceholder": false
+    },
+    {
+      "key": "gallery:3.0:L:4",
+      "designSlug": "3-0",
+      "size": "L",
+      "src": "https://media.carzo.com.ua/content/products/case/gallery/design-3.0/size-l/04.webp",
+      "alt": "",
+      "sort": 4,
+      "fallbackSrc": "",
+      "isPlaceholder": false
+    },
+    {
+      "key": "gallery:4-0:L:4",
+      "designSlug": "4-0",
+      "size": "L",
+      "src": "https://media.carzo.com.ua/content/products/case/gallery/design-4.0/size-l/04.webp",
+      "alt": "",
+      "sort": 4,
+      "fallbackSrc": "",
+      "isPlaceholder": false
+    },
+    {
+      "key": "gallery:3.0:S:4",
+      "designSlug": "3-0",
+      "size": "S",
+      "src": "https://media.carzo.com.ua/content/products/case/gallery/design-3.0/size-s/04.webp",
+      "alt": "",
+      "sort": 4,
+      "fallbackSrc": "",
+      "isPlaceholder": false
+    },
+    {
+      "key": "gallery:2.0:S:4",
+      "designSlug": "2-0",
+      "size": "S",
+      "src": "https://media.carzo.com.ua/content/products/case/gallery/design-2.0/size-s/04.webp",
+      "alt": "",
+      "sort": 4,
+      "fallbackSrc": "",
+      "isPlaceholder": false
+    },
+    {
+      "key": "gallery:3.0:M:4",
+      "designSlug": "3-0",
+      "size": "M",
+      "src": "https://media.carzo.com.ua/content/products/case/gallery/design-3.0/size-m/04.webp",
+      "alt": "",
+      "sort": 4,
+      "fallbackSrc": "",
+      "isPlaceholder": false
+    },
+    {
+      "key": "gallery:4.0:XL:4",
+      "designSlug": "4-0",
+      "size": "XL",
+      "src": "https://media.carzo.com.ua/content/products/case/gallery/design-4.0/size-xl/04.webp",
+      "alt": "",
+      "sort": 4,
+      "fallbackSrc": "",
+      "isPlaceholder": false
+    },
+    {
+      "key": "gallery:4.0:M:4",
+      "designSlug": "4-0",
+      "size": "M",
+      "src": "https://media.carzo.com.ua/content/products/case/gallery/design-4.0/size-m/04.webp",
+      "alt": "",
+      "sort": 4,
+      "fallbackSrc": "",
+      "isPlaceholder": false
+    },
+    {
+      "key": "gallery:2.0:M:4",
+      "designSlug": "2-0",
+      "size": "M",
+      "src": "https://media.carzo.com.ua/content/products/case/gallery/design-2.0/size-m/04.webp",
+      "alt": "",
+      "sort": 4,
+      "fallbackSrc": "",
+      "isPlaceholder": false
+    },
+    {
+      "key": "gallery:2.0:L:4",
+      "designSlug": "2-0",
+      "size": "L",
+      "src": "https://media.carzo.com.ua/content/products/case/gallery/design-2.0/size-l/04.webp",
+      "alt": "",
+      "sort": 4,
+      "fallbackSrc": "",
+      "isPlaceholder": false
+    },
+    {
+      "key": "gallery:4-0:L:5",
+      "designSlug": "4-0",
+      "size": "L",
+      "src": "https://media.carzo.com.ua/content/products/case/gallery/design-4.0/size-l/05.webp",
+      "alt": "",
+      "sort": 5,
+      "fallbackSrc": "",
+      "isPlaceholder": false
+    },
+    {
+      "key": "gallery:4.0:M:5",
+      "designSlug": "4-0",
+      "size": "M",
+      "src": "https://media.carzo.com.ua/content/products/case/gallery/design-4.0/size-m/05.webp",
+      "alt": "",
+      "sort": 5,
+      "fallbackSrc": "",
+      "isPlaceholder": false
+    },
+    {
+      "key": "gallery:4.0:XL:5",
+      "designSlug": "4-0",
+      "size": "XL",
+      "src": "https://media.carzo.com.ua/content/products/case/gallery/design-4.0/size-xl/05.webp",
+      "alt": "",
+      "sort": 5,
+      "fallbackSrc": "",
+      "isPlaceholder": false
+    },
+    {
+      "key": "gallery:4.0:S:5",
+      "designSlug": "4-0",
+      "size": "S",
+      "src": "https://media.carzo.com.ua/content/products/case/gallery/design-4.0/size-s/05.webp",
+      "alt": "",
+      "sort": 5,
+      "fallbackSrc": "",
+      "isPlaceholder": false
+    },
+    {
+      "key": "gallery:3.0:L:5",
+      "designSlug": "3-0",
+      "size": "L",
+      "src": "https://media.carzo.com.ua/content/products/case/gallery/design-3.0/size-l/05.webp",
+      "alt": "",
+      "sort": 5,
+      "fallbackSrc": "",
+      "isPlaceholder": false
+    }
+  ],
+  "contentSets": [
+    {
+      "key": "fixation-3-0-l",
+      "kind": "fixation",
+      "designSlug": "3-0",
+      "size": "L",
+      "sizeGroup": null,
+      "title": "Фіксація з багажником",
+      "contentTabLabel": "Типи фіксації",
+      "faqTabLabel": "Часті питання",
+      "infoBox": ""
+    },
+    {
+      "key": "fixation-3-0-s",
+      "kind": "fixation",
+      "designSlug": "3-0",
+      "size": "S",
+      "sizeGroup": null,
+      "title": "Фіксація з багажником",
+      "contentTabLabel": "Типи фіксації",
+      "faqTabLabel": "Часті питання",
+      "infoBox": ""
+    },
+    {
+      "key": "inside-lxl",
+      "kind": "inside",
+      "designSlug": null,
+      "size": null,
+      "sizeGroup": "LXL",
+      "title": "Розмір {size}",
+      "contentTabLabel": "Що в середині в розмірі {size}?",
+      "faqTabLabel": "Часті питання",
+      "infoBox": ""
+    },
+    {
+      "key": "fixation-4-0-xl",
+      "kind": "fixation",
+      "designSlug": "4-0",
+      "size": "XL",
+      "sizeGroup": null,
+      "title": "Фіксація з багажником",
+      "contentTabLabel": "Типи фіксації",
+      "faqTabLabel": "Часті питання",
+      "infoBox": ""
+    },
+    {
+      "key": "fixation-2-0-l",
+      "kind": "fixation",
+      "designSlug": "2-0",
+      "size": "L",
+      "sizeGroup": null,
+      "title": "Фіксація з багажником",
+      "contentTabLabel": "Типи фіксації",
+      "faqTabLabel": "Часті питання",
+      "infoBox": ""
+    },
+    {
+      "key": "fixation-2-0-xl",
+      "kind": "fixation",
+      "designSlug": "2-0",
+      "size": "XL",
+      "sizeGroup": null,
+      "title": "Фіксація з багажником",
+      "contentTabLabel": "Типи фіксації",
+      "faqTabLabel": "Часті питання",
+      "infoBox": ""
+    },
+    {
+      "key": "fixation-4-0-s",
+      "kind": "fixation",
+      "designSlug": "4-0",
+      "size": "S",
+      "sizeGroup": null,
+      "title": "Фіксація з багажником",
+      "contentTabLabel": "Типи фіксації",
+      "faqTabLabel": "Часті питання",
+      "infoBox": ""
+    },
+    {
+      "key": "fixation-3-0-xl",
+      "kind": "fixation",
+      "designSlug": "3-0",
+      "size": "XL",
+      "sizeGroup": null,
+      "title": "Фіксація з багажником",
+      "contentTabLabel": "Типи фіксації",
+      "faqTabLabel": "Часті питання",
+      "infoBox": ""
+    },
+    {
+      "key": "inside-s",
+      "kind": "inside",
+      "designSlug": null,
+      "size": null,
+      "sizeGroup": "S",
+      "title": "Розмір {size}",
+      "contentTabLabel": "Що в середині в розмірі {size}?",
+      "faqTabLabel": "Часті питання",
+      "infoBox": ""
+    },
+    {
+      "key": "fixation-default",
+      "kind": "fixation",
+      "designSlug": null,
+      "size": null,
+      "sizeGroup": null,
+      "title": "Фіксація з багажником",
+      "contentTabLabel": "Типи фіксації",
+      "faqTabLabel": "Часті питання",
+      "infoBox": "Система фіксації входить у комплект та встановлюється безкоштовно. Вибір типу фіксації залежить від моделі вашого автомобіля."
+    },
+    {
+      "key": "fixation-4-0-m",
+      "kind": "fixation",
+      "designSlug": "4-0",
+      "size": "M",
+      "sizeGroup": null,
+      "title": "Фіксація з багажником",
+      "contentTabLabel": "Типи фіксації",
+      "faqTabLabel": "Часті питання",
+      "infoBox": ""
+    },
+    {
+      "key": "fixation-2-0-s",
+      "kind": "fixation",
+      "designSlug": "2-0",
+      "size": "S",
+      "sizeGroup": null,
+      "title": "Фіксація з багажником",
+      "contentTabLabel": "Типи фіксації",
+      "faqTabLabel": "Часті питання",
+      "infoBox": ""
+    },
+    {
+      "key": "fixation-3-0-m",
+      "kind": "fixation",
+      "designSlug": "3-0",
+      "size": "M",
+      "sizeGroup": null,
+      "title": "Фіксація з багажником",
+      "contentTabLabel": "Типи фіксації",
+      "faqTabLabel": "Часті питання",
+      "infoBox": ""
+    },
+    {
+      "key": "fixation-4-0-l",
+      "kind": "fixation",
+      "designSlug": "4-0",
+      "size": "L",
+      "sizeGroup": null,
+      "title": "Фіксація з багажником",
+      "contentTabLabel": "Типи фіксації",
+      "faqTabLabel": "Часті питання",
+      "infoBox": ""
+    },
+    {
+      "key": "inside-m",
+      "kind": "inside",
+      "designSlug": null,
+      "size": null,
+      "sizeGroup": "M",
+      "title": "Розмір {size}",
+      "contentTabLabel": "Що в середині в розмірі {size}?",
+      "faqTabLabel": "Часті питання",
+      "infoBox": "Розміри між собою відрізняються шириною та кількістю перегородок. Висота та глибина у всіх розмірах складає 30 та 30 см."
+    },
+    {
+      "key": "fixation-2-0-m",
+      "kind": "fixation",
+      "designSlug": "2-0",
+      "size": "M",
+      "sizeGroup": null,
+      "title": "Фіксація з багажником",
+      "contentTabLabel": "Типи фіксації",
+      "faqTabLabel": "Часті питання",
+      "infoBox": ""
+    }
+  ],
+  "contentSections": [
+    {
+      "key": "fixation-bottom",
+      "contentSetKey": "fixation-default",
+      "title": "Фіксація на дні",
+      "text": "Завдяки липучці на дні кейсу є можливість надійно зафіксувати автокейс на поверхності багажника автомобіля.",
+      "imagePlaceholder": "Фіксація на дні багажника",
+      "sort": 1
+    },
+    {
+      "key": "fix-2-0-m-bottom",
+      "contentSetKey": "fixation-2-0-m",
+      "title": "Фіксація на дні",
+      "text": "Завдяки липучці на дні кейсу є можливість надійно зафіксувати автокейс на поверхності багажника автомобіля.",
+      "image": "https://media.carzo.com.ua/content/products/case/fixation/design-2.0/size-m/bottom.webp",
+      "imagePlaceholder": "Фіксація на дні багажника",
+      "sort": 1
+    },
+    {
+      "key": "inside-s-partitions",
+      "contentSetKey": "inside-s",
+      "title": "Перегородки",
+      "text": "В розмірі S відсутня перегородка, але присутній карман на задній стінці.",
+      "image": "https://media.carzo.com.ua/content/products/case/whats-inside/size-s/partitions.webp",
+      "imagePlaceholder": "Перегородки",
+      "sort": 1
+    },
+    {
+      "key": "inside-m-partitions",
+      "contentSetKey": "inside-m",
+      "title": "Перегородки",
+      "text": "В розмірі M наявна одна перегородка, відповідно зазначений розмір має 2 відділення. На перегородках присутні кармани для дрібних аксесуарів, також перегородки можливо переміщувати по всій ширині кейсу, тим самим регулюючи 2 відділення так як вам потрібно.",
+      "image": "https://media.carzo.com.ua/content/products/case/whats-inside/size-m/partitions.webp",
+      "imagePlaceholder": "Перегородки",
+      "sort": 1
+    },
+    {
+      "key": "fix-2-0-s-bottom",
+      "contentSetKey": "fixation-2-0-s",
+      "title": "Фіксація на дні",
+      "text": "Завдяки липучці на дні кейсу є можливість надійно зафіксувати автокейс на поверхності багажника автомобіля.",
+      "image": "https://media.carzo.com.ua/content/products/case/fixation/design-2.0/size-s/bottom.webp",
+      "imagePlaceholder": "Фіксація на дні багажника",
+      "sort": 1
+    },
+    {
+      "key": "fix-2-0-xl-bottom",
+      "contentSetKey": "fixation-2-0-xl",
+      "title": "Фіксація на дні",
+      "text": "Завдяки липучці на дні кейсу є можливість надійно зафіксувати автокейс на поверхності багажника автомобіля.",
+      "image": "https://media.carzo.com.ua/content/products/case/fixation/design-2.0/size-xl/bottom.webp",
+      "imagePlaceholder": "Фіксація на дні багажника",
+      "sort": 1
+    },
+    {
+      "key": "fix-3-0-l-bottom",
+      "contentSetKey": "fixation-3-0-l",
+      "title": "Фіксація на дні",
+      "text": "Завдяки липучці на дні кейсу є можливість надійно зафіксувати автокейс на поверхності багажника автомобіля.",
+      "image": "https://media.carzo.com.ua/content/products/case/fixation/design-3.0/size-l/bottom.webp",
+      "imagePlaceholder": "Фіксація на дні багажника",
+      "sort": 1
+    },
+    {
+      "key": "fix-3-0-s-bottom",
+      "contentSetKey": "fixation-3-0-s",
+      "title": "Фіксація на дні",
+      "text": "Завдяки липучці на дні кейсу є можливість надійно зафіксувати автокейс на поверхності багажника автомобіля.",
+      "image": "https://media.carzo.com.ua/content/products/case/fixation/design-3.0/size-s/bottom.webp",
+      "imagePlaceholder": "Фіксація на дні багажника",
+      "sort": 1
+    },
+    {
+      "key": "fix-3-0-m-bottom",
+      "contentSetKey": "fixation-3-0-m",
+      "title": "Фіксація на дні",
+      "text": "Завдяки липучці на дні кейсу є можливість надійно зафіксувати автокейс на поверхності багажника автомобіля.",
+      "image": "https://media.carzo.com.ua/content/products/case/fixation/design-3.0/size-m/bottom.webp",
+      "imagePlaceholder": "Фіксація на дні багажника",
+      "sort": 1
+    },
+    {
+      "key": "fix-4-0-s-bottom",
+      "contentSetKey": "fixation-4-0-s",
+      "title": "Фіксація на дні",
+      "text": "Завдяки липучці на дні кейсу є можливість надійно зафіксувати автокейс на поверхності багажника автомобіля.",
+      "image": "https://media.carzo.com.ua/content/products/case/fixation/design-4.0/size-s/bottom.webp",
+      "imagePlaceholder": "Фіксація на дні багажника",
+      "sort": 1
+    },
+    {
+      "key": "fix-4-0-xl-bottom",
+      "contentSetKey": "fixation-4-0-xl",
+      "title": "Фіксація на дні",
+      "text": "Завдяки липучці на дні кейсу є можливість надійно зафіксувати автокейс на поверхності багажника автомобіля.",
+      "image": "https://media.carzo.com.ua/content/products/case/fixation/design-4.0/size-xl/bottom.webp",
+      "imagePlaceholder": "Фіксація на дні багажника",
+      "sort": 1
+    },
+    {
+      "key": "fix-4-0-m-bottom",
+      "contentSetKey": "fixation-4-0-m",
+      "title": "Фіксація на дні",
+      "text": "Завдяки липучці на дні кейсу є можливість надійно зафіксувати автокейс на поверхності багажника автомобіля.",
+      "image": "https://media.carzo.com.ua/content/products/case/fixation/design-4.0/size-m/bottom.webp",
+      "imagePlaceholder": "Фіксація на дні багажника",
+      "sort": 1
+    },
+    {
+      "key": "fix-4-0-l-bottom",
+      "contentSetKey": "fixation-4-0-l",
+      "title": "Фіксація на дні",
+      "text": "Завдяки липучці на дні кейсу є можливість надійно зафіксувати автокейс на поверхності багажника автомобіля.",
+      "image": "https://media.carzo.com.ua/content/products/case/fixation/design-4.0/size-l/bottom.webp",
+      "imagePlaceholder": "Фіксація на дні багажника",
+      "sort": 1
+    },
+    {
+      "key": "inside-lxl-partitions",
+      "contentSetKey": "inside-lxl",
+      "title": "Перегородки",
+      "text": "В розмірі {size} наявні дві перегородки, відповідно зазначений розмір має 3 відділення. На перегородках присутні кармани для дрібних аксесуарів, також перегородки можливо переміщувати по всій ширині кейсу, тим самим регулюючи 2 відділення так як вам потрібно.",
+      "image": "https://media.carzo.com.ua/content/products/case/whats-inside/size-l/partitions.webp",
+      "imagePlaceholder": "Перегородки",
+      "sort": 1
+    },
+    {
+      "key": "fix-3-0-xl-bottom",
+      "contentSetKey": "fixation-3-0-xl",
+      "title": "Фіксація на дні",
+      "text": "Завдяки липучці на дні кейсу є можливість надійно зафіксувати автокейс на поверхності багажника автомобіля.",
+      "image": "https://media.carzo.com.ua/content/products/case/fixation/design-3.0/size-xl/bottom.webp",
+      "imagePlaceholder": "Фіксація на дні багажника",
+      "sort": 1
+    },
+    {
+      "key": "fix-2-0-l-bottom",
+      "contentSetKey": "fixation-2-0-l",
+      "title": "Фіксація на дні",
+      "text": "Завдяки липучці на дні кейсу є можливість надійно зафіксувати автокейс на поверхності багажника автомобіля.",
+      "image": "https://media.carzo.com.ua/content/products/case/fixation/design-2.0/size-l/bottom.webp",
+      "imagePlaceholder": "Фіксація на дні багажника",
+      "sort": 1
+    },
+    {
+      "key": "fix-3-0-m-wall",
+      "contentSetKey": "fixation-3-0-m",
+      "title": "Фіксація на стінці",
+      "text": "Якщо поверхність багажника не дозволяє забезпечити зчеплення з липучкою, можна обрати фіксацію на задній стінці кейсу. За її допомогою автокейс можна надійно зафіксувати на стінці багажника або спинці задніх сидінь.",
+      "image": "https://media.carzo.com.ua/content/products/case/fixation/design-3.0/back-wall.webp",
+      "imagePlaceholder": "Фіксація на стінці",
+      "sort": 2
+    },
+    {
+      "key": "fix-3-0-l-wall",
+      "contentSetKey": "fixation-3-0-l",
+      "title": "Фіксація на стінці",
+      "text": "Якщо поверхність багажника не дозволяє забезпечити зчеплення з липучкою, можна обрати фіксацію на задній стінці кейсу. За її допомогою автокейс можна надійно зафіксувати на стінці багажника або спинці задніх сидінь.",
+      "image": "https://media.carzo.com.ua/content/products/case/fixation/design-3.0/back-wall.webp",
+      "imagePlaceholder": "Фіксація на стінці",
+      "sort": 2
+    },
+    {
+      "key": "fix-2-0-l-wall",
+      "contentSetKey": "fixation-2-0-l",
+      "title": "Фіксація на стінці",
+      "text": "Якщо поверхність багажника не дозволяє забезпечити зчеплення з липучкою, можна обрати фіксацію на задній стінці кейсу. За її допомогою автокейс можна надійно зафіксувати на стінці багажника або спинці задніх сидінь.",
+      "image": "https://media.carzo.com.ua/content/products/case/fixation/design-2.0/back-wall.webp",
+      "imagePlaceholder": "Фіксація на стінці",
+      "sort": 2
+    },
+    {
+      "key": "fix-3-0-xl-wall",
+      "contentSetKey": "fixation-3-0-xl",
+      "title": "Фіксація на стінці",
+      "text": "Якщо поверхність багажника не дозволяє забезпечити зчеплення з липучкою, можна обрати фіксацію на задній стінці кейсу. За її допомогою автокейс можна надійно зафіксувати на стінці багажника або спинці задніх сидінь.",
+      "image": "https://media.carzo.com.ua/content/products/case/fixation/design-3.0/back-wall.webp",
+      "imagePlaceholder": "Фіксація на стінці",
+      "sort": 2
+    },
+    {
+      "key": "inside-s-elastics",
+      "contentSetKey": "inside-s",
+      "title": "Резинки на бокових дверцятах",
+      "text": "Для фіксації аксесуарів в вертикальному положенні.",
+      "image": "https://media.carzo.com.ua/content/products/case/whats-inside/size-s/side-door-elastics.webp",
+      "imagePlaceholder": "Резинки на бокових дверцятах",
+      "sort": 2
+    },
+    {
+      "key": "fix-2-0-xl-wall",
+      "contentSetKey": "fixation-2-0-xl",
+      "title": "Фіксація на стінці",
+      "text": "Якщо поверхність багажника не дозволяє забезпечити зчеплення з липучкою, можна обрати фіксацію на задній стінці кейсу. За її допомогою автокейс можна надійно зафіксувати на стінці багажника або спинці задніх сидінь.",
+      "image": "https://media.carzo.com.ua/content/products/case/fixation/design-2.0/back-wall.webp",
+      "imagePlaceholder": "Фіксація на стінці",
+      "sort": 2
+    },
+    {
+      "key": "fix-2-0-s-wall",
+      "contentSetKey": "fixation-2-0-s",
+      "title": "Фіксація на стінці",
+      "text": "Якщо поверхність багажника не дозволяє забезпечити зчеплення з липучкою, можна обрати фіксацію на задній стінці кейсу. За її допомогою автокейс можна надійно зафіксувати на стінці багажника або спинці задніх сидінь.",
+      "image": "https://media.carzo.com.ua/content/products/case/fixation/design-2.0/back-wall.webp",
+      "imagePlaceholder": "Фіксація на стінці",
+      "sort": 2
+    },
+    {
+      "key": "inside-m-elastics",
+      "contentSetKey": "inside-m",
+      "title": "Резинки на бокових дверцятах",
+      "text": "Для фіксації аксесуарів в вертикальному положенні.",
+      "image": "https://media.carzo.com.ua/content/products/case/whats-inside/size-m/side-door-elastics.webp",
+      "imagePlaceholder": "Резинки на бокових дверцятах",
+      "sort": 2
+    },
+    {
+      "key": "inside-lxl-elastics",
+      "contentSetKey": "inside-lxl",
+      "title": "Резинки на бокових дверцятах",
+      "text": "Для фіксації аксесуарів в вертикальному положенні.",
+      "image": "https://media.carzo.com.ua/content/products/case/whats-inside/size-l/side-door-elastics.webp",
+      "imagePlaceholder": "Резинки на бокових дверцятах",
+      "sort": 2
+    },
+    {
+      "key": "fix-4-0-m-wall",
+      "contentSetKey": "fixation-4-0-m",
+      "title": "Фіксація на стінці",
+      "text": "Якщо поверхність багажника не дозволяє забезпечити зчеплення з липучкою, можна обрати фіксацію на задній стінці кейсу. За її допомогою автокейс можна надійно зафіксувати на стінці багажника або спинці задніх сидінь.",
+      "image": "https://media.carzo.com.ua/content/products/case/fixation/design-4.0/back-wall.webp",
+      "imagePlaceholder": "Фіксація на стінці",
+      "sort": 2
+    },
+    {
+      "key": "fix-4-0-l-wall",
+      "contentSetKey": "fixation-4-0-l",
+      "title": "Фіксація на стінці",
+      "text": "Якщо поверхність багажника не дозволяє забезпечити зчеплення з липучкою, можна обрати фіксацію на задній стінці кейсу. За її допомогою автокейс можна надійно зафіксувати на стінці багажника або спинці задніх сидінь.",
+      "image": "https://media.carzo.com.ua/content/products/case/fixation/design-4.0/back-wall.webp",
+      "imagePlaceholder": "Фіксація на стінці",
+      "sort": 2
+    },
+    {
+      "key": "fix-3-0-s-wall",
+      "contentSetKey": "fixation-3-0-s",
+      "title": "Фіксація на стінці",
+      "text": "Якщо поверхність багажника не дозволяє забезпечити зчеплення з липучкою, можна обрати фіксацію на задній стінці кейсу. За її допомогою автокейс можна надійно зафіксувати на стінці багажника або спинці задніх сидінь.",
+      "image": "https://media.carzo.com.ua/content/products/case/fixation/design-3.0/back-wall.webp",
+      "imagePlaceholder": "Фіксація на стінці",
+      "sort": 2
+    },
+    {
+      "key": "fix-4-0-s-wall",
+      "contentSetKey": "fixation-4-0-s",
+      "title": "Фіксація на стінці",
+      "text": "Якщо поверхність багажника не дозволяє забезпечити зчеплення з липучкою, можна обрати фіксацію на задній стінці кейсу. За її допомогою автокейс можна надійно зафіксувати на стінці багажника або спинці задніх сидінь.",
+      "image": "https://media.carzo.com.ua/content/products/case/fixation/design-4.0/back-wall.webp",
+      "imagePlaceholder": "Фіксація на стінці",
+      "sort": 2
+    },
+    {
+      "key": "fix-2-0-m-wall",
+      "contentSetKey": "fixation-2-0-m",
+      "title": "Фіксація на стінці",
+      "text": "Якщо поверхність багажника не дозволяє забезпечити зчеплення з липучкою, можна обрати фіксацію на задній стінці кейсу. За її допомогою автокейс можна надійно зафіксувати на стінці багажника або спинці задніх сидінь.",
+      "image": "https://media.carzo.com.ua/content/products/case/fixation/design-2.0/back-wall.webp",
+      "imagePlaceholder": "Фіксація на стінці",
+      "sort": 2
+    },
+    {
+      "key": "fixation-wall",
+      "contentSetKey": "fixation-default",
+      "title": "Фіксація на стінці",
+      "text": "Якщо поверхність багажника не дозволяє забезпечити зчеплення з липучкою, можна обрати фіксацію на задній стінці кейсу. За її допомогою автокейс можна надійно зафіксувати на стінці багажника або спинці задніх сидінь.",
+      "imagePlaceholder": "Фіксація на стінці",
+      "sort": 2
+    },
+    {
+      "key": "fix-4-0-xl-wall",
+      "contentSetKey": "fixation-4-0-xl",
+      "title": "Фіксація на стінці",
+      "text": "Якщо поверхність багажника не дозволяє забезпечити зчеплення з липучкою, можна обрати фіксацію на задній стінці кейсу. За її допомогою автокейс можна надійно зафіксувати на стінці багажника або спинці задніх сидінь.",
+      "image": "https://media.carzo.com.ua/content/products/case/fixation/design-4.0/back-wall.webp",
+      "imagePlaceholder": "Фіксація на стінці",
+      "sort": 2
+    },
+    {
+      "key": "fix-2-0-m-both",
+      "contentSetKey": "fixation-2-0-m",
+      "title": "Відео (дно + стінка)",
+      "text": "Комбінована система фіксації, що поєднує кріплення на дні та стінці. Максимальна надійність для будь-яких умов експлуатації.",
+      "image": "https://media.carzo.com.ua/content/products/case/fixation/global/cover-video.webp",
+      "imagePlaceholder": "Універсальна система",
+      "sort": 3
+    },
+    {
+      "key": "fix-2-0-xl-both",
+      "contentSetKey": "fixation-2-0-xl",
+      "title": "Відео (дно + стінка)",
+      "text": "Комбінована система фіксації, що поєднує кріплення на дні та стінці. Максимальна надійність для будь-яких умов експлуатації.",
+      "image": "https://media.carzo.com.ua/content/products/case/fixation/global/cover-video.webp",
+      "imagePlaceholder": "Універсальна система",
+      "sort": 3
+    },
+    {
+      "key": "fix-3-0-s-both",
+      "contentSetKey": "fixation-3-0-s",
+      "title": "Відео (дно + стінка)",
+      "text": "Комбінована система фіксації, що поєднує кріплення на дні та стінці. Максимальна надійність для будь-яких умов експлуатації.",
+      "image": "https://media.carzo.com.ua/content/products/case/fixation/global/cover-video.webp",
+      "imagePlaceholder": "Універсальна система",
+      "sort": 3
+    },
+    {
+      "key": "fix-3-0-m-both",
+      "contentSetKey": "fixation-3-0-m",
+      "title": "Відео (дно + стінка)",
+      "text": "Комбінована система фіксації, що поєднує кріплення на дні та стінці. Максимальна надійність для будь-яких умов експлуатації.",
+      "image": "https://media.carzo.com.ua/content/products/case/fixation/global/cover-video.webp",
+      "imagePlaceholder": "Універсальна система",
+      "sort": 3
+    },
+    {
+      "key": "fix-3-0-l-both",
+      "contentSetKey": "fixation-3-0-l",
+      "title": "Відео (дно + стінка)",
+      "text": "Комбінована система фіксації, що поєднує кріплення на дні та стінці. Максимальна надійність для будь-яких умов експлуатації.",
+      "image": "https://media.carzo.com.ua/content/products/case/fixation/global/cover-video.webp",
+      "imagePlaceholder": "Універсальна система",
+      "sort": 3
+    },
+    {
+      "key": "fix-3-0-xl-both",
+      "contentSetKey": "fixation-3-0-xl",
+      "title": "Відео (дно + стінка)",
+      "text": "Комбінована система фіксації, що поєднує кріплення на дні та стінці. Максимальна надійність для будь-яких умов експлуатації.",
+      "image": "https://media.carzo.com.ua/content/products/case/fixation/global/cover-video.webp",
+      "imagePlaceholder": "Універсальна система",
+      "sort": 3
+    },
+    {
+      "key": "fix-4-0-s-both",
+      "contentSetKey": "fixation-4-0-s",
+      "title": "Відео (дно + стінка)",
+      "text": "Комбінована система фіксації, що поєднує кріплення на дні та стінці. Максимальна надійність для будь-яких умов експлуатації.",
+      "image": "https://media.carzo.com.ua/content/products/case/fixation/global/cover-video.webp",
+      "imagePlaceholder": "Універсальна система",
+      "sort": 3
+    },
+    {
+      "key": "fix-4-0-m-both",
+      "contentSetKey": "fixation-4-0-m",
+      "title": "Відео (дно + стінка)",
+      "text": "Комбінована система фіксації, що поєднує кріплення на дні та стінці. Максимальна надійність для будь-яких умов експлуатації.",
+      "image": "https://media.carzo.com.ua/content/products/case/fixation/global/cover-video.webp",
+      "imagePlaceholder": "Універсальна система",
+      "sort": 3
+    },
+    {
+      "key": "fix-4-0-l-both",
+      "contentSetKey": "fixation-4-0-l",
+      "title": "Відео (дно + стінка)",
+      "text": "Комбінована система фіксації, що поєднує кріплення на дні та стінці. Максимальна надійність для будь-яких умов експлуатації.",
+      "image": "https://media.carzo.com.ua/content/products/case/fixation/global/cover-video.webp",
+      "imagePlaceholder": "Універсальна система",
+      "sort": 3
+    },
+    {
+      "key": "fix-4-0-xl-both",
+      "contentSetKey": "fixation-4-0-xl",
+      "title": "Відео (дно + стінка)",
+      "text": "Комбінована система фіксації, що поєднує кріплення на дні та стінці. Максимальна надійність для будь-яких умов експлуатації.",
+      "image": "https://media.carzo.com.ua/content/products/case/fixation/global/cover-video.webp",
+      "imagePlaceholder": "Універсальна система",
+      "sort": 3
+    },
+    {
+      "key": "fixation-both",
+      "contentSetKey": "fixation-default",
+      "title": "Відео (дно + стінка)",
+      "text": "Комбінована система фіксації, що поєднує кріплення на дні та стінці. Максимальна надійність для будь-яких умов експлуатації.",
+      "image": "https://media.carzo.com.ua/content/products/case/fixation/global/cover-video.webp",
+      "imagePlaceholder": "Універсальна система",
+      "sort": 3
+    },
+    {
+      "key": "inside-m-protection",
+      "contentSetKey": "inside-m",
+      "title": "Захист багажнику",
+      "text": "Всередині непромокаюча підкладка, яка у разі розливу буде захищати багажник авто від рідини.",
+      "image": "https://media.carzo.com.ua/content/products/case/whats-inside/global/trunk-protection.webp",
+      "imagePlaceholder": "Захист багажнику",
+      "sort": 3
+    },
+    {
+      "key": "inside-s-protection",
+      "contentSetKey": "inside-s",
+      "title": "Захист багажнику",
+      "text": "Всередині непромокаюча підкладка, яка у разі розливу буде захищати багажник авто від рідини.",
+      "image": "https://media.carzo.com.ua/content/products/case/whats-inside/global/trunk-protection.webp",
+      "imagePlaceholder": "Захист багажнику",
+      "sort": 3
+    },
+    {
+      "key": "inside-lxl-protection",
+      "contentSetKey": "inside-lxl",
+      "title": "Захист багажнику",
+      "text": "Всередині непромокаюча підкладка, яка у разі розливу буде захищати багажник авто від рідини.",
+      "image": "https://media.carzo.com.ua/content/products/case/whats-inside/global/trunk-protection.webp",
+      "imagePlaceholder": "Захист багажнику",
+      "sort": 3
+    },
+    {
+      "key": "fix-2-0-s-both",
+      "contentSetKey": "fixation-2-0-s",
+      "title": "Відео (дно + стінка)",
+      "text": "Комбінована система фіксації, що поєднує кріплення на дні та стінці. Максимальна надійність для будь-яких умов експлуатації.",
+      "image": "https://media.carzo.com.ua/content/products/case/fixation/global/cover-video.webp",
+      "imagePlaceholder": "Універсальна система",
+      "sort": 3
+    },
+    {
+      "key": "fix-2-0-l-both",
+      "contentSetKey": "fixation-2-0-l",
+      "title": "Відео (дно + стінка)",
+      "text": "Комбінована система фіксації, що поєднує кріплення на дні та стінці. Максимальна надійність для будь-яких умов експлуатації.",
+      "image": "https://media.carzo.com.ua/content/products/case/fixation/global/cover-video.webp",
+      "imagePlaceholder": "Універсальна система",
+      "sort": 3
+    }
+  ],
+  "faqItems": [
+    {
+      "key": "fixation-floor-eva",
+      "group": "fixation",
+      "question": "Чи підійде фіксація на дні, якщо у мене гумовий або EVA-килимок?",
+      "answer": "Ні. Якщо у вашому багажнику гумовий або EVA-килимок, фіксація на дні не підійде, оскільки зчеплення липучки з такою поверхністю не буде. У цьому випадку рекомендуємо обрати фіксацію на задній стінці багажника.",
+      "sort": 1
+    },
+    {
+      "key": "inside-custom-width",
+      "group": "inside",
+      "question": "Чи можливо змінити ширину на нестандартну?",
+      "answer": "Так, будь-який розмір від мінімум 35 см до 100 см. Кінцеву вартість Вам повідомить менеджер.",
+      "sort": 1
+    },
+    {
+      "key": "fixation-combo-usage",
+      "group": "fixation",
+      "question": "Чи можна обрати фіксацію на дні + стінці, але використовувати лише один варіант?",
+      "answer": "Так. Фіксації на дні та задній стінці можна використовувати незалежно одна від одної. Елементи, які ви не використовуєте, залишаються закритими захисними накладками на липучках.\n\nНаприклад, якщо зараз у вас гумовий або EVA-килимок, можна використовувати лише фіксацію на задній стінці. Якщо згодом ви заміните килимок на ворсовий або зміните автомобіль, зможете за потреби використовувати й фіксацію на дні.",
+      "sort": 2
+    },
+    {
+      "key": "inside-height-depth",
+      "group": "inside",
+      "question": "Чи можливо змінити висоту чи глибину?",
+      "answer": "Ні, зазначені сторони являються незмінними.",
+      "sort": 2
+    },
+    {
+      "key": "inside-size-choice",
+      "group": "inside",
+      "question": "Який розмір мені підійде?",
+      "answer": "Сторони автокейсу висота (30 см), глибина (30 см) та ширина (80 см) найбільшого нашого стандартного розміру підходить практично під авто. Це все залежить від ваших потреб. Розмір M та L являються лідерами наших продажів.",
+      "sort": 3
+    },
+    {
+      "key": "logo-custom",
+      "group": "logo",
+      "question": "Чи можна нанести кастомний логотип?",
+      "answer": "Так, ми можемо нанести ваш власний логотип або зображення. Для цього потрібно надіслати зображення вашого логотипа, і менеджер розрахує вартість.",
+      "sort": 1
+    },
+    {
+      "key": "logo-time",
+      "group": "logo",
+      "question": "Скільки часу займає виготовлення кастомного логотипу?",
+      "answer": "Замовлення з кастомним логотипом буде відправлено через 2–3 дні після оформлення замовлення.",
+      "sort": 2
+    },
+    {
+      "key": "logo-position",
+      "group": "logo",
+      "question": "Чи можна змінити розмір або позицію логотипу?",
+      "answer": "Стандартно логотип розміщується по центру верхньої кришки. За бажанням можемо змінити розмір або розміщення за додатковою домовленістю з менеджером.",
+      "sort": 3
+    }
+  ],
+  "logoSettings": {
+    "title": "Про логотип",
+    "infoText": "У зв'язку з власним виробництвом шильдів, ми пропонуємо нашим клієнтам найкраще співвідношення ціни та якості, швидкість та гнучкість",
+    "fallbackImage": "https://media.carzo.com.ua/content/products/case/designs/selector-default.jpg",
+    "placementImage": "https://media.carzo.com.ua/content/products/case/logo/placement/logo-oncase.webp",
+    "specs": [
+      {
+        "label": "Матеріал",
+        "value": "нержавіюча сталь"
+      },
+      {
+        "label": "Стандартні розміри",
+        "value": "82 × 18 мм"
+      },
+      {
+        "label": "Товщина",
+        "value": "1.5 мм"
+      },
+      {
+        "label": "Покриття",
+        "value": "полірована поверхня"
+      },
+      {
+        "label": "Спосіб виготовлення",
+        "value": "фрезерування"
+      }
+    ]
+  },
+  "richSections": [
+    {
+      "key": "rich-materials",
+      "title": "Основні матеріали",
+      "subtitle": "Автомобільна еко-шкірка",
+      "description": "Основним матеріалом автокейсу являється преміальна автомобільна еко-шкіра німецького виробництва, максимальна стійка до механічних пошкоджень.",
+      "additionalInfo": {
+        "title": "Міцний корпус",
+        "text": "Корпус виготовлений з італьянського кожкартону, завдяки чому кейс буде зберігати форму довгі роки.",
+        "list": []
+      },
+      "sort": 1
+    },
+    {
+      "key": "rich-magnets",
+      "title": "Магнітна система",
+      "subtitle": "Функціональність та зручність",
+      "description": "З легкістю відкривайте кришку кейсу однією рукою завдяки спеціальній магнітній системі фіксації.",
+      "additionalInfo": {
+        "title": "Магніти чи ліпучка?",
+        "text": "Окрім функціональності про яку зазначено вище, магніти мають перевагу над ліпучкою в наступних аспектах:",
+        "list": [
+          "В порівнянні з магнітами, ліпучка будь-якої якості має обмежений термін експлуатації, тобто функція зщеплення кришки кейсу поступово буде погіршуватись.",
+          "Заміна ліпучки на кришці кейсу являється досить проблемним питанням по причині трудомісткої технології відшивання.",
+          "Окрім цього, на відміну від магнітів, багаторазове використання ліпучки впливає на її естетичний вигляд."
+        ]
+      },
+      "sort": 2
+    },
+    {
+      "key": "rich-edging",
+      "title": "Якісна окантовка",
+      "subtitle": "Естетична складова",
+      "description": "Окантовка кейсу виконана з преміум еко-шкіри. В свою чергу хочемо зазначити, що основна більшість виробників для полегшення процесу виготовлення автокейсу, використовує в якості окантовки тканину, що в свою чергу значно погіршує естетичний вигляд виробу.",
+      "additionalInfo": {
+        "title": "Порівняння для більшого розуміння",
+        "text": "\"Окантовка з тканини на автокейсах з еко-шкіри - це як одягнути класичні туфлі під спортивні штани\"",
+        "list": []
+      },
+      "sort": 3
+    },
+    {
+      "key": "rich-handles",
+      "title": "Ручки автокейсу",
+      "subtitle": "Надійність та довговічність",
+      "description": "Ручки на кейсах прошиті армованою ниткою, укріплені від зносу, кріпляться до кейсу заклепками. На наших кейсах фурнітура високої якості, що являється ще однією характерною відмінністю від інших виробників.",
+      "sort": 4
+    }
+  ],
+  "richSectionImages": [
+    {
+      "key": "4-0:rich-edging",
+      "designSlug": "4-0",
+      "sectionKey": "rich-edging",
+      "src": "https://media.carzo.com.ua/content/products/case/rich-content/design-4.0/edging.webp",
+      "alt": ""
+    },
+    {
+      "key": "2-0:rich-edging",
+      "designSlug": "2-0",
+      "sectionKey": "rich-edging",
+      "src": "https://media.carzo.com.ua/content/products/case/rich-content/design-2.0/edging.webp",
+      "alt": ""
+    },
+    {
+      "key": "2-0:rich-handles",
+      "designSlug": "2-0",
+      "sectionKey": "rich-handles",
+      "src": "https://media.carzo.com.ua/content/products/case/rich-content/design-2.0/handles.webp",
+      "alt": ""
+    },
+    {
+      "key": "2-0:rich-materials",
+      "designSlug": "2-0",
+      "sectionKey": "rich-materials",
+      "src": "https://media.carzo.com.ua/content/products/case/rich-content/design-2.0/materials.webp",
+      "alt": ""
+    },
+    {
+      "key": "4-0:rich-materials",
+      "designSlug": "4-0",
+      "sectionKey": "rich-materials",
+      "src": "https://media.carzo.com.ua/content/products/case/rich-content/design-4.0/materials.webp",
+      "alt": ""
+    },
+    {
+      "key": "4-0:rich-handles",
+      "designSlug": "4-0",
+      "sectionKey": "rich-handles",
+      "src": "https://media.carzo.com.ua/content/products/case/rich-content/design-4.0/handles.webp",
+      "alt": ""
+    },
+    {
+      "key": "3-0:rich-handles",
+      "designSlug": "3-0",
+      "sectionKey": "rich-handles",
+      "src": "https://media.carzo.com.ua/content/products/case/rich-content/design-3.0/handles.webp",
+      "alt": ""
+    },
+    {
+      "key": "3-0:rich-materials",
+      "designSlug": "3-0",
+      "sectionKey": "rich-materials",
+      "src": "https://media.carzo.com.ua/content/products/case/rich-content/design-3.0/materials.webp",
+      "alt": ""
+    },
+    {
+      "key": "3-0:rich-edging",
+      "designSlug": "3-0",
+      "sectionKey": "rich-edging",
+      "src": "https://media.carzo.com.ua/content/products/case/rich-content/design-3.0/edging.webp",
+      "alt": ""
+    },
+    {
+      "key": "3-0:rich-magnets",
+      "designSlug": "3-0",
+      "sectionKey": "rich-magnets",
+      "src": "https://media.carzo.com.ua/content/products/case/rich-content/design-2.0/magnets.jpg",
+      "alt": ""
+    },
+    {
+      "key": "4-0:rich-magnets",
+      "designSlug": "4-0",
+      "sectionKey": "rich-magnets",
+      "src": "https://media.carzo.com.ua/content/products/case/rich-content/design-4.0/magnets.jpg",
+      "alt": ""
+    },
+    {
+      "key": "2-0:rich-magnets",
+      "designSlug": "2-0",
+      "sectionKey": "rich-magnets",
+      "src": "https://media.carzo.com.ua/content/products/case/rich-content/design-2.0/magnets.jpg",
+      "alt": ""
+    }
+  ],
+  "magneticSystemMedia": {
+    "video": "https://media.carzo.com.ua/content/products/case/rich-content/global/magnetic-system.mp4",
+    "defaultPoster": "https://media.carzo.com.ua/content/products/case/rich-content/design-2.0/magnets.jpg",
+    "posters": {
+      "2-0:S": "https://media.carzo.com.ua/content/products/case/rich-content/design-2.0/magnetic-system/size-s/cover.webp",
+      "2-0:M": "https://media.carzo.com.ua/content/products/case/rich-content/design-2.0/magnetic-system/size-m/cover.webp",
+      "2-0:L": "https://media.carzo.com.ua/content/products/case/rich-content/design-2.0/magnetic-system/size-l/cover.webp",
+      "2-0:XL": "https://media.carzo.com.ua/content/products/case/rich-content/design-2.0/magnetic-system/size-xl/cover.webp",
+      "3-0:S": "https://media.carzo.com.ua/content/products/case/rich-content/design-3.0/magnetic-system/size-s/cover.webp",
+      "3-0:M": "https://media.carzo.com.ua/content/products/case/rich-content/design-3.0/magnetic-system/size-m/cover.webp",
+      "3-0:L": "https://media.carzo.com.ua/content/products/case/rich-content/design-3.0/magnetic-system/size-l/cover.webp",
+      "3-0:XL": "https://media.carzo.com.ua/content/products/case/rich-content/design-3.0/magnetic-system/size-xl/cover.webp",
+      "4-0:S": "https://media.carzo.com.ua/content/products/case/rich-content/design-4.0/magnetic-system/size-s/cover.webp",
+      "4-0:M": "https://media.carzo.com.ua/content/products/case/rich-content/design-4.0/magnetic-system/size-m/cover.webp",
+      "4-0:L": "https://media.carzo.com.ua/content/products/case/rich-content/design-4.0/magnetic-system/size-l/cover.webp",
+      "4-0:XL": "https://media.carzo.com.ua/content/products/case/rich-content/design-4.0/magnetic-system/size-xl/cover.webp"
+    }
+  },
+  "richContentVideos": {
+    "rich-materials": "https://media.carzo.com.ua/content/products/case/rich-content/global/materials.mp4",
+    "rich-edging": "https://media.carzo.com.ua/content/products/case/rich-content/global/edging.mp4"
+  },
+  "fixationVideo": "https://media.carzo.com.ua/content/products/case/fixation/global/video-fixation.mp4",
+  "benefitModals": [
+    {
+      "type": "warranty",
+      "cardLabel": "Гарантія\n12 місяців",
+      "title": "Гарантія 12 місяців",
+      "subtitle": "Ми впевнені в матеріалах та якості наших виробів",
+      "sort": 1,
+      "blocks": [
+        {
+          "type": "loyalty_hero",
+          "label": "гарантії на автокейс Carzo",
+          "value": "12 місяців"
+        },
+        {
+          "icon": "shield",
+          "type": "info_card",
+          "lines": [
+            {
+              "text": "Ми працюємо з 2020 року та за цей час добре вивчили матеріали, які використовуємо у виробництві. Саме тому впевнені в якості наших автокейсів і надаємо на них гарантію 12 місяців.",
+              "tone": "body"
+            }
+          ],
+          "title": "Чому ми даємо гарантію?"
+        },
+        {
+          "icon": "package_check",
+          "type": "info_card",
+          "lines": [
+            {
+              "text": "Гарантія поширюється на якість виготовлення автокейсу та матеріали, які використовуються під час його виробництва.",
+              "tone": "body"
+            },
+            {
+              "text": "Якщо протягом гарантійного періоду буде виявлено виробничий недолік — зв’яжіться з нами, і ми допоможемо вирішити питання.",
+              "tone": "body",
+              "dividerBefore": true
+            }
+          ],
+          "title": "На що діє гарантія?"
+        },
+        {
+          "icon": "sparkles",
+          "type": "info_card",
+          "lines": [
+            {
+              "text": "Просто напишіть нам та опишіть ситуацію.",
+              "tone": "body"
+            },
+            {
+              "text": "Бажано додати фото або відео — так ми зможемо швидше оцінити проблему та запропонувати рішення.",
+              "tone": "body",
+              "dividerBefore": true
+            },
+            {
+              "text": "За підтвердженого гарантійного випадку ми усунемо недолік або замінимо товар.",
+              "tone": "body",
+              "dividerBefore": true
+            }
+          ],
+          "title": "Що робити, якщо виникла проблема?"
+        },
+        {
+          "icon": "undo",
+          "type": "info_card",
+          "lines": [
+            {
+              "text": "Гарантія не поширюється на механічні пошкодження та наслідки неправильного використання виробу.",
+              "tone": "body"
+            }
+          ],
+          "title": "На що гарантія не поширюється?"
+        }
+      ]
+    },
+    {
+      "type": "payment",
+      "cardLabel": "Варіанти\nоплати",
+      "title": "Варіанти оплати",
+      "subtitle": "Прозорі умови та жодних прихованих платежів",
+      "sort": 2,
+      "blocks": [
+        {
+          "icon": "wallet",
+          "type": "info_card",
+          "lines": [
+            {
+              "text": "200 UAH — обов'язкова передоплата для замовлення будь-якого нашого продукту, окрім автокилимків.",
+              "tone": "body"
+            }
+          ],
+          "title": "Чи є передоплата?"
+        },
+        {
+          "icon": "shield",
+          "type": "info_card",
+          "lines": [
+            {
+              "text": "Передоплата — це підтвердження того, що замовлення дійсно актуальне та клієнт прийде за ним на відділення.",
+              "tone": "body"
+            }
+          ],
+          "title": "Причина передоплати?"
+        },
+        {
+          "icon": "percent",
+          "type": "info_card",
+          "lines": [
+            {
+              "text": "За бажанням ви можете оплатити повністю, щоб не сплачувати комісію Нової пошти за післяплату.",
+              "tone": "body"
+            },
+            {
+              "text": "20 грн + 2% від суми післяплати",
+              "tone": "accent"
+            }
+          ],
+          "title": "Повна оплата?"
+        },
+        {
+          "icon": "rotate",
+          "type": "info_card",
+          "lines": [
+            {
+              "text": "Якщо клієнт не прийшов на відділення — передоплата повертається за мінусом витрат на послуги Нової пошти.",
+              "tone": "body"
+            },
+            {
+              "text": "Якщо клієнт прийшов на відділення і при огляді виявив недоліки, ми гарантуємо повернення передоплати в повному обсязі або зробимо обмін за власний рахунок. Від клієнта бажано зробити фото або відеофіксацію недоліків або ж просто написати нам та повідомити про дані обставини.",
+              "tone": "body",
+              "dividerBefore": true
+            }
+          ],
+          "title": "Повернення передоплати?",
+          "highlight": {
+            "text": "За весь 2025 рік кількість клієнтів, які звернулися з проханням повернути або обміняти товар, склала менше 1%.",
+            "title": "🤘 Нам є чим пишатись!"
+          }
+        }
+      ]
+    },
+    {
+      "type": "delivery",
+      "cardLabel": "Доставка\n1-2 дні",
+      "title": "Доставка 1-2 дні",
+      "subtitle": "Відправляємо швидко, пакуємо надійно, збірка займає кілька хвилин",
+      "sort": 3,
+      "blocks": [
+        {
+          "icon": "truck",
+          "type": "info_card",
+          "lines": [
+            {
+              "text": "Зазвичай всі наші продукти, окрім автокилимків, ми відправляємо Новою поштою на наступний день після замовлення.",
+              "tone": "body"
+            },
+            {
+              "text": "Якщо замовлення надійшло у вихідні дні — відправка буде у понеділок.",
+              "tone": "small"
+            }
+          ],
+          "title": "Строки доставки?"
+        },
+        {
+          "icon": "package",
+          "type": "info_card",
+          "lines": [
+            {
+              "text": "За власний рахунок ми забезпечуємо якісне пакування для безпечного транспортування замовлення.",
+              "tone": "body"
+            }
+          ],
+          "title": "Яке пакування?"
+        },
+        {
+          "icon": "package_check",
+          "type": "info_card",
+          "lines": [
+            {
+              "text": "Автокейс відправляється у розібраному вигляді.",
+              "tone": "body"
+            }
+          ],
+          "title": "В якому вигляді відправляється автокейс?",
+          "highlight": {
+            "text": "📦 На пакуванні буде QR-код з посиланням на відео збірки."
+          }
+        }
+      ]
+    },
+    {
+      "type": "returns",
+      "cardLabel": "Обмін та\nповернення",
+      "title": "Обмін та повернення",
+      "subtitle": "Якщо щось не підійшло — допоможемо обміняти або повернути товар",
+      "sort": 4,
+      "blocks": [
+        {
+          "type": "badges",
+          "items": [
+            "✅ 14 днів на повернення",
+            "✅ Безкоштовне «Легке повернення»"
+          ]
+        },
+        {
+          "icon": "refresh",
+          "type": "info_card",
+          "lines": [
+            {
+              "text": "Всі наші продукти, окрім автокилимків, можна без проблем повернути або обміняти.",
+              "tone": "body"
+            }
+          ],
+          "title": "Купив але не підійшло?"
+        },
+        {
+          "icon": "calendar",
+          "type": "info_card",
+          "lines": [
+            {
+              "text": "Повернення можливе протягом 14 днів з моменту отримання замовлення відповідно до діючого законодавства України.",
+              "tone": "body"
+            }
+          ],
+          "title": "Строки повернення?"
+        },
+        {
+          "icon": "package_check",
+          "type": "info_card",
+          "lines": [
+            {
+              "text": "Повернення можна здійснити безкоштовно через програму Нової пошти \"Легке повернення\".",
+              "tone": "body"
+            }
+          ],
+          "title": "Скільки коштує повернення?"
+        },
+        {
+          "icon": "undo",
+          "type": "info_card",
+          "lines": [
+            {
+              "text": "Якщо клієнт отримав замовлення, а потім вирішив повернути товар — кошти повертаються в повному обсязі протягом 1–2 днів після отримання нами поверненого товару та його огляду.",
+              "tone": "body"
+            }
+          ],
+          "title": "Повернення коштів?",
+          "highlight": {
+            "text": "🤏 Менше 1% клієнтів звертаються щодо повернення або обміну"
+          }
+        }
+      ]
+    },
+    {
+      "type": "bundle",
+      "cardLabel": "Разом\nдешевше",
+      "title": "Разом дешевше",
+      "subtitle": "Комбінуй товари, економ кошти, отримуй більше задоволення від покупок",
+      "sort": 5,
+      "blocks": [
+        {
+          "type": "discount_grid",
+          "items": [
+            {
+              "label": "2 товари",
+              "value": "-200 грн"
+            },
+            {
+              "label": "3 товари",
+              "value": "-500 грн"
+            }
+          ]
+        },
+        {
+          "icon": "tag",
+          "type": "info_card",
+          "lines": [
+            {
+              "text": "Додайте в кошик будь-які 2 товари — отримайте знижку 200 грн; Кожна наступна ще −300 ₴",
+              "tone": "body"
+            }
+          ],
+          "title": "Як працює знижка?"
+        },
+        {
+          "note": "Знижка автоматично розраховується у кошику.",
+          "rows": [
+            {
+              "label": "2 × Автокейс",
+              "muted": false,
+              "value": "4 000 грн"
+            },
+            {
+              "label": "Знижка",
+              "muted": true,
+              "value": "−200 грн"
+            }
+          ],
+          "type": "calculation",
+          "totalLabel": "Разом",
+          "totalValue": "3 800 грн"
+        }
+      ]
+    },
+    {
+      "type": "loyalty",
+      "cardLabel": "Клієнтська\nпрограма",
+      "title": "З Carzo назавжди",
+      "subtitle": "Постійна знижка для наших клієнтів після першої покупки",
+      "sort": 6,
+      "blocks": [
+        {
+          "type": "loyalty_hero",
+          "label": "на всі товари назавжди",
+          "value": "−5%"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Купуйте вперше",
+            "Отримуйте знижку",
+            "Далі дешевше"
+          ]
+        },
+        {
+          "icon": "sparkles",
+          "type": "info_card",
+          "lines": [
+            {
+              "text": "Після першої покупки ви отримуєте постійну знижку −5% на всі наші продукти.",
+              "tone": "body"
+            },
+            {
+              "text": "Знижка застосовується у кошику після підтвердження вашого номера телефону.",
+              "tone": "body",
+              "dividerBefore": true
+            },
+            {
+              "text": "Якщо вам не вдалося застосувати знижку, менеджер допоможе під час підтвердження замовлення та застосує її вручну.",
+              "tone": "small"
+            }
+          ],
+          "title": "Як працює програма?"
+        }
+      ]
+    }
+  ],
+  "reviews": {
+    "settings": {
+      "enabled": true,
+      "title": "🤘 Відгуки клієнтів",
+      "descriptionLine1": "Понад 5 років роботи та сотні реальних відгуків від наших клієнтів.",
+      "descriptionLine2": "Частина з них представлена в Instagram",
+      "instagramHandle": "@carzo.ua",
+      "ctaLabel": "Дивитися більше відгуків",
+      "modalTitle": "Відгуки клієнтів",
+      "modalDescription": "Скріншоти з Instagram та месенджерів."
+    },
+    "items": [
+      {
+        "key": "review-1",
+        "reviewText": "Чудова якість матеріалів і пошиття. Дуже зручно та практично!",
+        "customerName": "Олександр",
+        "reviewDate": "2026-05-18",
+        "rating": 5,
+        "sort": 1
+      },
+      {
+        "key": "review-2",
+        "reviewText": "Замовив другий автокейс — перший подарував другу. Рекомендую всім!",
+        "customerName": "Марина",
+        "reviewDate": "2026-04-02",
+        "rating": 5,
+        "sort": 2
+      },
+      {
+        "key": "review-3",
+        "reviewText": "Швидка доставка, якісна упаковка. Автокейс виглядає як на фото.",
+        "customerName": "Ігор",
+        "reviewDate": "2026-03-15",
+        "rating": 5,
+        "sort": 3
+      }
+    ],
+    "screenshots": []
+  },
+  "videoReviews": {
+    "enabled": true,
+    "title": "Відео-відгуки клієнтів",
+    "socialBadgeUrl": "https://media.carzo.com.ua/content/products/case/reviews/carzo-badge.webp",
+    "socialHandle": "carzo.ua",
+    "socialVerified": true,
+    "socialText": "22 000+ клієнтів обрали Carzo",
+    "stats": [
+      {
+        "value": "27%",
+        "text": "здійснюють повторну покупку"
+      },
+      {
+        "value": "<1%",
+        "text": "клієнтів у 2025 році скористалися обміном або поверненням"
+      },
+      {
+        "value": "100%",
+        "text": "знаються на якості"
+      }
+    ],
+    "videos": [
+      {
+        "id": "vr-01",
+        "title": "Відеовідгук 01",
+        "videoUrl": "https://media.carzo.com.ua/content/products/case/reviews/video/01.webm",
+        "coverUrl": "https://media.carzo.com.ua/content/products/case/reviews/cover/01.webp",
+        "sort": 1,
+        "isActive": true
+      },
+      {
+        "id": "vr-02",
+        "title": "Відеовідгук 02",
+        "videoUrl": "https://media.carzo.com.ua/content/products/case/reviews/video/02.webm",
+        "coverUrl": "https://media.carzo.com.ua/content/products/case/reviews/cover/02.webp",
+        "sort": 2,
+        "isActive": true
+      },
+      {
+        "id": "vr-03",
+        "title": "Відеовідгук 03",
+        "videoUrl": "https://media.carzo.com.ua/content/products/case/reviews/video/03.webm",
+        "coverUrl": "https://media.carzo.com.ua/content/products/case/reviews/cover/03.webp",
+        "sort": 3,
+        "isActive": true
+      }
+    ]
+  },
+  "siteSettings": {
+    "designInfoText": "Дизайни між собою нічим не відрізняються окрім візерунку.",
+    "featureMagneticText": "Магнітна система фіксації кришки",
+    "featureMaterialFlag": "/flag-de.svg",
+    "featureMaterialText": "Німецька автомобільна еко-шкіра",
+    "richSignoff": "З повагою, команда Carzo",
+    "mediaPlaceholder": "/media/landscape-placeholder.svg",
+    "siteFlag": "/flag-ua.svg"
+  }
+}
