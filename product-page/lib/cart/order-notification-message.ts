@@ -75,9 +75,8 @@ function positiveAmount(value: number): number {
 }
 
 /**
- * Telegram HTML message for a new Carzo order notification, styled like the
- * car-mat quote bot: bold text headings and one blank line
- * between blocks. Every value is escaped; calculations are never recomputed.
+ * Copy-ready Telegram HTML order message with payment requisites.
+ * Every dynamic value is escaped; calculations are never recomputed.
  */
 export function formatOrderNotificationHtml(
   order: OrderNotificationMessageInput,
@@ -86,7 +85,7 @@ export function formatOrderNotificationHtml(
 
   blocks.push(
     [
-      '<b>НОВЕ ЗАМОВЛЕННЯ CARZO</b>',
+      '<b>Вітаю, Ваше замовлення на сайті CARZO</b>',
       `<b>${escapeTelegramHtml(order.orderNumber)}</b>`,
     ].join('\n'),
   );
@@ -103,10 +102,10 @@ export function formatOrderNotificationHtml(
   const itemBlocks = order.items.map((item, index) =>
     itemBlock(item, index + 1, numbered),
   );
-  blocks.push(['<b>ТОВАРИ</b>', '', itemBlocks.join('\n\n')].join('\n'));
+  blocks.push(['<b>📦 ТОВАРИ</b>', '', itemBlocks.join('\n\n')].join('\n'));
 
   const costLines = [
-    '<b>ВАРТІСТЬ ЗАМОВЛЕННЯ</b>',
+    '<b>💰 ВАРТІСТЬ ЗАМОВЛЕННЯ</b>',
     `Кількість товарів: ${order.itemsQuantity} шт.`,
   ];
   const quantityDiscount = positiveAmount(order.quantityDiscount);
@@ -120,7 +119,7 @@ export function formatOrderNotificationHtml(
   costLines.push(`<b>До сплати: ${money(order.total)}</b>`);
   blocks.push(costLines.join('\n'));
 
-  const deliveryLines = ['<b>ДОСТАВКА</b>'];
+  const deliveryLines = ['<b>🚚 ДОСТАВКА</b>'];
   if (order.deliveryMethod.trim()) {
     deliveryLines.push(escapeTelegramHtml(order.deliveryMethod.trim()));
   }
@@ -134,13 +133,13 @@ export function formatOrderNotificationHtml(
 
   if (order.paymentOption.trim()) {
     blocks.push(
-      ['<b>ОПЛАТА</b>', escapeTelegramHtml(order.paymentOption.trim())].join('\n'),
+      ['<b>💳 ОПЛАТА</b>', escapeTelegramHtml(order.paymentOption.trim())].join('\n'),
     );
   }
 
   if (order.contactMethod.trim()) {
     blocks.push(
-      ['<b>ЗВ\'ЯЗОК</b>', escapeTelegramHtml(order.contactMethod.trim())].join('\n'),
+      ['<b>💬 ЗВ\'ЯЗОК</b>', escapeTelegramHtml(order.contactMethod.trim())].join('\n'),
     );
   }
 
@@ -155,6 +154,17 @@ export function formatOrderNotificationHtml(
   if (orderUrl) {
     blocks.push(`<a href="${escapeTelegramHtml(orderUrl)}">Замовлення</a>`);
   }
+
+  blocks.push([
+    '<b>🏦 РЕКВІЗИТИ</b>',
+    'Призначення платежу: оплата за товар',
+    'Найменування отримувача: ФОП Швець Євген Олександрович',
+    'Код отримувача: 3230114474',
+    'Назва банку: АТ КБ "ПРИВАТБАНК"',
+    'Рахунок отримувача:',
+    '',
+    'UA283052990000026005004911610',
+  ].join('\n'));
 
   return blocks.join('\n\n');
 }
