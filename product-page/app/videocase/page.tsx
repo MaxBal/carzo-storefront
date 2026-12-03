@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Phone, Send } from 'lucide-react';
+import { Send } from 'lucide-react';
 import Header from '@/components/Header';
 import CaseAssemblyVideo from '@/components/CaseAssemblyVideo';
 import { getSiteFlag } from '@/lib/content/site-flag';
@@ -54,10 +54,6 @@ export default async function CaseAssemblyPage() {
             <a className="videocase-contact videocase-contact-primary" href={CARZO_LINKS.messengers.telegram} target="_blank" rel="noopener noreferrer">
               <Send size={18} aria-hidden="true" />
               Написати в Telegram
-            </a>
-            <a className="videocase-contact videocase-contact-secondary" href={CARZO_LINKS.phone}>
-              <Phone size={18} aria-hidden="true" />
-              Зателефонувати
             </a>
           </div>
         </section>
