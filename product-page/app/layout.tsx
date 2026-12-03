@@ -1,6 +1,7 @@
 import './globals.css';
 import './form-controls.css';
 import type { Metadata } from 'next';
+import Script from 'next/script';
 import { Inter } from 'next/font/google';
 import CartProvider from '@/components/cart/CartProvider';
 import ModalProvider from '@/components/ModalProvider';
@@ -10,6 +11,7 @@ import { getBenefitModals } from '@/lib/content/global-modals';
 import { getSiteFlag } from '@/lib/content/site-flag';
 import MetaTrackingProvider from '@/components/MetaTrackingProvider';
 import { getMetaPublicConfig } from '@/lib/meta/config';
+import { isVercelProduction } from '@/lib/production-integrations';
 
 const inter = Inter({ subsets: ['latin', 'cyrillic'], fallback: ['Arial', 'sans-serif'] });
 
@@ -74,6 +76,15 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     <html lang="uk">
       <head>
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+        {isVercelProduction() && (
+          <Script id="microsoft-clarity" strategy="afterInteractive">
+            {`(function(c,l,a,r,i,t,y){
+              c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+              t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+              y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+            })(window, document, "clarity", "script", "znc098akif");`}
+          </Script>
+        )}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
