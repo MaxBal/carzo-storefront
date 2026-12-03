@@ -98,7 +98,8 @@ function ConfiguratorHeading({ children }: { children: ReactNode }) {
 }
 
 // Persists across client-side navigations, resets on full page load.
-let persistedFixation = 'none';
+let persistedFixation = 'bottom';
+const FIXATION_ORDER: Record<string, number> = { bottom: 0, wall: 1, both: 2, none: 3 };
 
 interface ProductOptionsProps {
   params: ProductParams;
@@ -112,6 +113,9 @@ export default function ProductOptions({ params, content }: ProductOptionsProps)
   const buyStartedRef = useRef(false);
   const { size, designSlug, brandId } = params;
   const { catalog, pricing, siteSettings } = content;
+  const fixationOptions = [...catalog.fixations].sort(
+    (a, b) => (FIXATION_ORDER[a.value] ?? 4) - (FIXATION_ORDER[b.value] ?? 4),
+  );
 
   const [selectedFixation, setSelectedFixation] = useState(persistedFixation);
   const [openModal, setOpenModal] = useState<'design' | 'size' | 'logo' | 'fixation' | null>(null);
@@ -405,7 +409,7 @@ export default function ProductOptions({ params, content }: ProductOptionsProps)
               className={selectClasses}
               style={{ height: 48 }}
             >
-              {catalog.fixations.map(opt => {
+              {fixationOptions.map(opt => {
                 const extra = getFixationExtra(opt, size);
                 const label = extra > 0 ? `${opt.label} +${extra} ₴` : `${opt.label} 0 ₴`;
                 return (
