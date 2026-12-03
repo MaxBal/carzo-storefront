@@ -159,11 +159,6 @@
   background: #7cedbe;
 }
 
-.videocase-contact-secondary:hover {
-  border-color: #666;
-  background: #171717;
-}
-
 .videocase-fallback {
   display: inline-block;
   margin-top: 16px;
