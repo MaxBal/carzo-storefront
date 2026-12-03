@@ -53,27 +53,27 @@ function render(overrides: Partial<OrderNotificationMessageInput>): string {
 describe('order notification message — structure', () => {
   it('renders all blocks for a single-item order without item numbering', () => {
     const text = render({});
-    assert.ok(text.startsWith('<b>НОВЕ ЗАМОВЛЕННЯ CARZO</b>\n<b>A-2026-1142</b>\n\n<b>Покупець</b>\n'));
+    assert.ok(text.startsWith('<b>Вітаю, Ваше замовлення на сайті CARZO</b>\n<b>A-2026-1142</b>\n\n<b>Покупець</b>\n'));
     for (const marker of [
-      '<b>НОВЕ ЗАМОВЛЕННЯ CARZO</b>',
+      '<b>Вітаю, Ваше замовлення на сайті CARZO</b>',
       '<b>A-2026-1142</b>',
       '<b>Покупець</b>',
       'Ім’я: Yevgen Shvets',
       'Телефон: +380931008292',
-      '<b>ТОВАРИ</b>',
+      '<b>📦 ТОВАРИ</b>',
       '<b>Автокейс L — Carzo 4.0</b>',
       'Кількість: 2 шт.',
       'Фіксація: без фіксації',
       'Вартість: 5 180 ₴',
-      '<b>ВАРТІСТЬ ЗАМОВЛЕННЯ</b>',
+      '<b>💰 ВАРТІСТЬ ЗАМОВЛЕННЯ</b>',
       'Кількість товарів: 2 шт.',
       '<b>До сплати: 5 180 ₴</b>',
-      '<b>ДОСТАВКА</b>',
+      '<b>🚚 ДОСТАВКА</b>',
       'У відділення',
       'Київ, Відділення №15: вул. Хрещатик, 1',
-      '<b>ОПЛАТА</b>',
+      '<b>💳 ОПЛАТА</b>',
       'Передоплата 200 ₴',
-      '<b>ЗВ\'ЯЗОК</b>',
+      '<b>💬 ЗВ\'ЯЗОК</b>',
       'Telegram',
     ]) {
       assert.ok(text.includes(marker), `missing: ${marker}`);
@@ -183,8 +183,8 @@ describe('order notification message — delivery, payment, contact', () => {
 
   it('renders full payment and a phone contact method', () => {
     const text = render({ paymentOption: 'Повна оплата', contactMethod: 'Зателефонувати' });
-    assert.ok(text.includes('<b>ОПЛАТА</b>\nПовна оплата'));
-    assert.ok(text.includes('<b>ЗВ\'ЯЗОК</b>\nЗателефонувати'));
+    assert.ok(text.includes('<b>💳 ОПЛАТА</b>\nПовна оплата'));
+    assert.ok(text.includes('<b>💬 ЗВ\'ЯЗОК</b>\nЗателефонувати'));
   });
 
   it('omits the payment block when no option was recorded', () => {
@@ -223,5 +223,34 @@ describe('order notification message — safety', () => {
     assert.ok(!render({}).includes('<a '));
     const withUrl = render({ orderUrl: 'https://admin.example/order/1' });
     assert.ok(withUrl.includes('<a href="https://admin.example/order/1">Замовлення</a>'));
+  });
+});
+
+describe('order notification message — payment requisites', () => {
+  it('appends the supplied bank details after the order, with IBAN on its own last line', () => {
+    const text = render({ customerComment: 'Доставка після 18:00' });
+    const bankBlock = [
+      '<b>🏦 РЕКВІЗИТИ</b>',
+      'Призначення платежу: оплата за товар',
+      'Найменування отримувача: ФОП Швець Євген Олександрович',
+      'Код отримувача: 3230114474',
+      'Назва банку: АТ КБ "ПРИВАТБАНК"',
+      'Рахунок отримувача:',
+      '',
+      'UA283052990000026005004911610',
+    ].join('\n');
+    assert.ok(text.endsWith(bankBlock));
+    assert.ok(text.indexOf('<b>🏦 РЕКВІЗИТИ</b>') > text.indexOf('Доставка після 18:00'));
+    assert.equal(text.split('UA283052990000026005004911610').length - 1, 1);
+  });
+
+  it('keeps the selected payment terms and authoritative total alongside the same requisites', () => {
+    for (const paymentOption of ['Передоплата 200 ₴', 'Повна оплата']) {
+      const text = render({ paymentOption, total: 2639 });
+      assert.ok(text.includes(`<b>💳 ОПЛАТА</b>\n${paymentOption}`));
+      assert.ok(text.includes('<b>До сплати: 2 639 ₴</b>'));
+      assert.ok(text.endsWith('UA283052990000026005004911610'));
+      assert.ok(!text.includes(String.fromCharCode(92) + 'uD83D'), 'emojis must not become literal Unicode escapes');
+    }
   });
 });
