@@ -119,6 +119,11 @@
   transform-origin: center;
 }
 
+.overview-btn__camera {
+  align-items: center;
+  justify-content: center;
+}
+
 .configurator-logo-info {
   display: inline-grid;
   width: 18px;
