@@ -3,7 +3,8 @@
 import { useState, useEffect, useRef, type ReactNode } from 'react';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
-import { Camera, ShoppingCart, Check, ArrowUpRight, ChevronRight, Info, Minus, Plus, Magnet, ShieldCheck } from 'lucide-react';
+import { Camera, Columns2, ShoppingCart, Check, ArrowUpRight, Info, Minus, Plus, Magnet, ShieldCheck } from 'lucide-react';
+import ConfiguratorInfoButton from './ConfiguratorInfoButton';
 import BenefitCards from './BenefitCards';
 import InfoModal from './InfoModal';
 import LogoModal from './LogoModal';
@@ -294,14 +295,9 @@ export default function ProductOptions({ params, content }: ProductOptionsProps)
               <span className="h-2 w-2 shrink-0 rounded-full bg-[#5ce4ab] shadow-[0_0_6px_2px_rgba(92,228,171,0.45)]" aria-hidden="true" />
               <ConfiguratorHeading>Дизайн {selectedDesignVersion}</ConfiguratorHeading>
             </div>
-            <button
-              type="button"
-              className="overview-btn"
-              onClick={() => setOpenModal('design')}
-            >
-              про дизайни
-              <ChevronRight size={13} strokeWidth={1.7} aria-hidden="true" />
-            </button>
+            <ConfiguratorInfoButton kind="design" icon={Columns2} onClick={() => setOpenModal('design')}>
+              Про дизайни
+            </ConfiguratorInfoButton>
           </div>
 
           <div className="flex flex-wrap gap-2" role="group" aria-label="Оберіть дизайн">
@@ -344,14 +340,9 @@ export default function ProductOptions({ params, content }: ProductOptionsProps)
         <div className="mt-6">
           <div className="mb-3 flex items-center justify-between">
             <ConfiguratorHeading>Розмір</ConfiguratorHeading>
-            <button
-              className="overview-btn"
-              onClick={() => setOpenModal('size')}
-            >
-              <Camera size={13} strokeWidth={1.7} />
-              в середині
-              <ChevronRight size={13} strokeWidth={1.7} />
-            </button>
+            <ConfiguratorInfoButton kind="size" icon={Camera} onClick={() => setOpenModal('size')}>
+              Фото всередині
+            </ConfiguratorInfoButton>
           </div>
 
           <div className="grid grid-cols-2 gap-2">
@@ -391,14 +382,9 @@ export default function ProductOptions({ params, content }: ProductOptionsProps)
         <div className="mt-6">
           <div className="mb-3 flex items-center justify-between">
             <ConfiguratorHeading>Фіксація</ConfiguratorHeading>
-            <button
-              className="overview-btn"
-              onClick={() => setOpenModal('fixation')}
-            >
-              <Camera size={13} strokeWidth={1.7} />
-              фіксації
-              <ChevronRight size={13} strokeWidth={1.7} />
-            </button>
+            <ConfiguratorInfoButton kind="fixation" icon={Camera} onClick={() => setOpenModal('fixation')}>
+              Фото фіксації
+            </ConfiguratorInfoButton>
           </div>
 
           <div className="relative">
@@ -424,11 +410,11 @@ export default function ProductOptions({ params, content }: ProductOptionsProps)
         {/* Brand selector section */}
         <div className="mt-6">
           <div>
-            <ConfiguratorHeading>Марка автомобіля</ConfiguratorHeading>
+            <ConfiguratorHeading>Варіанти лого</ConfiguratorHeading>
           </div>
           <div className="mb-[11px] mt-[5px] flex items-center gap-1.5">
             <Info size={13} strokeWidth={1.5} className="flex-shrink-0 text-[#5ce4ab]" />
-            <span className="text-[12px] font-light leading-[1.45] tracking-[0.06em] text-[#777777] sm:text-[13px]">Оберіть марку, щоб переглянути фото лого</span>
+            <span className="text-[13px] font-light leading-[1.45] tracking-[-0.01em] text-[#555555] sm:text-[14px]">Оберіть марку, щоб переглянути фото</span>
           </div>
 
           <div className="relative">
