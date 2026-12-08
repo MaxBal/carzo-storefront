@@ -118,10 +118,10 @@ export default function ConfiguratorInfoButton({ kind, icon: Icon, children, onC
     <button ref={buttonRef} type="button" className="overview-btn" data-configurator-info={kind}
       onFocus={dismiss} onClick={() => { dismiss(); onClick(); }}>
       {Icon ? <span ref={iconRef} className="overview-btn__icon" aria-hidden="true">
-        <Icon size={13} strokeWidth={1.7} />
+        <Icon size={13} strokeWidth={1.7} fill="#303030" />
       </span> : null}
       {children}
-      <ChevronRight size={13} strokeWidth={1.7} className="shrink-0 text-white" aria-hidden="true" />
+      <ChevronRight size={13} strokeWidth={1.7} className="shrink-0 text-[#303030]" aria-hidden="true" />
     </button>
   );
 }
