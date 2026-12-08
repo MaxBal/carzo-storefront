@@ -97,10 +97,10 @@
   min-height: 24px;
   flex-shrink: 0;
   padding: 2px 7px;
-  border: 1px solid #e5e7eb;
+  border: 1px solid #080808;
   border-radius: 6px;
-  background: #fafafa;
-  color: #4d4d4d;
+  background: #080808;
+  color: #fff;
   font: inherit;
   font-size: 14px;
   font-weight: 400;
@@ -110,21 +110,35 @@
   transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
 }
 
+.overview-btn__icon {
+  display: inline-flex;
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+  color: #5ce4ab;
+  transform-origin: center;
+}
+
 @media (hover: hover) {
   .overview-btn:hover {
-    border-color: #cfcfcf;
-    background: #f3f3f3;
-    color: #222;
+    border-color: #222;
+    background: #222;
+    color: #fff;
   }
 }
 
 .overview-btn:active {
-  background: #ececec;
+  background: #1a1a1a;
 }
 
 .overview-btn:focus-visible {
   outline: 2px solid #858585;
   outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .overview-btn { transition: none; }
+  .overview-btn__icon { transform: none !important; filter: none !important; }
 }
 
 @media (hover: hover) {
