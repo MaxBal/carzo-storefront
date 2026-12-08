@@ -110,15 +110,10 @@ export default function ConfiguratorInfoButton({ kind, icon: Icon, children, onC
   children: ReactNode;
   onClick: () => void;
 }) {
-  const buttonRef = useRef<HTMLButtonElement>(null);
-  const iconRef = useRef<HTMLSpanElement>(null);
-  const dismiss = useIconPulse(kind, iconRef, buttonRef);
-
   return (
-    <button ref={buttonRef} type="button" className="overview-btn" data-configurator-info={kind}
-      onFocus={dismiss} onClick={() => { dismiss(); onClick(); }}>
-      {Icon ? <span ref={iconRef} className="overview-btn__icon" aria-hidden="true">
-        <Icon size={13} strokeWidth={1.7} fill="#303030" />
+    <button type="button" className="overview-btn" data-configurator-info={kind} onClick={onClick}>
+      {Icon ? <span className="overview-btn__icon overview-btn__camera" aria-hidden="true">
+        <Icon size={16} strokeWidth={1.7} fill="#303030" className="shrink-0" />
       </span> : null}
       {children}
       <ChevronRight size={13} strokeWidth={1.7} className="shrink-0 text-[#303030]" aria-hidden="true" />

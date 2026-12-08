@@ -383,7 +383,7 @@ export default function ProductOptions({ params, content }: ProductOptionsProps)
           <div className="mb-3 flex items-center justify-between">
             <ConfiguratorHeading>Фіксація</ConfiguratorHeading>
             <ConfiguratorInfoButton kind="fixation" icon={Camera} onClick={() => setOpenModal('fixation')}>
-              фіксація
+              фіксації
             </ConfiguratorInfoButton>
           </div>
 
