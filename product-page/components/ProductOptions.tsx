@@ -3,8 +3,8 @@
 import { useState, useEffect, useRef, type ReactNode } from 'react';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
-import { Camera, Columns2, ShoppingCart, Check, ArrowUpRight, Info, Minus, Plus, Magnet, ShieldCheck } from 'lucide-react';
-import ConfiguratorInfoButton from './ConfiguratorInfoButton';
+import { Camera, ShoppingCart, Check, ArrowUpRight, Minus, Plus, Magnet, ShieldCheck } from 'lucide-react';
+import ConfiguratorInfoButton, { ConfiguratorLogoInfoIcon } from './ConfiguratorInfoButton';
 import BenefitCards from './BenefitCards';
 import InfoModal from './InfoModal';
 import LogoModal from './LogoModal';
@@ -295,7 +295,7 @@ export default function ProductOptions({ params, content }: ProductOptionsProps)
               <span className="h-2 w-2 shrink-0 rounded-full bg-[#5ce4ab] shadow-[0_0_6px_2px_rgba(92,228,171,0.45)]" aria-hidden="true" />
               <ConfiguratorHeading>Дизайн {selectedDesignVersion}</ConfiguratorHeading>
             </div>
-            <ConfiguratorInfoButton kind="design" icon={Columns2} onClick={() => setOpenModal('design')}>
+            <ConfiguratorInfoButton kind="design" onClick={() => setOpenModal('design')}>
               про дизайни
             </ConfiguratorInfoButton>
           </div>
@@ -413,8 +413,8 @@ export default function ProductOptions({ params, content }: ProductOptionsProps)
             <ConfiguratorHeading>Варіанти лого</ConfiguratorHeading>
           </div>
           <div className="mb-[11px] mt-[5px] flex items-center gap-1.5">
-            <Info size={13} strokeWidth={1.5} className="flex-shrink-0 text-[#5ce4ab]" />
-            <span className="text-[13px] font-light leading-[1.45] tracking-[-0.01em] text-[#555555] sm:text-[14px]">Оберіть марку, щоб переглянути фото</span>
+            <ConfiguratorLogoInfoIcon />
+            <span className="text-[14px] font-normal leading-[1.45] tracking-[-0.01em] text-[#333333] sm:text-[15px]">Оберіть марку, щоб переглянути фото</span>
           </div>
 
           <div className="relative">

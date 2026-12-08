@@ -1,36 +1,29 @@
 'use client';
 
-import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
-import { ChevronRight, type LucideIcon } from 'lucide-react';
+import { createContext, useContext, useEffect, useRef, useState, type ReactNode, type RefObject } from 'react';
+import { ChevronRight, Info, type LucideIcon } from 'lucide-react';
 
-type InfoKind = 'design' | 'size' | 'fixation';
+type InfoKind = 'design' | 'size' | 'fixation' | 'logo';
 type PulseBudget = { used: number; nextAt: number; dismissed: boolean; listeners: Set<() => void> };
 const PulseContext = createContext<Record<InfoKind, PulseBudget> | null>(null);
 const newBudget = (): PulseBudget => ({ used: 0, nextAt: 0, dismissed: false, listeners: new Set() });
-const START_DELAY: Record<InfoKind, number> = { design: 500, size: 1400, fixation: 2300 };
+const START_DELAY: Record<InfoKind, number> = { design: 500, size: 1400, fixation: 2300, logo: 3200 };
 
 /** Share the three-pulse limit between the desktop and mobile configurators. */
 export function ConfiguratorInfoProvider({ children }: { children: ReactNode }) {
-  const [budgets] = useState(() => ({ design: newBudget(), size: newBudget(), fixation: newBudget() }));
+  const [budgets] = useState(() => ({ design: newBudget(), size: newBudget(), fixation: newBudget(), logo: newBudget() }));
   return <PulseContext.Provider value={budgets}>{children}</PulseContext.Provider>;
 }
 
-export default function ConfiguratorInfoButton({ kind, icon: Icon, children, onClick }: {
-  kind: InfoKind;
-  icon: LucideIcon;
-  children: ReactNode;
-  onClick: () => void;
-}) {
+function useIconPulse(kind: InfoKind, iconRef: RefObject<HTMLElement>, visibilityRef: RefObject<HTMLElement>, subtle = false) {
   const shared = useContext(PulseContext);
   const [localBudget] = useState(newBudget);
   const budget = shared?.[kind] ?? localBudget;
-  const buttonRef = useRef<HTMLButtonElement>(null);
-  const iconRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
-    const button = buttonRef.current;
+    const anchor = visibilityRef.current;
     const icon = iconRef.current;
-    if (!button || !icon || !window.IntersectionObserver || !icon.animate) return;
+    if (!anchor || !icon || !window.IntersectionObserver || !icon.animate) return;
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
     let inView = false;
     let running = false;
@@ -53,7 +46,9 @@ export default function ConfiguratorInfoButton({ kind, icon: Icon, children, onC
         budget.nextAt = performance.now() + 4800;
         const pulse = icon.animate([
           { transform: 'scale(1)', filter: 'drop-shadow(0 0 0 rgba(92, 228, 171, 0))' },
-          { transform: 'scale(1.22)', filter: 'drop-shadow(0 0 4px rgba(92, 228, 171, 0.6))' },
+          { transform: subtle ? 'scale(1.12)' : 'scale(1.22)', filter: subtle
+            ? 'drop-shadow(0 0 2px rgba(92, 228, 171, 0.35))'
+            : 'drop-shadow(0 0 4px rgba(92, 228, 171, 0.6))' },
           { transform: 'scale(1)', filter: 'drop-shadow(0 0 0 rgba(92, 228, 171, 0))' },
         ], { duration: 1000, easing: 'ease-in-out' });
         animation = pulse;
@@ -77,7 +72,7 @@ export default function ConfiguratorInfoButton({ kind, icon: Icon, children, onC
     }, { threshold: 0.5 });
 
     budget.listeners.add(cancel);
-    observer.observe(button);
+    observer.observe(anchor);
     motion.addEventListener('change', update);
     document.addEventListener('visibilitychange', update);
     return () => {
@@ -87,21 +82,46 @@ export default function ConfiguratorInfoButton({ kind, icon: Icon, children, onC
       motion.removeEventListener('change', update);
       document.removeEventListener('visibilitychange', update);
     };
-  }, [budget, kind]);
+  }, [budget, kind, iconRef, visibilityRef, subtle]);
 
-  const dismiss = () => {
+  return () => {
     budget.dismissed = true;
     budget.listeners.forEach(cancel => cancel());
   };
+}
+
+export function ConfiguratorLogoInfoIcon() {
+  const circleRef = useRef<HTMLSpanElement>(null);
+  const iconRef = useRef<HTMLSpanElement>(null);
+  useIconPulse('logo', iconRef, circleRef, true);
+
+  return (
+    <span ref={circleRef} className="configurator-logo-info" aria-hidden="true">
+      <span ref={iconRef} className="overview-btn__icon">
+        <Info size={13} strokeWidth={1.5} />
+      </span>
+    </span>
+  );
+}
+
+export default function ConfiguratorInfoButton({ kind, icon: Icon, children, onClick }: {
+  kind: Exclude<InfoKind, 'logo'>;
+  icon?: LucideIcon;
+  children: ReactNode;
+  onClick: () => void;
+}) {
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const iconRef = useRef<HTMLSpanElement>(null);
+  const dismiss = useIconPulse(kind, iconRef, buttonRef);
 
   return (
     <button ref={buttonRef} type="button" className="overview-btn" data-configurator-info={kind}
       onFocus={dismiss} onClick={() => { dismiss(); onClick(); }}>
-      <span ref={iconRef} className="overview-btn__icon" aria-hidden="true">
+      {Icon ? <span ref={iconRef} className="overview-btn__icon" aria-hidden="true">
         <Icon size={13} strokeWidth={1.7} />
-      </span>
+      </span> : null}
       {children}
-      <ChevronRight size={13} strokeWidth={1.7} className="shrink-0" aria-hidden="true" />
+      <ChevronRight size={13} strokeWidth={1.7} className="shrink-0 text-white" aria-hidden="true" />
     </button>
   );
 }
