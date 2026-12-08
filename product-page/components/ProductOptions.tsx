@@ -296,7 +296,7 @@ export default function ProductOptions({ params, content }: ProductOptionsProps)
               <ConfiguratorHeading>Дизайн {selectedDesignVersion}</ConfiguratorHeading>
             </div>
             <ConfiguratorInfoButton kind="design" icon={Columns2} onClick={() => setOpenModal('design')}>
-              Про дизайни
+              про дизайни
             </ConfiguratorInfoButton>
           </div>
 
@@ -341,7 +341,7 @@ export default function ProductOptions({ params, content }: ProductOptionsProps)
           <div className="mb-3 flex items-center justify-between">
             <ConfiguratorHeading>Розмір</ConfiguratorHeading>
             <ConfiguratorInfoButton kind="size" icon={Camera} onClick={() => setOpenModal('size')}>
-              Фото всередині
+              в середині
             </ConfiguratorInfoButton>
           </div>
 
@@ -383,7 +383,7 @@ export default function ProductOptions({ params, content }: ProductOptionsProps)
           <div className="mb-3 flex items-center justify-between">
             <ConfiguratorHeading>Фіксація</ConfiguratorHeading>
             <ConfiguratorInfoButton kind="fixation" icon={Camera} onClick={() => setOpenModal('fixation')}>
-              Фото фіксації
+              фіксація
             </ConfiguratorInfoButton>
           </div>
 
