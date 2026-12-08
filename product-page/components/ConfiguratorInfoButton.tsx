@@ -53,14 +53,14 @@ export default function ConfiguratorInfoButton({ kind, icon: Icon, children, onC
         budget.nextAt = performance.now() + 4800;
         const pulse = icon.animate([
           { transform: 'scale(1)', filter: 'drop-shadow(0 0 0 rgba(92, 228, 171, 0))' },
-          { transform: 'scale(1.12)', filter: 'drop-shadow(0 0 3px rgba(92, 228, 171, 0.36))' },
+          { transform: 'scale(1.22)', filter: 'drop-shadow(0 0 4px rgba(92, 228, 171, 0.6))' },
           { transform: 'scale(1)', filter: 'drop-shadow(0 0 0 rgba(92, 228, 171, 0))' },
-        ], { duration: 800, easing: 'ease-in-out' });
+        ], { duration: 1000, easing: 'ease-in-out' });
         animation = pulse;
         pulse.finished.then(() => {
           if (animation !== pulse) return;
           animation = null;
-          schedule(4000); // 4.8 seconds between pulse starts, including the animation.
+          schedule(3800); // 4.8 seconds between pulse starts, including the animation.
         }).catch(() => { /* Leaving the viewport or interacting cancels this pulse. */ });
       }, Math.max(delay, budget.nextAt - performance.now()));
     };
