@@ -2,6 +2,8 @@
 
 import '@/app/homepage.css';
 import type { HomepageData } from '@/lib/content/homepage';
+import DeferredLoopVideo from './DeferredLoopVideo';
+import ManagedProductImage from './ManagedProductImage';
 
 const Arrow = () => <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg>;
 
@@ -32,7 +34,9 @@ export default function HomePageContent({ data, siteFlag = '/flag-ua.svg' }: Hom
               className={`hp-product ${index === 0 ? 'hp-product-case' : 'hp-product-mats'}`}
               href={product.href}
             >
-              <img src={product.image} alt={product.alt}/>
+              <ManagedProductImage src={product.image} fallbackSrc="/placeholder.svg" alt={product.alt}
+                width={1080} height={index === 0 ? 1080 : 1297} priority={index === 0}
+                sizes="(max-width: 767px) 100vw, (max-width: 1199px) 50vw, 34vw" />
               <i/><small>{product.tag}</small><strong>{product.title}</strong><b><Arrow/></b>
             </a>
           ))}
@@ -42,9 +46,7 @@ export default function HomePageContent({ data, siteFlag = '/flag-ua.svg' }: Hom
       <section className="hp-badges" id="badges">
         <div className="hp-title hp-light"><p className="hp-eyebrow">{data.badges.eyebrow}</p><h2>{data.badges.title}</h2><p>{data.badges.description}</p></div>
         <div className="hp-badge-scene">
-          <video className="hp-badge-video" autoPlay muted loop playsInline preload="metadata" aria-label="Металеві автомобільні шильди Carzo">
-            <source src={data.badges.videoUrl} type="video/mp4"/>
-          </video>
+          <DeferredLoopVideo src={data.badges.videoUrl} className="hp-badge-video" label="Металеві автомобільні шильди Carzo" />
           <span className="hp-video-gradient"/>
           <em>{data.badges.sizeLabel}</em>
         </div>

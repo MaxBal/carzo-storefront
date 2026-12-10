@@ -50,13 +50,28 @@ it('seeds the confirmed SKUs once, reads authoritative offers, and exports mixed
     delete process.env.VERCEL; delete process.env.VERCEL_ENV;
     resetSupabaseAdminClientForTests();
     const tables = ['products', 'product_variants', 'product_option_groups', 'product_option_choices'];
+    let requests = 0;
     globalThis.fetch = async (input, init) => {
+      requests++;
       const url = new URL(input instanceof Request ? input.url : String(input));
       assert.equal(url.origin, 'http://127.0.0.1:5455');
       assert.equal(init?.method ?? 'GET', 'GET', 'catalog reads cannot create orders');
       const table = url.pathname.split('/').pop()!; assert.ok(tables.includes(table));
       let rows = (await db.query<Record<string, unknown>>(`select * from ${table}`)).rows;
+      if (table === 'products' && url.searchParams.get('select')?.includes('variants:product_variants')) {
+        assert.equal(url.searchParams.get('variants.status'), 'eq.published');
+        assert.equal(url.searchParams.get('groups.status'), 'eq.published');
+        assert.equal(url.searchParams.get('groups.choices.status'), 'eq.published');
+        assert.equal(init?.cache, 'no-store');
+        rows = (await db.query<Record<string, unknown>>(`select p.*,
+          coalesce((select json_agg(v) from product_variants v where v.product_id=p.id and v.status='published'), '[]') variants,
+          coalesce((select json_agg(g) from (select g0.*,
+            coalesce((select json_agg(c order by c.sort) from product_option_choices c where c.group_id=g0.id and c.status='published'), '[]') choices
+            from product_option_groups g0 where g0.product_id=p.id and g0.status='published' order by g0.sort) g), '[]') groups
+          from products p`)).rows;
+      }
       url.searchParams.forEach((filter, column) => {
+        if (column.includes('.')) return; // Embedded filters are represented by the SQL above.
         if (filter.startsWith('eq.')) rows = rows.filter(row => String(row[column]) === filter.slice(3));
         if (filter.startsWith('in.(')) rows = rows.filter(row => filter.slice(4, -1).split(',').includes(String(row[column])));
       });
@@ -67,7 +82,9 @@ it('seeds the confirmed SKUs once, reads authoritative offers, and exports mixed
     };
     const tiers = [{ key: 'two', minQuantity: 2, amount: 200, sort: 1 }, { key: 'three', minQuantity: 3, amount: 500, sort: 2 }];
     for (const design of PROTECTOR_DESIGNS) {
+      const beforeRead = requests;
       const product = await loadCommerceProductBySlug(design.productSlug); assert.ok(product);
+      assert.equal(requests - beforeRead, 1, 'a complete published product is loaded in one live request');
       const offer = protectorOffer(product, design, brands)!;
       assert.equal(offer.price, 849); assert.equal(offer.sku, `SP${design.version}`); assert.equal(offer.canOrder, true);
       assert.deepEqual(product.variants[0].shippingProfile, { lengthCm: 45, widthCm: 10, heightCm: 10, weightKg: 1.5 });
@@ -93,6 +110,17 @@ it('seeds the confirmed SKUs once, reads authoritative offers, and exports mixed
       assert.equal(payload.products.reduce((sum, line) => sum + line.price * line.quantity, 0) - payload.discount_amount!, mixed.total);
       assert.throws(() => protectorOffer({ ...product, optionGroups: [] }, design, brands));
       assert.throws(() => quoteCatalogItem({ ...item, options: { logo: 'unknown' } }, product));
+      await db.query("update product_option_choices set status='draft' where group_id=$1 and key='bmw'", [
+        (await db.query<{id: string}>('select id from product_option_groups where product_id=$1', [product.id])).rows[0].id,
+      ]);
+      assert.ok(!(await loadCommerceProductBySlug(design.productSlug))!.optionGroups[0].choices.some(choice => choice.key === 'bmw'), 'draft nested choices must not leak');
+      await db.query("update product_option_choices set status='published' where key='bmw'");
+      await db.query("update product_variants set status='draft' where product_id=$1", [product.id]);
+      assert.deepEqual((await loadCommerceProductBySlug(design.productSlug))!.variants, [], 'draft nested variants must not leak');
+      await db.query("update product_variants set status='published' where product_id=$1", [product.id]);
+      await db.query("update product_option_groups set status='draft' where product_id=$1", [product.id]);
+      assert.deepEqual((await loadCommerceProductBySlug(design.productSlug))!.optionGroups, [], 'draft nested groups must not leak');
+      await db.query("update product_option_groups set status='published' where product_id=$1", [product.id]);
       await db.query('update product_variants set price=899 where product_id=$1', [product.id]);
       const changed = await loadCommerceProductBySlug(design.productSlug); assert.equal(changed!.variants[0].price, 899);
       await db.exec(seed); assert.equal((await loadCommerceProductBySlug(design.productSlug))!.variants[0].price, 899, 'seed must never overwrite later commercial changes');

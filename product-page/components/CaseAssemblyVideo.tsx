@@ -1,9 +1,9 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import Image from 'next/image';
+import ManagedProductImage from './ManagedProductImage';
 import { Play } from 'lucide-react';
-import VideoModal from '@/components/VideoModal';
+import { VideoModal } from './LazyModals';
 
 export default function CaseAssemblyVideo({ posterSrc, videoSrc }: { posterSrc: string; videoSrc: string }) {
   const [isOpen, setIsOpen] = useState(false);
@@ -22,8 +22,8 @@ export default function CaseAssemblyVideo({ posterSrc, videoSrc }: { posterSrc: 
     <>
       <button ref={playButton} type="button" className="videocase-video" onClick={() => setIsOpen(true)}
         aria-label="Переглянути відеоінструкцію зі збірки автокейсу">
-        <Image src={posterSrc} alt="Збірка автокейсу Carzo" width={1670} height={941}
-          priority unoptimized sizes="(max-width: 767px) 100vw, 1180px" />
+        <ManagedProductImage src={posterSrc} fallbackSrc="/placeholder.svg" alt="Збірка автокейсу Carzo" width={1670} height={941}
+          priority sizes="(max-width: 767px) 100vw, 1180px" />
         <span className="videocase-play" aria-hidden="true"><Play fill="currentColor" /></span>
       </button>
       {isOpen && (

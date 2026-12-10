@@ -2,6 +2,7 @@
 
 import '@/app/about.css';
 import type { AboutData } from '@/lib/content/about';
+import ManagedProductImage from './ManagedProductImage';
 
 interface AboutPageContentProps {
   data: AboutData;
@@ -46,11 +47,15 @@ export default function AboutPageContent({ data }: AboutPageContentProps) {
                   <p>{block.paragraph2}</p>
                 </div>
                 <div className="process-media">
-                  <img
+                  <ManagedProductImage
                     src={processImages[i]}
+                    fallbackSrc="/placeholder.svg"
                     alt={block.title}
                     width={1672}
                     height={941}
+                    loading="lazy"
+                    decoding="async"
+                    sizes="(max-width: 767px) 100vw, 55vw"
                   />
                 </div>
               </div>

@@ -1,0 +1,158 @@
+{
+  "https://media.carzo.com.ua/content/products/seat-back-protector/design-2.0/01.webp?v=20261210-compressed": {
+    "thumbnail": "/media/seat-back-protector/4de3abc5d010-160.webp",
+    "src": "/media/seat-back-protector/0a216decd2fe-768.webp",
+    "width": 1145,
+    "height": 1374,
+    "variants": [
+      {
+        "src": "/media/seat-back-protector/9af28907a20a-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/media/seat-back-protector/0a216decd2fe-768.webp",
+        "width": 768
+      },
+      {
+        "src": "/media/seat-back-protector/d2eb1911bbe0-960.webp",
+        "width": 960
+      }
+    ]
+  },
+  "https://media.carzo.com.ua/content/products/seat-back-protector/design-2.0/02.webp?v=20261210-compressed": {
+    "thumbnail": "/media/seat-back-protector/8966cf5e93f4-160.webp",
+    "src": "/media/seat-back-protector/b348f07eb0fa-768.webp",
+    "width": 1143,
+    "height": 1376,
+    "variants": [
+      {
+        "src": "/media/seat-back-protector/faa769a7c8cb-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/media/seat-back-protector/b348f07eb0fa-768.webp",
+        "width": 768
+      },
+      {
+        "src": "/media/seat-back-protector/84c43e5f581c-960.webp",
+        "width": 960
+      }
+    ]
+  },
+  "https://media.carzo.com.ua/content/products/seat-back-protector/design-3.0/01.webp?v=20261210-compressed": {
+    "thumbnail": "/media/seat-back-protector/f08f88eb253f-160.webp",
+    "src": "/media/seat-back-protector/cae8b54aefc0-768.webp",
+    "width": 1122,
+    "height": 1402,
+    "variants": [
+      {
+        "src": "/media/seat-back-protector/b6d70575b08b-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/media/seat-back-protector/cae8b54aefc0-768.webp",
+        "width": 768
+      },
+      {
+        "src": "/media/seat-back-protector/f25a1f9f979e-960.webp",
+        "width": 960
+      }
+    ]
+  },
+  "https://media.carzo.com.ua/content/products/seat-back-protector/design-3.0/02.webp?v=20261210-compressed": {
+    "thumbnail": "/media/seat-back-protector/d840a680fdb1-160.webp",
+    "src": "/media/seat-back-protector/4a42376f3f19-768.webp",
+    "width": 1143,
+    "height": 1376,
+    "variants": [
+      {
+        "src": "/media/seat-back-protector/e124edb8f131-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/media/seat-back-protector/4a42376f3f19-768.webp",
+        "width": 768
+      },
+      {
+        "src": "/media/seat-back-protector/87d562ee6d7b-960.webp",
+        "width": 960
+      }
+    ]
+  },
+  "https://media.carzo.com.ua/content/products/seat-back-protector/design-4.0/01.webp?v=20261210-compressed": {
+    "thumbnail": "/media/seat-back-protector/00dfa2799821-160.webp",
+    "src": "/media/seat-back-protector/814f115a3671-768.webp",
+    "width": 1122,
+    "height": 1402,
+    "variants": [
+      {
+        "src": "/media/seat-back-protector/afc5eb747c2f-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/media/seat-back-protector/814f115a3671-768.webp",
+        "width": 768
+      },
+      {
+        "src": "/media/seat-back-protector/66a5cd675a2f-960.webp",
+        "width": 960
+      }
+    ]
+  },
+  "https://media.carzo.com.ua/content/products/seat-back-protector/design-4.0/02.webp?v=20261210-compressed": {
+    "thumbnail": "/media/seat-back-protector/413e41d70e99-160.webp",
+    "src": "/media/seat-back-protector/1b0547b943e9-768.webp",
+    "width": 1143,
+    "height": 1376,
+    "variants": [
+      {
+        "src": "/media/seat-back-protector/494fe456c611-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/media/seat-back-protector/1b0547b943e9-768.webp",
+        "width": 768
+      },
+      {
+        "src": "/media/seat-back-protector/61adb55110b8-960.webp",
+        "width": 960
+      }
+    ]
+  },
+  "https://media.carzo.com.ua/content/products/seat-back-protector/sizeuniversal.webp?v=20261210-compressed": {
+    "thumbnail": "/media/seat-back-protector/61899f4463d9-160.webp",
+    "src": "/media/seat-back-protector/43ed904dd6d4-768.webp",
+    "width": 1080,
+    "height": 1300,
+    "variants": [
+      {
+        "src": "/media/seat-back-protector/3a3fd858bc61-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/media/seat-back-protector/43ed904dd6d4-768.webp",
+        "width": 768
+      }
+    ]
+  },
+  "https://media.carzo.com.ua/content/products/seat-back-protector/cover-video.webp?v=20261210-compressed": {
+    "thumbnail": "/media/seat-back-protector/8b45b83ee706-160.webp",
+    "src": "/media/seat-back-protector/cdd122d710cf-768.webp",
+    "width": 1080,
+    "height": 1300,
+    "variants": [
+      {
+        "src": "/media/seat-back-protector/291231862568-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/media/seat-back-protector/cdd122d710cf-768.webp",
+        "width": 768
+      },
+      {
+        "src": "/media/seat-back-protector/b274bdff7b56-960.webp",
+        "width": 960
+      }
+    ]
+  }
+}

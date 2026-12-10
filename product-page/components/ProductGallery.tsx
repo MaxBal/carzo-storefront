@@ -5,7 +5,7 @@ import { Play } from 'lucide-react';
 import type { GalleryImage } from '@/lib/content/types';
 import { buildProductGallery, type GalleryVideo, type ProductGalleryMedia } from '@/lib/content/gallery';
 import ManagedProductImage from '@/components/ManagedProductImage';
-import VideoModal from '@/components/VideoModal';
+import { VideoModal } from './LazyModals';
 
 type ProductGalleryProps = ({ images: GalleryImage[]; media?: never } | { media: ProductGalleryMedia[]; images?: never }) & {
   selectionKey: string;
@@ -44,7 +44,7 @@ function Thumbnail({ item, active, index, onClick, selectionColor }: { item: Pro
     data-gallery-thumbnail={item.kind}
     className={`relative h-[60px] w-[60px] flex-shrink-0 overflow-hidden rounded-[10px] border-[1.5px] bg-gray-100 transition-[border-color,background-color] motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#777777] focus-visible:ring-offset-2 md:h-20 md:w-20 ${active ? selectionColor === 'mint' ? 'border-[#5ce4ab]' : 'border-[#1A1A1A]' : 'border-[#E5E7EB]'}`}>
     <ManagedProductImage src={item.src} fallbackSrc={item.fallbackSrc} isPlaceholder={item.isPlaceholder}
-      alt={item.kind === 'video' ? `Обкладинка відео: ${item.title}` : item.alt} fill loading="lazy" decoding="async" sizes="80px" />
+      alt={item.kind === 'video' ? `Обкладинка відео: ${item.title}` : item.alt} fill loading="lazy" decoding="async" sizes="80px" thumbnail />
     {item.kind === 'video' && <span className="absolute inset-0 flex items-center justify-center bg-black/20 text-white" aria-hidden="true"><Play className="h-5 w-5 fill-current drop-shadow-md md:h-6 md:w-6" /></span>}
   </button>;
 }
@@ -120,6 +120,6 @@ export default function ProductGallery({ images, media, selectionKey, aspectRati
         {items.map((item, i) => <Thumbnail key={item.key} item={item} active={i === safeActive} index={i} onClick={() => select(i)} selectionColor={selectionColor} />)}
       </div>
     </div>
-    <VideoModal src={playingVideo?.videoSrc ?? ''} isOpen={Boolean(playingVideo)} onClose={() => setPlayingVideo(null)} />
+    {playingVideo && <VideoModal src={playingVideo.videoSrc} isOpen onClose={() => setPlayingVideo(null)} />}
   </>;
 }

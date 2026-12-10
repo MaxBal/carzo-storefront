@@ -1,8 +1,7 @@
 'use client';
 
 import { createContext, useContext, useState, useCallback, type ReactNode } from 'react';
-import BenefitModal from './BenefitModal';
-import SimpleModal, { B2BModalContent, BlogModalContent } from './SimpleModal';
+import { BenefitModal, SimpleModal, B2BModalContent, BlogModalContent } from './LazyModals';
 import type { BenefitModalData, BenefitModalType } from '@/lib/content/types';
 
 interface ModalContextValue {

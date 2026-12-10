@@ -5,7 +5,7 @@ import { ChevronDown, ChevronUp, Phone, ShoppingCart, X } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useCart } from '@/components/cart/cart-context';
-import SimpleModal, { BlogModalContent, B2BModalContent } from './SimpleModal';
+import { SimpleModal, BlogModalContent, B2BModalContent } from './LazyModals';
 
 interface NavItem {
   label: string;
