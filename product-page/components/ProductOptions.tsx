@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect, useRef, type ReactNode } from 'react';
-import Image from 'next/image';
+import ManagedProductImage from './ManagedProductImage';
 import { useRouter } from 'next/navigation';
 import { Camera, ShoppingCart, Check, ArrowUpRight, Minus, Plus, Magnet, ShieldCheck } from 'lucide-react';
 import ConfiguratorInfoButton, { ConfiguratorLogoInfoIcon } from './ConfiguratorInfoButton';
@@ -320,13 +320,14 @@ export default function ProductOptions({ params, content }: ProductOptionsProps)
                       : 'border-[#E5E7EB]'
                   }`}
                 >
-                  <Image
+                  <ManagedProductImage
                     src={design.thumbnailSrc}
+                    fallbackSrc="/placeholder.svg"
+                    thumbnail
                     alt={design.label}
                     fill
                     className="object-cover"
                     sizes="60px"
-                    unoptimized
                   />
                   {active ? (
                     <span className="absolute right-1 top-1 z-10 flex h-4 w-4 items-center justify-center rounded-full bg-[#080808]" aria-hidden="true">

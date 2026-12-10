@@ -15,7 +15,7 @@ it('resizes only public R2 content and matches local assets only for the approve
   for (const source of Object.keys(manifest)) {
     assert.equal(productImageVariant(source.replace('20261210-compressed', 'new-upload')), null);
     assert.equal(productImageVariant(source.split('?')[0]), null);
-    assert.ok(productImageVariant(source)?.srcSet.includes(source));
+    assert.ok(productImageVariant(source)?.srcSet?.includes(source));
   }
 });
 
