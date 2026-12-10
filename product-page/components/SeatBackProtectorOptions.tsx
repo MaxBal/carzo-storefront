@@ -35,12 +35,13 @@ interface Props {
   designInfoText: string;
   benefitModals: BenefitModalData[];
   discountTiers: DiscountTier[];
+  previewOnly?: boolean;
 }
-export default function SeatBackProtectorOptions({ design, selectedBrandId, offer, brands, logoSettings, designInfoText, benefitModals, discountTiers }: Props) {
+export default function SeatBackProtectorOptions({ design, selectedBrandId, offer, brands, logoSettings, designInfoText, benefitModals, discountTiers, previewOnly = false }: Props) {
   const router = useRouter();
   const { addItem, openCheckout, items, isOpen, hydrated } = useCart();
   const { quantity, setQuantity } = useProductQuantity();
-  const [openModal, setOpenModal] = useState<'design' | 'logo' | null>(null);
+  const [openModal, setOpenModal] = useState<'design' | 'logo' | 'preview' | null>(null);
   const buyStartedRef = useRef(false);
   const metaOptionsRef = useRef<HTMLDivElement>(null);
   const lastMetaView = useRef('');
@@ -58,7 +59,7 @@ export default function SeatBackProtectorOptions({ design, selectedBrandId, offe
   const maximumQuantity = availableCartQuantity(items, selectedItem);
   const purchaseQuantity = Math.max(1, Math.min(quantity, maximumQuantity));
   const canAdjust = hydrated && maximumQuantity > 0;
-  const canBuy = canAdjust && offer.canOrder;
+  const canBuy = canAdjust && (offer.canOrder || previewOnly);
   const purchaseTotals = calculateCartTotals([{ unitPrice: currentPrice, quantity: purchaseQuantity,
     quantityDiscountEligible: offer.quantityDiscountEligible }], discountTiers);
   const money = (value: number) => new Intl.NumberFormat('uk-UA').format(value);
@@ -82,6 +83,7 @@ export default function SeatBackProtectorOptions({ design, selectedBrandId, offe
   const handleBrandChange = (logo: string) => navigate(design, logo);
   const handleBuy = () => {
     if (!canBuy || isOpen || buyStartedRef.current) return;
+    if (previewOnly) { setOpenModal('preview'); return; }
     buyStartedRef.current = true;
     addItem(selectedItem, purchaseQuantity);
     trackMetaProduct('AddToCart', PROTECTOR_TYPE, { currency: 'UAH', value: currentPrice * purchaseQuantity,
@@ -291,6 +293,9 @@ export default function SeatBackProtectorOptions({ design, selectedBrandId, offe
       </div>
 
       {/* Modals */}
+      {openModal === 'preview' && (
+        <InfoModal title="Попередній перегляд" text="Оформлення замовлень буде доступне після публікації сторінки." onClose={() => setOpenModal(null)} />
+      )}
       {openModal === 'design' && (
         <InfoModal
           title="Про дизайни"

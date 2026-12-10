@@ -6,10 +6,9 @@ import ProductGallery from '@/components/ProductGallery';
 import SeatBackProtectorOptions from '@/components/SeatBackProtectorOptions';
 import { ConfiguratorInfoProvider } from '@/components/ConfiguratorInfoButton';
 import VideoReviewsSection from '@/components/VideoReviewsSection';
-import { getContentSource } from '@/lib/data/content';
-import { loadCommerceProductBySlug } from '@/lib/data/products/supabase';
+import { loadSeatBackProtectorPage } from '@/lib/data/products/seat-back-protector-page';
 import { absoluteSiteUrl } from '@/lib/seo';
-import { PROTECTOR_DESIGNS, protectorGallery, protectorTitle, protectorUrl, protectorOffer } from '@/lib/seat-back-protector';
+import { protectorGallery, protectorTitle, protectorUrl } from '@/lib/seat-back-protector';
 import '@/app/video-reviews.css';
 import '@/app/video-modal.css';
 import '@/app/product-nav.css';
@@ -17,12 +16,9 @@ import '@/app/product-nav.css';
 interface Props { params: { slug: string }; searchParams: { logo?: string } }
 
 const loadPage = cache(async (slug: string) => {
-  const design = PROTECTOR_DESIGNS.find(candidate => candidate.productSlug === slug);
-  if (!design) notFound();
-  const [source, product] = await Promise.all([getContentSource(), loadCommerceProductBySlug(slug)]);
-  const offer = protectorOffer(product, design, source.brands);
-  if (!offer) notFound();
-  return { design, source, offer };
+  const page = await loadSeatBackProtectorPage(slug);
+  if (!page) notFound();
+  return page;
 });
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -35,21 +31,22 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function Page({ params, searchParams }: Props) {
-  const { design, source, offer } = await loadPage(params.slug);
-  const brandId = source.brands.some(brand => brand.id === searchParams.logo) ? searchParams.logo! : 'none';
+  const { design, content, offer, previewOnly } = await loadPage(params.slug);
+  const brandId = content.brands.some(brand => brand.id === searchParams.logo) ? searchParams.logo! : 'none';
   const media = protectorGallery(design);
   const schema = { '@context': 'https://schema.org', '@type': 'Product', name: protectorTitle(design),
     image: media.filter(item => item.kind === 'photo').map(item => item.src), brand: { '@type': 'Brand', name: 'CARZO' },
     sku: offer.sku, offers: { '@type': 'Offer', url: absoluteSiteUrl(protectorUrl(design)), priceCurrency: 'UAH',
       price: offer.price, availability: `https://schema.org/${offer.canOrder ? 'InStock' : 'OutOfStock'}`, itemCondition: 'https://schema.org/NewCondition' } };
-  const options = <SeatBackProtectorOptions design={design} selectedBrandId={brandId} offer={offer}
-    brands={source.brands} logoSettings={source.logoSettings} designInfoText={source.siteSettings.designInfoText}
-    benefitModals={source.benefitModals} discountTiers={source.discountTiers} />;
+  const options = <SeatBackProtectorOptions design={design} selectedBrandId={brandId} offer={offer} previewOnly={previewOnly}
+    brands={content.brands} logoSettings={content.logoSettings} designInfoText={content.designInfoText}
+    benefitModals={content.benefitModals} discountTiers={content.discountTiers} />;
   const gallery = <ProductGallery media={media} selectionKey={`protector:${design.slug}`}
     aspectRatio="1080 / 1300" imageFit="contain" label="Галерея накидки для спинки сидіння" />;
   return <div className="min-h-screen bg-white" data-seat-back-protector={design.slug}>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, '\\u003c') }} />
-    <Header siteFlag={source.siteSettings.siteFlag} />
+    <Header siteFlag={content.siteFlag} />
+    {previewOnly && <p className="mx-auto max-w-[1280px] px-3 py-2 text-xs text-[#555555]">Попередній перегляд · оформлення замовлень вимкнено</p>}
     <ConfiguratorInfoProvider>
       <main className="has-msb">
         <div className="hidden md:block max-w-[1280px] mx-auto px-4 pb-12 pt-6">
@@ -62,7 +59,7 @@ export default async function Page({ params, searchParams }: Props) {
           {gallery}
           <div className="px-3 pt-4">{options}</div>
         </div>
-        <VideoReviewsSection data={source.videoReviews} />
+        <VideoReviewsSection data={content.videoReviews} />
       </main>
     </ConfiguratorInfoProvider>
   </div>;

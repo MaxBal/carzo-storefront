@@ -1,0 +1,678 @@
+{
+  "content": {
+    "brands": [
+      {
+        "id": "none",
+        "name": null,
+        "flag": "",
+        "price": 0,
+        "logoImage": "",
+        "sort": 0
+      },
+      {
+        "id": "audi",
+        "name": "Audi",
+        "flag": "🇩🇪",
+        "price": 290,
+        "logoImage": "https://media.carzo.com.ua/content/products/case/logo/brands/audi.webp",
+        "sort": 1
+      },
+      {
+        "id": "bmw",
+        "name": "BMW",
+        "flag": "🇩🇪",
+        "price": 290,
+        "logoImage": "https://media.carzo.com.ua/content/products/case/logo/brands/bmw.webp",
+        "sort": 2
+      },
+      {
+        "id": "toyota",
+        "name": "Toyota",
+        "flag": "🇯🇵",
+        "price": 290,
+        "logoImage": "https://media.carzo.com.ua/content/products/case/logo/brands/toyota.webp",
+        "sort": 3
+      },
+      {
+        "id": "tesla",
+        "name": "Tesla",
+        "flag": "🇺🇸",
+        "price": 290,
+        "logoImage": "https://media.carzo.com.ua/content/products/case/logo/brands/tesla.webp",
+        "sort": 4
+      },
+      {
+        "id": "kia",
+        "name": "Kia",
+        "flag": "🇰🇷",
+        "price": 290,
+        "logoImage": "https://media.carzo.com.ua/content/products/case/logo/brands/kia.webp",
+        "sort": 5
+      },
+      {
+        "id": "rr",
+        "name": "Range Rover",
+        "flag": "🇬🇧",
+        "price": 290,
+        "logoImage": "https://media.carzo.com.ua/content/products/case/logo/brands/range-rover.webp",
+        "sort": 6
+      },
+      {
+        "id": "renault",
+        "name": "Renault",
+        "flag": "🇫🇷",
+        "price": 290,
+        "logoImage": "https://media.carzo.com.ua/content/products/case/logo/brands/renault.webp",
+        "sort": 7
+      },
+      {
+        "id": "alfa",
+        "name": "Alfa Romeo",
+        "flag": "🇮🇹",
+        "price": 290,
+        "logoImage": "",
+        "sort": 8
+      },
+      {
+        "id": "volvo",
+        "name": "Volvo",
+        "flag": "🇸🇪",
+        "price": 290,
+        "logoImage": "https://media.carzo.com.ua/content/products/case/logo/brands/volvo.webp",
+        "sort": 9
+      },
+      {
+        "id": "bmw-m",
+        "name": "BMW M",
+        "flag": "🇩🇪",
+        "price": 290,
+        "logoImage": "https://media.carzo.com.ua/content/products/case/logo/brands/bmw-m.webp",
+        "sort": 10
+      },
+      {
+        "id": "ford",
+        "name": "Ford",
+        "flag": "🇺🇸",
+        "price": 290,
+        "logoImage": "https://media.carzo.com.ua/content/products/case/logo/brands/ford.webp",
+        "sort": 11
+      },
+      {
+        "id": "honda",
+        "name": "Honda",
+        "flag": "🇯🇵",
+        "price": 290,
+        "logoImage": "https://media.carzo.com.ua/content/products/case/logo/brands/honda.webp",
+        "sort": 12
+      },
+      {
+        "id": "hyundai",
+        "name": "Hyundai",
+        "flag": "🇰🇷",
+        "price": 290,
+        "logoImage": "https://media.carzo.com.ua/content/products/case/logo/brands/hyundai.webp",
+        "sort": 13
+      },
+      {
+        "id": "jeep",
+        "name": "Jeep",
+        "flag": "🇺🇸",
+        "price": 290,
+        "logoImage": "https://media.carzo.com.ua/content/products/case/logo/brands/jeep.webp",
+        "sort": 14
+      },
+      {
+        "id": "land-rover",
+        "name": "Land Rover",
+        "flag": "🇬🇧",
+        "price": 290,
+        "logoImage": "https://media.carzo.com.ua/content/products/case/logo/brands/land-rover.webp",
+        "sort": 15
+      },
+      {
+        "id": "lexus",
+        "name": "Lexus",
+        "flag": "🇯🇵",
+        "price": 290,
+        "logoImage": "https://media.carzo.com.ua/content/products/case/logo/brands/lexus.webp",
+        "sort": 16
+      },
+      {
+        "id": "mazda",
+        "name": "Mazda",
+        "flag": "🇯🇵",
+        "price": 290,
+        "logoImage": "https://media.carzo.com.ua/content/products/case/logo/brands/mazda.webp",
+        "sort": 17
+      },
+      {
+        "id": "mercedes",
+        "name": "Mercedes",
+        "flag": "🇩🇪",
+        "price": 290,
+        "logoImage": "https://media.carzo.com.ua/content/products/case/logo/brands/mercedes.webp",
+        "sort": 18
+      },
+      {
+        "id": "mitsubishi",
+        "name": "Mitsubishi",
+        "flag": "🇯🇵",
+        "price": 290,
+        "logoImage": "https://media.carzo.com.ua/content/products/case/logo/brands/mitsubishi.webp",
+        "sort": 19
+      },
+      {
+        "id": "nissan",
+        "name": "Nissan",
+        "flag": "🇯🇵",
+        "price": 290,
+        "logoImage": "https://media.carzo.com.ua/content/products/case/logo/brands/nissan.webp",
+        "sort": 20
+      },
+      {
+        "id": "peugeot",
+        "name": "Peugeot",
+        "flag": "🇫🇷",
+        "price": 290,
+        "logoImage": "https://media.carzo.com.ua/content/products/case/logo/brands/peugeot.webp",
+        "sort": 21
+      },
+      {
+        "id": "porsche",
+        "name": "Porsche",
+        "flag": "🇩🇪",
+        "price": 290,
+        "logoImage": "https://media.carzo.com.ua/content/products/case/logo/brands/porsche.webp",
+        "sort": 22
+      },
+      {
+        "id": "s-line",
+        "name": "S-Line",
+        "flag": "🇩🇪",
+        "price": 290,
+        "logoImage": "https://media.carzo.com.ua/content/products/case/logo/brands/s-line.webp",
+        "sort": 23
+      },
+      {
+        "id": "subaru",
+        "name": "Subaru",
+        "flag": "🇯🇵",
+        "price": 290,
+        "logoImage": "https://media.carzo.com.ua/content/products/case/logo/brands/subaru.webp",
+        "sort": 24
+      },
+      {
+        "id": "volkswagen",
+        "name": "Volkswagen",
+        "flag": "🇩🇪",
+        "price": 290,
+        "logoImage": "https://media.carzo.com.ua/content/products/case/logo/brands/volkswagen.webp",
+        "sort": 25
+      }
+    ],
+    "logoSettings": {
+      "title": "Про логотип",
+      "infoText": "У зв'язку з власним виробництвом шильдів, ми пропонуємо нашим клієнтам найкраще співвідношення ціни та якості, швидкість та гнучкість",
+      "fallbackImage": "https://media.carzo.com.ua/content/products/case/designs/selector-default.jpg",
+      "placementImage": "https://media.carzo.com.ua/content/products/case/logo/placement/logo-oncase.webp",
+      "specs": [
+        {
+          "label": "Матеріал",
+          "value": "нержавіюча сталь"
+        },
+        {
+          "label": "Стандартні розміри",
+          "value": "82 × 18 мм"
+        },
+        {
+          "label": "Товщина",
+          "value": "1.5 мм"
+        },
+        {
+          "label": "Покриття",
+          "value": "полірована поверхня"
+        },
+        {
+          "label": "Спосіб виготовлення",
+          "value": "фрезерування"
+        }
+      ]
+    },
+    "benefitModals": [
+      {
+        "type": "warranty",
+        "cardLabel": "Гарантія\n12 місяців",
+        "title": "Гарантія 12 місяців",
+        "subtitle": "Ми впевнені в матеріалах та якості наших виробів",
+        "sort": 1,
+        "blocks": [
+          {
+            "type": "loyalty_hero",
+            "label": "гарантії на автокейс Carzo",
+            "value": "12 місяців"
+          },
+          {
+            "icon": "shield",
+            "type": "info_card",
+            "lines": [
+              {
+                "text": "Ми працюємо з 2020 року та за цей час добре вивчили матеріали, які використовуємо у виробництві. Саме тому впевнені в якості наших автокейсів і надаємо на них гарантію 12 місяців.",
+                "tone": "body"
+              }
+            ],
+            "title": "Чому ми даємо гарантію?"
+          },
+          {
+            "icon": "package_check",
+            "type": "info_card",
+            "lines": [
+              {
+                "text": "Гарантія поширюється на якість виготовлення автокейсу та матеріали, які використовуються під час його виробництва.",
+                "tone": "body"
+              },
+              {
+                "text": "Якщо протягом гарантійного періоду буде виявлено виробничий недолік — зв’яжіться з нами, і ми допоможемо вирішити питання.",
+                "tone": "body",
+                "dividerBefore": true
+              }
+            ],
+            "title": "На що діє гарантія?"
+          },
+          {
+            "icon": "sparkles",
+            "type": "info_card",
+            "lines": [
+              {
+                "text": "Просто напишіть нам та опишіть ситуацію.",
+                "tone": "body"
+              },
+              {
+                "text": "Бажано додати фото або відео — так ми зможемо швидше оцінити проблему та запропонувати рішення.",
+                "tone": "body",
+                "dividerBefore": true
+              },
+              {
+                "text": "За підтвердженого гарантійного випадку ми усунемо недолік або замінимо товар.",
+                "tone": "body",
+                "dividerBefore": true
+              }
+            ],
+            "title": "Що робити, якщо виникла проблема?"
+          },
+          {
+            "icon": "undo",
+            "type": "info_card",
+            "lines": [
+              {
+                "text": "Гарантія не поширюється на механічні пошкодження та наслідки неправильного використання виробу.",
+                "tone": "body"
+              }
+            ],
+            "title": "На що гарантія не поширюється?"
+          }
+        ]
+      },
+      {
+        "type": "payment",
+        "cardLabel": "Варіанти\nоплати",
+        "title": "Варіанти оплати",
+        "subtitle": "Прозорі умови та жодних прихованих платежів",
+        "sort": 2,
+        "blocks": [
+          {
+            "icon": "wallet",
+            "type": "info_card",
+            "lines": [
+              {
+                "text": "200 UAH — обов'язкова передоплата для замовлення будь-якого нашого продукту, окрім автокилимків.",
+                "tone": "body"
+              }
+            ],
+            "title": "Чи є передоплата?"
+          },
+          {
+            "icon": "shield",
+            "type": "info_card",
+            "lines": [
+              {
+                "text": "Передоплата — це підтвердження того, що замовлення дійсно актуальне та клієнт прийде за ним на відділення.",
+                "tone": "body"
+              }
+            ],
+            "title": "Причина передоплати?"
+          },
+          {
+            "icon": "percent",
+            "type": "info_card",
+            "lines": [
+              {
+                "text": "За бажанням ви можете оплатити повністю, щоб не сплачувати комісію Нової пошти за післяплату.",
+                "tone": "body"
+              },
+              {
+                "text": "20 грн + 2% від суми післяплати",
+                "tone": "accent"
+              }
+            ],
+            "title": "Повна оплата?"
+          },
+          {
+            "icon": "rotate",
+            "type": "info_card",
+            "lines": [
+              {
+                "text": "Якщо клієнт не прийшов на відділення — передоплата повертається за мінусом витрат на послуги Нової пошти.",
+                "tone": "body"
+              },
+              {
+                "text": "Якщо клієнт прийшов на відділення і при огляді виявив недоліки, ми гарантуємо повернення передоплати в повному обсязі або зробимо обмін за власний рахунок. Від клієнта бажано зробити фото або відеофіксацію недоліків або ж просто написати нам та повідомити про дані обставини.",
+                "tone": "body",
+                "dividerBefore": true
+              }
+            ],
+            "title": "Повернення передоплати?",
+            "highlight": {
+              "text": "За весь 2025 рік кількість клієнтів, які звернулися з проханням повернути або обміняти товар, склала менше 1%.",
+              "title": "🤘 Нам є чим пишатись!"
+            }
+          }
+        ]
+      },
+      {
+        "type": "delivery",
+        "cardLabel": "Доставка\n1-2 дні",
+        "title": "Доставка 1-2 дні",
+        "subtitle": "Відправляємо швидко, пакуємо надійно, збірка займає кілька хвилин",
+        "sort": 3,
+        "blocks": [
+          {
+            "icon": "truck",
+            "type": "info_card",
+            "lines": [
+              {
+                "text": "Зазвичай всі наші продукти, окрім автокилимків, ми відправляємо Новою поштою на наступний день після замовлення.",
+                "tone": "body"
+              },
+              {
+                "text": "Якщо замовлення надійшло у вихідні дні — відправка буде у понеділок.",
+                "tone": "small"
+              }
+            ],
+            "title": "Строки доставки?"
+          },
+          {
+            "icon": "package",
+            "type": "info_card",
+            "lines": [
+              {
+                "text": "За власний рахунок ми забезпечуємо якісне пакування для безпечного транспортування замовлення.",
+                "tone": "body"
+              }
+            ],
+            "title": "Яке пакування?"
+          },
+          {
+            "icon": "package_check",
+            "type": "info_card",
+            "lines": [
+              {
+                "text": "Автокейс відправляється у розібраному вигляді.",
+                "tone": "body"
+              }
+            ],
+            "title": "В якому вигляді відправляється автокейс?",
+            "highlight": {
+              "text": "📦 На пакуванні буде QR-код з посиланням на відео збірки."
+            }
+          }
+        ]
+      },
+      {
+        "type": "returns",
+        "cardLabel": "Обмін та\nповернення",
+        "title": "Обмін та повернення",
+        "subtitle": "Якщо щось не підійшло — допоможемо обміняти або повернути товар",
+        "sort": 4,
+        "blocks": [
+          {
+            "type": "badges",
+            "items": [
+              "✅ 14 днів на повернення",
+              "✅ Безкоштовне «Легке повернення»"
+            ]
+          },
+          {
+            "icon": "refresh",
+            "type": "info_card",
+            "lines": [
+              {
+                "text": "Всі наші продукти, окрім автокилимків, можна без проблем повернути або обміняти.",
+                "tone": "body"
+              }
+            ],
+            "title": "Купив але не підійшло?"
+          },
+          {
+            "icon": "calendar",
+            "type": "info_card",
+            "lines": [
+              {
+                "text": "Повернення можливе протягом 14 днів з моменту отримання замовлення відповідно до діючого законодавства України.",
+                "tone": "body"
+              }
+            ],
+            "title": "Строки повернення?"
+          },
+          {
+            "icon": "package_check",
+            "type": "info_card",
+            "lines": [
+              {
+                "text": "Повернення можна здійснити безкоштовно через програму Нової пошти \"Легке повернення\".",
+                "tone": "body"
+              }
+            ],
+            "title": "Скільки коштує повернення?"
+          },
+          {
+            "icon": "undo",
+            "type": "info_card",
+            "lines": [
+              {
+                "text": "Якщо клієнт отримав замовлення, а потім вирішив повернути товар — кошти повертаються в повному обсязі протягом 1–2 днів після отримання нами поверненого товару та його огляду.",
+                "tone": "body"
+              }
+            ],
+            "title": "Повернення коштів?",
+            "highlight": {
+              "text": "🤏 Менше 1% клієнтів звертаються щодо повернення або обміну"
+            }
+          }
+        ]
+      },
+      {
+        "type": "bundle",
+        "cardLabel": "Разом\nдешевше",
+        "title": "Разом дешевше",
+        "subtitle": "Комбінуй товари, економ кошти, отримуй більше задоволення від покупок",
+        "sort": 5,
+        "blocks": [
+          {
+            "type": "discount_grid",
+            "items": [
+              {
+                "label": "2 товари",
+                "value": "-200 грн"
+              },
+              {
+                "label": "3 товари",
+                "value": "-500 грн"
+              }
+            ]
+          },
+          {
+            "icon": "tag",
+            "type": "info_card",
+            "lines": [
+              {
+                "text": "Додайте в кошик будь-які 2 товари — отримайте знижку 200 грн; Кожна наступна ще −300 ₴",
+                "tone": "body"
+              }
+            ],
+            "title": "Як працює знижка?"
+          },
+          {
+            "note": "Знижка автоматично розраховується у кошику.",
+            "rows": [
+              {
+                "label": "2 × Автокейс",
+                "muted": false,
+                "value": "4 000 грн"
+              },
+              {
+                "label": "Знижка",
+                "muted": true,
+                "value": "−200 грн"
+              }
+            ],
+            "type": "calculation",
+            "totalLabel": "Разом",
+            "totalValue": "3 800 грн"
+          }
+        ]
+      },
+      {
+        "type": "loyalty",
+        "cardLabel": "Клієнтська\nпрограма",
+        "title": "З Carzo назавжди",
+        "subtitle": "Постійна знижка для наших клієнтів після першої покупки",
+        "sort": 6,
+        "blocks": [
+          {
+            "type": "loyalty_hero",
+            "label": "на всі товари назавжди",
+            "value": "−5%"
+          },
+          {
+            "type": "steps",
+            "items": [
+              "Купуйте вперше",
+              "Отримуйте знижку",
+              "Далі дешевше"
+            ]
+          },
+          {
+            "icon": "sparkles",
+            "type": "info_card",
+            "lines": [
+              {
+                "text": "Після першої покупки ви отримуєте постійну знижку −5% на всі наші продукти.",
+                "tone": "body"
+              },
+              {
+                "text": "Знижка застосовується у кошику після підтвердження вашого номера телефону.",
+                "tone": "body",
+                "dividerBefore": true
+              },
+              {
+                "text": "Якщо вам не вдалося застосувати знижку, менеджер допоможе під час підтвердження замовлення та застосує її вручну.",
+                "tone": "small"
+              }
+            ],
+            "title": "Як працює програма?"
+          }
+        ]
+      }
+    ],
+    "discountTiers": [
+      {
+        "key": "quantity-2",
+        "minQuantity": 2,
+        "amount": 200,
+        "sort": 1
+      },
+      {
+        "key": "quantity-3",
+        "minQuantity": 3,
+        "amount": 500,
+        "sort": 2
+      }
+    ],
+    "videoReviews": {
+      "enabled": true,
+      "title": "Відео-відгуки клієнтів",
+      "socialBadgeUrl": "https://media.carzo.com.ua/content/products/case/reviews/carzo-badge.webp",
+      "socialHandle": "carzo.ua",
+      "socialVerified": true,
+      "socialText": "22 000+ клієнтів обрали Carzo",
+      "stats": [
+        {
+          "value": "27%",
+          "text": "здійснюють повторну покупку"
+        },
+        {
+          "value": "<1%",
+          "text": "клієнтів у 2025 році скористалися обміном або поверненням"
+        },
+        {
+          "value": "100%",
+          "text": "знаються на якості"
+        }
+      ],
+      "videos": [
+        {
+          "id": "vr-01",
+          "title": "Відеовідгук 01",
+          "videoUrl": "https://media.carzo.com.ua/content/products/case/reviews/video/01.webm",
+          "coverUrl": "https://media.carzo.com.ua/content/products/case/reviews/cover/01.webp",
+          "sort": 1,
+          "isActive": true
+        },
+        {
+          "id": "vr-02",
+          "title": "Відеовідгук 02",
+          "videoUrl": "https://media.carzo.com.ua/content/products/case/reviews/video/02.webm",
+          "coverUrl": "https://media.carzo.com.ua/content/products/case/reviews/cover/02.webp",
+          "sort": 2,
+          "isActive": true
+        },
+        {
+          "id": "vr-03",
+          "title": "Відеовідгук 03",
+          "videoUrl": "https://media.carzo.com.ua/content/products/case/reviews/video/03.webm",
+          "coverUrl": "https://media.carzo.com.ua/content/products/case/reviews/cover/03.webp",
+          "sort": 3,
+          "isActive": true
+        }
+      ]
+    },
+    "siteFlag": "/flag-ua.svg",
+    "designInfoText": "Дизайни між собою нічим не відрізняються окрім візерунку."
+  },
+  "offers": {
+    "2-0": {
+      "productId": "",
+      "variantId": "",
+      "sku": "SP2.0",
+      "price": 849,
+      "canOrder": false,
+      "quantityDiscountEligible": true
+    },
+    "3-0": {
+      "productId": "",
+      "variantId": "",
+      "sku": "SP3.0",
+      "price": 849,
+      "canOrder": false,
+      "quantityDiscountEligible": true
+    },
+    "4-0": {
+      "productId": "",
+      "variantId": "",
+      "sku": "SP4.0",
+      "price": 849,
+      "canOrder": false,
+      "quantityDiscountEligible": true
+    }
+  }
+}

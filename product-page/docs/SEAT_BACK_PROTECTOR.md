@@ -24,3 +24,9 @@ Quantity discount counts eligible units across cases and protectors: 2 → 200 U
 Validation: `node --import tsx --require ./tests/helpers/server-only-stub.cjs tests/seat-back-protector.test.ts` replays migrations + seed locally, proves repeat safety and catalog status gating, checks all 25 logo mappings, portrait media ordering, live price reads, shipping profiles, mixed-cart discounts and the KeyCRM payload. It sends no requests to KeyCRM/Telegram and creates no remote orders. The shared commerce/cart/shipping/KeyCRM and preview-boundary regression tests are also applicable.
 
 The new category is reviewed on the feature branch's Vercel Preview before merging. Production release and menu placement are separate steps. Existing Meta feed remains case-only; analytics/catalog expansion for protectors is separate configuration.
+
+## Autonomous Preview
+
+Vercel Preview renders the public review snapshot in `lib/data/products/seat-back-protector-preview.json`. It requires no database credentials or shared-database opt-in. Its offers have no product/variant IDs and cannot be ordered: the purchase action shows a preview explanation before any cart mutation. Design, logo/photo modals and quantity/discount calculations remain reviewable. The snapshot contains public catalog/editorial data only, without customer/order records or credentials.
+
+Every other environment continues through the live published catalog and fails closed on missing configuration or failed reads. Review data is never a production fallback. Test `tests/seat-back-protector-preview.test.ts` with missing credentials and all network access rejected; also verify a production build started with `VERCEL_ENV=preview` and no backend configuration. This specifically covers the environment difference missed by the initial Production-mode fixture checks.
