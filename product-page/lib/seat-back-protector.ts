@@ -37,7 +37,7 @@ export function protectorGallery(design: ProtectorDesign): ProductGalleryMedia[]
     mobileAspectRatio: index === 0 ? firstPhotoRatio : '1143 / 1376',
   }));
   return [...photos,
-    { kind: 'photo', key: 'protector:size', src: `${MEDIA}/size.webp`, alt: 'Розміри накидки для спинки сидіння Carzo', fallbackSrc: '/placeholder.svg', isPlaceholder: false, mobileAspectRatio: '1113 / 1413' },
+    { kind: 'photo', key: 'protector:size', src: `${MEDIA}/sizeuniversal.webp`, alt: 'Розміри накидки для спинки сидіння Carzo', fallbackSrc: '/placeholder.svg', isPlaceholder: false, mobileAspectRatio: '1080 / 1300' },
     { kind: 'video', key: 'protector:video', src: `${MEDIA}/cover-video.webp`, videoSrc: `${MEDIA}/global-video.mp4`,
       title: 'Відеоогляд накидки для спинки сидіння CARZO', alt: 'Відеоогляд накидки для спинки сидіння CARZO', fallbackSrc: '/placeholder.svg', isPlaceholder: false, mobileAspectRatio: '1080 / 1300' },
   ];

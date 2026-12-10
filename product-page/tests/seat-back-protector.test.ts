@@ -19,7 +19,7 @@ it('keeps each portrait gallery in photo / photo / shared sizes / shared video o
     assert.deepEqual(media.map(item => item.kind), ['photo', 'photo', 'photo', 'video']);
     assert.ok(media[0].src.endsWith(`/design-${design.version}/01.webp`));
     assert.ok(media[1].src.endsWith(`/design-${design.version}/02.webp`));
-    assert.ok(media[2].src.endsWith('/seat-back-protector/size.webp'));
+    assert.ok(media[2].src.endsWith('/seat-back-protector/sizeuniversal.webp'));
     assert.ok(media[3].src.endsWith('/seat-back-protector/cover-video.webp'));
     assert.equal(media[3].kind === 'video' && media[3].videoSrc.endsWith('/global-video.mp4'), true);
     assert.equal(protectorUrl(design), `/products/seat-back-protector-${design.slug}`);
