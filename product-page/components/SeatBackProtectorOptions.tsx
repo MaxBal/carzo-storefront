@@ -8,7 +8,6 @@ import ConfiguratorInfoButton, { ConfiguratorLogoInfoIcon } from './Configurator
 import BenefitCards from './BenefitCards';
 import InfoModal from './InfoModal';
 import LogoModal from './LogoModal';
-import MobileStickyBuy from './MobileStickyBuy';
 import { useCart } from './cart/cart-context';
 import { useProductQuantity } from './ProductQuantityProvider';
 import { ADDITIONAL_ITEM_DISCOUNT, calculateCartTotals } from '@/lib/cart/pricing';
@@ -154,7 +153,7 @@ export default function SeatBackProtectorOptions({ design, selectedBrandId, offe
                   data-design-slug={design.slug}
                   className={`design-option relative flex h-[60px] w-[60px] shrink-0 items-center justify-center overflow-hidden rounded-[10px] border-[1.5px] transition-[border-color,background-color] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#777777] focus-visible:ring-offset-2 ${
                     active
-                      ? 'border-[#1A1A1A]'
+                      ? 'border-[#5ce4ab]'
                       : 'border-[#E5E7EB]'
                   }`}
                 >
@@ -279,14 +278,6 @@ export default function SeatBackProtectorOptions({ design, selectedBrandId, offe
           <ShoppingCart size={19} strokeWidth={2} />
           {buyLabel}
         </button>
-
-        {/* Mobile sticky CTA — only after static CTA fully leaves viewport */}
-        <MobileStickyBuy
-          label={buyLabel}
-          onBuy={handleBuy}
-          disabled={!canBuy}
-          triggerSelector="[data-product-buy]"
-        />
 
         {/* Benefit cards */}
         <BenefitCards data={benefitModals} />
