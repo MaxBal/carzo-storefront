@@ -8,6 +8,15 @@ const numeric = (value: unknown) => typeof value === 'number' ? value : NaN;
 
 export class ProductsUnavailableError extends Error {}
 
+/** Resolve a public product route without exposing unpublished rows. */
+export async function loadCommerceProductBySlug(slug: string): Promise<CommerceProduct | null> {
+  const { data, error } = await getSupabaseAdminClient().from('products').select('id')
+    .eq('slug', slug).eq('status', 'published').maybeSingle();
+  if (error) throw new ProductsUnavailableError('Product catalog unavailable');
+  if (!data) return null;
+  return (await loadCommerceProducts([data.id]))[0] ?? null;
+}
+
 /** Commerce reads never use stale/default prices. Only published parents and children are returned. */
 export async function loadCommerceProducts(productIds: string[]): Promise<CommerceProduct[]> {
   const ids = Array.from(new Set(productIds));

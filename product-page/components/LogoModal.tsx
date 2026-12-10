@@ -10,9 +10,10 @@ type TabId = 'photo' | 'placement' | 'faq';
 interface LogoModalProps {
   onClose: () => void;
   data: LogoModalData;
+  photoOnly?: boolean;
 }
 
-export default function LogoModal({ onClose, data }: LogoModalProps) {
+export default function LogoModal({ onClose, data, photoOnly = false }: LogoModalProps) {
   const [activeTab, setActiveTab] = useState<TabId>('photo');
   const scrollRef = useRef<HTMLDivElement>(null);
   const backdropRef = useRef<HTMLDivElement>(null);
@@ -65,12 +66,12 @@ export default function LogoModal({ onClose, data }: LogoModalProps) {
             <TabBtn id="photo" active={activeTab === 'photo'} onSelect={setActiveTab}>
               Фото лого
             </TabBtn>
-            <TabBtn id="placement" active={activeTab === 'placement'} onSelect={setActiveTab}>
+            {!photoOnly && <TabBtn id="placement" active={activeTab === 'placement'} onSelect={setActiveTab}>
               Розміщення лого
-            </TabBtn>
-            <TabBtn id="faq" active={activeTab === 'faq'} onSelect={setActiveTab}>
+            </TabBtn>}
+            {!photoOnly && <TabBtn id="faq" active={activeTab === 'faq'} onSelect={setActiveTab}>
               Часті питання
-            </TabBtn>
+            </TabBtn>}
           </div>
         </div>
 
