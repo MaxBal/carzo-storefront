@@ -3,7 +3,11 @@ const nextConfig = {
   eslint: {
     ignoreDuringBuilds: true,
   },
-  images: { unoptimized: true },
+  images: {
+    remotePatterns: [{ protocol: 'https', hostname: 'media.carzo.com.ua', pathname: '/content/**' }],
+    deviceSizes: [360, 480, 640, 768, 960, 1280, 1920],
+    minimumCacheTTL: 60,
+  },
   async redirects() {
     return [
       {
@@ -39,6 +43,15 @@ const nextConfig = {
           ...securityHeaders,
           ...(isNonProduction ? [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] : []),
         ],
+      },
+      {
+        // Generated names contain a source hash and size; replacements get new URLs.
+        source: '/media/seat-back-protector/:path*',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
+      },
+      {
+        source: '/media/home-badges-:hash.webp',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
       },
     ];
   },

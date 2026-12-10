@@ -6,8 +6,7 @@ import { useRouter } from 'next/navigation';
 import { Camera, ShoppingCart, Check, ArrowUpRight, Minus, Plus, Magnet, ShieldCheck } from 'lucide-react';
 import ConfiguratorInfoButton, { ConfiguratorLogoInfoIcon } from './ConfiguratorInfoButton';
 import BenefitCards from './BenefitCards';
-import InfoModal from './InfoModal';
-import LogoModal from './LogoModal';
+import { InfoModal, LogoModal } from './LazyModals';
 import {
   getBrandById,
   getFixationByValue,

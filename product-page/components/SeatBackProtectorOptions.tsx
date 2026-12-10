@@ -1,13 +1,12 @@
 'use client';
 
 import { useState, useEffect, useRef, type ReactNode } from 'react';
-import Image from 'next/image';
+import ManagedProductImage from './ManagedProductImage';
 import { useRouter } from 'next/navigation';
 import { Camera, ShoppingCart, Check, ArrowUpRight, Minus, Plus, ShieldCheck, Sparkles } from 'lucide-react';
 import ConfiguratorInfoButton, { ConfiguratorLogoInfoIcon } from './ConfiguratorInfoButton';
 import BenefitCards from './BenefitCards';
-import InfoModal from './InfoModal';
-import LogoModal from './LogoModal';
+import { InfoModal, LogoModal } from './LazyModals';
 import { useCart } from './cart/cart-context';
 import { useProductQuantity } from './ProductQuantityProvider';
 import { ADDITIONAL_ITEM_DISCOUNT, calculateCartTotals } from '@/lib/cart/pricing';
@@ -157,13 +156,14 @@ export default function SeatBackProtectorOptions({ design, selectedBrandId, offe
                       : 'border-[#E5E7EB]'
                   }`}
                 >
-                  <Image
+                  <ManagedProductImage
                     src={design.thumbnailSrc}
+                    fallbackSrc="/placeholder.svg"
+                    thumbnail
                     alt={design.label}
                     fill
                     className="object-cover"
                     sizes="60px"
-                    unoptimized
                   />
                   {active ? (
                     <span className="absolute right-1 top-1 z-10 flex h-4 w-4 items-center justify-center rounded-full border border-[#5ce4ab] bg-[#080808]" data-protector-design-check aria-hidden="true">

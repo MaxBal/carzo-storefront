@@ -114,7 +114,7 @@ function HeroBlock({ block }: { block: CmsPageBlock }) {
         </div>
         {block.image && (
           <div className="relative aspect-[4/3] overflow-hidden rounded-[28px] bg-white/5 shadow-2xl">
-            <Image src={block.image} alt={block.imageAlt} fill priority sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover" />
+            <Image src={block.image} alt={block.imageAlt} fill priority unoptimized sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover" />
           </div>
         )}
       </div>
@@ -141,7 +141,7 @@ function ImageTextBlock({ block }: { block: CmsPageBlock }) {
       <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-2 lg:gap-16">
         {block.image && (
           <div className={`relative aspect-[4/3] overflow-hidden rounded-3xl bg-gray-200 ${imageFirst ? 'lg:order-1' : 'lg:order-2'}`}>
-            <Image src={block.image} alt={block.imageAlt} fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover" />
+            <Image src={block.image} alt={block.imageAlt} fill unoptimized sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover" />
           </div>
         )}
         <div className={imageFirst ? 'lg:order-2' : 'lg:order-1'}>

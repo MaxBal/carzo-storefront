@@ -1,9 +1,8 @@
 'use client';
 
 import { useState, useRef } from "react";
-import VideoModal from "@/components/VideoModal";
-import DesignVariantsModal from "@/components/DesignVariantsModal";
-import CarMatQuoteModal from "@/components/CarMatQuoteModal";
+import { VideoModal, DesignVariantsModal, CarMatQuoteModal } from '@/components/LazyModals';
+import ManagedProductImage from '@/components/ManagedProductImage';
 import type { CarMatDesign } from "@/lib/content/car-mat-designs";
 import '@/app/carmat.css';
 import '@/app/video-modal.css';
@@ -71,11 +70,17 @@ export default function CarmatPageContent({
       <section className="cm-hero">
         {/* Cover */}
         <div className="cm-cover">
-          <img
+          <ManagedProductImage
             className="cm-cover-img"
             src={promoCoverUrl}
+            fallbackSrc="/placeholder.svg"
             alt="Автокилимки Carzo"
             draggable={false}
+            decoding="async"
+            width={1080}
+            height={1080}
+            priority
+            sizes="100vw"
           />
           <span className="cm-cover-gradient" />
           <button
@@ -149,23 +154,23 @@ export default function CarmatPageContent({
       </section>
 
       {/* ── Video Modal ── */}
-      <VideoModal
+      {videoModalOpen && <VideoModal
         src={promoVideoUrl}
         isOpen={videoModalOpen}
         onClose={() => setVideoModalOpen(false)}
-      />
+      />}
 
       {/* ── Design Variants Modal ── */}
-      <DesignVariantsModal
+      {designModalOpen && <DesignVariantsModal
         isOpen={designModalOpen}
         onClose={() => setDesignModalOpen(false)}
         variants={designVariants}
-      />
+      />}
 
-      <CarMatQuoteModal
+      {quoteModalOpen && <CarMatQuoteModal
         isOpen={quoteModalOpen}
         onClose={() => setQuoteModalOpen(false)}
-      />
+      />}
     </>
   );
 }

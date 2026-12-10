@@ -3,7 +3,7 @@
 import { Play } from 'lucide-react';
 import { useState } from 'react';
 import ManagedProductImage from '@/components/ManagedProductImage';
-import VideoModal from '@/components/VideoModal';
+import { VideoModal } from './LazyModals';
 import '@/app/video-modal.css';
 
 interface MagneticSystemVideoProps {
@@ -55,11 +55,11 @@ export default function MagneticSystemVideo({
         ) : null}
       </div>
 
-      <VideoModal
+      {modalOpen && <VideoModal
         src={videoSrc}
         isOpen={modalOpen}
         onClose={() => setModalOpen(false)}
-      />
+      />}
     </>
   );
 }
