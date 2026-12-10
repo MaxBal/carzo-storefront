@@ -17,10 +17,11 @@ it('keeps each portrait gallery in photo / photo / shared sizes / shared video o
   for (const design of PROTECTOR_DESIGNS) {
     const media = protectorGallery(design);
     assert.deepEqual(media.map(item => item.kind), ['photo', 'photo', 'photo', 'video']);
-    assert.ok(media[0].src.endsWith(`/design-${design.version}/01.webp`));
-    assert.ok(media[1].src.endsWith(`/design-${design.version}/02.webp`));
-    assert.ok(media[2].src.endsWith('/seat-back-protector/sizeuniversal.webp'));
-    assert.ok(media[3].src.endsWith('/seat-back-protector/cover-video.webp'));
+    assert.ok(new URL(media[0].src).pathname.endsWith(`/design-${design.version}/01.webp`));
+    assert.ok(new URL(media[1].src).pathname.endsWith(`/design-${design.version}/02.webp`));
+    assert.ok(new URL(media[2].src).pathname.endsWith('/seat-back-protector/sizeuniversal.webp'));
+    assert.ok(new URL(media[3].src).pathname.endsWith('/seat-back-protector/cover-video.webp'));
+    assert.equal(design.thumbnailSrc, media[0].src, 'design control and gallery reuse the same image/cache key');
     assert.equal(media[3].kind === 'video' && media[3].videoSrc.endsWith('/global-video.mp4'), true);
     assert.equal(protectorUrl(design), `/products/seat-back-protector-${design.slug}`);
     assert.ok(protectorUrl(design, 'bmw-m').endsWith('?logo=bmw-m'));

@@ -5,11 +5,15 @@ import type { ProductGalleryMedia } from '@/lib/content/gallery';
 export const PROTECTOR_TYPE = 'seat-back-protector';
 export const PROTECTOR_OLD_PRICE = 1200;
 const MEDIA = 'https://media.carzo.com.ua/content/products/seat-back-protector';
+// Bump when image objects are replaced under the same R2 names, so browsers
+// request the new bytes without disabling caching for the rest of the site.
+const IMAGE_VERSION = '20261210-compressed';
+const protectorImage = (path: string) => `${MEDIA}/${path}?v=${IMAGE_VERSION}`;
 
 export const PROTECTOR_DESIGNS = ['2.0', '3.0', '4.0'].map(version => ({
   slug: version.replace('.', '-'), version, label: `Дизайн ${version}`,
   productSlug: `seat-back-protector-${version.replace('.', '-')}`,
-  thumbnailSrc: `${MEDIA}/design-${version}/01.webp`,
+  thumbnailSrc: protectorImage(`design-${version}/01.webp`),
 }));
 export type ProtectorDesign = typeof PROTECTOR_DESIGNS[number];
 
@@ -32,13 +36,13 @@ export function protectorGallery(design: ProtectorDesign): ProductGalleryMedia[]
   // frame to its original so it fills the width without cropping or side gutters.
   const firstPhotoRatio = design.slug === '2-0' ? '1145 / 1374' : '1122 / 1402';
   const photos = ['01', '02'].map((number, index): ProductGalleryMedia => ({
-    kind: 'photo', key: `${design.slug}:${number}`, src: `${MEDIA}/design-${design.version}/${number}.webp`,
+    kind: 'photo', key: `${design.slug}:${number}`, src: protectorImage(`design-${design.version}/${number}.webp`),
     alt: `${protectorTitle(design)} — фото ${index + 1}`, fallbackSrc: '/placeholder.svg', isPlaceholder: false,
     mobileAspectRatio: index === 0 ? firstPhotoRatio : '1143 / 1376',
   }));
   return [...photos,
-    { kind: 'photo', key: 'protector:size', src: `${MEDIA}/sizeuniversal.webp`, alt: 'Розміри накидки для спинки сидіння Carzo', fallbackSrc: '/placeholder.svg', isPlaceholder: false, mobileAspectRatio: '1080 / 1300' },
-    { kind: 'video', key: 'protector:video', src: `${MEDIA}/cover-video.webp`, videoSrc: `${MEDIA}/global-video.mp4`,
+    { kind: 'photo', key: 'protector:size', src: protectorImage('sizeuniversal.webp'), alt: 'Розміри накидки для спинки сидіння Carzo', fallbackSrc: '/placeholder.svg', isPlaceholder: false, mobileAspectRatio: '1080 / 1300' },
+    { kind: 'video', key: 'protector:video', src: protectorImage('cover-video.webp'), videoSrc: `${MEDIA}/global-video.mp4`,
       title: 'Відеоогляд накидки для спинки сидіння CARZO', alt: 'Відеоогляд накидки для спинки сидіння CARZO', fallbackSrc: '/placeholder.svg', isPlaceholder: false, mobileAspectRatio: '1080 / 1300' },
   ];
 }
