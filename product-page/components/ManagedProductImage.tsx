@@ -7,12 +7,14 @@ type ManagedProductImageProps = Omit<ImageProps, 'src' | 'onError' | 'placeholde
   src: string;
   fallbackSrc: string;
   isPlaceholder?: boolean;
+  imageFit?: 'cover' | 'contain';
 };
 
 export default function ManagedProductImage({
   src,
   fallbackSrc,
   isPlaceholder = false,
+  imageFit = 'cover',
   className,
   ...props
 }: ManagedProductImageProps) {
@@ -24,7 +26,7 @@ export default function ManagedProductImage({
     <Image
       {...props}
       src={currentSrc}
-      className={`${className ?? ''} ${showingPlaceholder ? 'object-contain p-6' : 'object-cover'}`}
+      className={`${className ?? ''} ${showingPlaceholder ? 'object-contain p-6' : imageFit === 'contain' ? 'object-contain' : 'object-cover'}`}
       unoptimized
       onError={() => {
         if (!showingPlaceholder) setFailedSrc(src);

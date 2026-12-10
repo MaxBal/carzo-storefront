@@ -7,10 +7,12 @@ import { buildProductGallery, type GalleryVideo, type ProductGalleryMedia } from
 import ManagedProductImage from '@/components/ManagedProductImage';
 import VideoModal from '@/components/VideoModal';
 
-interface ProductGalleryProps {
-  images: GalleryImage[];
+type ProductGalleryProps = ({ images: GalleryImage[]; media?: never } | { media: ProductGalleryMedia[]; images?: never }) & {
   selectionKey: string;
-}
+  aspectRatio?: string;
+  imageFit?: 'cover' | 'contain';
+  label?: string;
+};
 
 /** Defer offscreen main slides until interaction to preserve initial mobile loading. */
 export function shouldRenderMobileSlideImage(index: number, activeIndex: number, hasInteracted: boolean): boolean {
@@ -21,14 +23,14 @@ function mediaLabel(item: ProductGalleryMedia, index: number): string {
   return item.kind === 'video' ? `Показати відео: ${item.title}` : `Показати фото ${index + 1}`;
 }
 
-function GalleryMedia({ item, priority, onPlay, interactive = true }: { item: ProductGalleryMedia; priority: boolean; onPlay: (video: GalleryVideo) => void; interactive?: boolean }) {
+function GalleryMedia({ item, priority, onPlay, interactive = true, imageFit }: { item: ProductGalleryMedia; priority: boolean; onPlay: (video: GalleryVideo) => void; interactive?: boolean; imageFit?: 'cover' | 'contain' }) {
   if (item.kind === 'photo') return <ManagedProductImage
     src={item.src} fallbackSrc={item.fallbackSrc} isPlaceholder={item.isPlaceholder} alt={item.alt}
-    fill priority={priority} loading={priority ? undefined : 'lazy'} decoding="async" sizes="(max-width: 767px) 100vw, 650px"
+    fill priority={priority} loading={priority ? undefined : 'lazy'} decoding="async" sizes="(max-width: 767px) 100vw, 650px" imageFit={imageFit}
   />;
   return <div className="absolute inset-0 bg-gray-100" data-gallery-video={item.key}>
     <ManagedProductImage src={item.src} fallbackSrc={item.fallbackSrc} isPlaceholder={item.isPlaceholder}
-      alt={item.alt} fill loading="lazy" decoding="async" sizes="(max-width: 767px) 100vw, 650px" />
+      alt={item.alt} fill loading="lazy" decoding="async" sizes="(max-width: 767px) 100vw, 650px" imageFit={imageFit} />
     <button type="button" onClick={() => onPlay(item)} tabIndex={interactive ? 0 : -1} aria-label={`Відтворити відео: ${item.title}`}
       className="absolute left-1/2 top-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-[#111111] shadow-lg transition-colors hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#777777] focus-visible:ring-offset-2 sm:h-16 sm:w-16">
       <Play className="ml-1 h-6 w-6 fill-current sm:h-7 sm:w-7" aria-hidden="true" />
@@ -46,8 +48,8 @@ function Thumbnail({ item, active, index, onClick }: { item: ProductGalleryMedia
   </button>;
 }
 
-export default function ProductGallery({ images, selectionKey }: ProductGalleryProps) {
-  const items = useMemo(() => buildProductGallery(images), [images]);
+export default function ProductGallery({ images, media, selectionKey, aspectRatio = '1 / 1', imageFit = 'cover', label = 'Галерея автокейсу' }: ProductGalleryProps) {
+  const items = useMemo(() => media ?? buildProductGallery(images ?? []), [images, media]);
   const [active, setActive] = useState(0);
   const [mobileInteracted, setMobileInteracted] = useState(false);
   const [playingVideo, setPlayingVideo] = useState<GalleryVideo | null>(null);
@@ -89,14 +91,14 @@ export default function ProductGallery({ images, selectionKey }: ProductGalleryP
           {items.map((item, i) => <Thumbnail key={item.key} item={item} active={i === safeActive} index={i} onClick={() => select(i)} />)}
         </div>
       </div>
-      <div className="relative aspect-square overflow-hidden rounded-[16px] bg-gray-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5ce4ab]" tabIndex={0} role="region" aria-label="Галерея автокейсу" onKeyDown={keyDown}>
-        <GalleryMedia item={activeItem} priority={safeActive === 0} onPlay={setPlayingVideo} />
+      <div className="relative overflow-hidden rounded-[16px] bg-gray-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5ce4ab]" style={{ aspectRatio }} tabIndex={0} role="region" aria-label={label} onKeyDown={keyDown}>
+        <GalleryMedia item={activeItem} priority={safeActive === 0} onPlay={setPlayingVideo} imageFit={imageFit} />
         {counters}
       </div>
     </div>
 
     <div className="w-full md:hidden" data-product-gallery="mobile" data-gallery-selection={selectionKey} data-gallery-active-index={safeActive}>
-      <div className="relative aspect-square overflow-hidden bg-gray-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5ce4ab]" tabIndex={0} role="region" aria-label="Галерея автокейсу" onKeyDown={keyDown}
+      <div className="relative overflow-hidden bg-gray-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5ce4ab]" style={{ aspectRatio: activeItem.mobileAspectRatio ?? aspectRatio }} tabIndex={0} role="region" aria-label={label} onKeyDown={keyDown}
         onTouchStart={event => { setMobileInteracted(true); touch.current = { x: event.touches[0].clientX, y: event.touches[0].clientY }; }}
         onTouchCancel={() => { touch.current = null; }}
         onTouchEnd={event => {
@@ -108,7 +110,7 @@ export default function ProductGallery({ images, selectionKey }: ProductGalleryP
         }}>
         <div className="flex h-full transition-transform duration-300 ease-out motion-reduce:transition-none" style={{ width: `${items.length * 100}%`, transform: `translateX(-${safeActive * (100 / items.length)}%)` }}>
           {items.map((item, i) => <div key={item.key} aria-hidden={i !== safeActive} className="relative h-full flex-shrink-0" style={{ width: `${100 / items.length}%` }}>
-            {shouldRenderMobileSlideImage(i, safeActive, mobileInteracted) && <GalleryMedia item={item} priority={i === 0} interactive={i === safeActive} onPlay={setPlayingVideo} />}
+            {shouldRenderMobileSlideImage(i, safeActive, mobileInteracted) && <GalleryMedia item={item} priority={i === 0} interactive={i === safeActive} onPlay={setPlayingVideo} imageFit={imageFit} />}
           </div>)}
         </div>
         {counters}

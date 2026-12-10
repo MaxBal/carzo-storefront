@@ -6,6 +6,7 @@ import type { VideoReviewsData, VideoReviewItem } from '@/lib/content/types';
 
 interface VideoReviewsSectionProps {
   data: VideoReviewsData;
+  showVideos?: boolean;
 }
 
 function VideoOverlay({ item, onClose }: { item: VideoReviewItem; onClose: () => void }) {
@@ -79,15 +80,16 @@ function VideoCard({ item, onPlay }: {
   );
 }
 
-export default function VideoReviewsSection({ data }: VideoReviewsSectionProps) {
+export default function VideoReviewsSection({ data, showVideos = true }: VideoReviewsSectionProps) {
   const [activeItem, setActiveItem] = useState<VideoReviewItem | null>(null);
   const videos = data.videos;
 
-  if (!data.enabled || videos.length === 0) return null;
+  if (!data.enabled || (showVideos && videos.length === 0)) return null;
 
   return (
-    <section id="product-reviews" className="vr-root" aria-label={data.title}>
+    <section id="product-reviews" className={`vr-root${showVideos ? '' : ' vr-root--social-only'}`} aria-label={showVideos ? data.title : 'CARZO — довіра клієнтів'}>
       <div className="vr-inner">
+        {showVideos && <>
         <h2 className="vr-title">{data.title}</h2>
 
         <div className="vr-scroller">
@@ -101,6 +103,7 @@ export default function VideoReviewsSection({ data }: VideoReviewsSectionProps) 
             ))}
           </div>
         </div>
+        </>}
 
         <div className="vr-social">
           {/* eslint-disable-next-line @next/next/no-img-element */}
