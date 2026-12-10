@@ -28,14 +28,18 @@ export const protectorUrl = (design: ProtectorDesign, logo = 'none') =>
 
 /** Keep all original portrait artwork, followed by the shared size image and video. */
 export function protectorGallery(design: ProtectorDesign): ProductGalleryMedia[] {
+  // Source artwork has slightly different portrait dimensions. Match each mobile
+  // frame to its original so it fills the width without cropping or side gutters.
+  const firstPhotoRatio = design.slug === '2-0' ? '1145 / 1374' : '1122 / 1402';
   const photos = ['01', '02'].map((number, index): ProductGalleryMedia => ({
     kind: 'photo', key: `${design.slug}:${number}`, src: `${MEDIA}/design-${design.version}/${number}.webp`,
     alt: `${protectorTitle(design)} — фото ${index + 1}`, fallbackSrc: '/placeholder.svg', isPlaceholder: false,
+    mobileAspectRatio: index === 0 ? firstPhotoRatio : '1143 / 1376',
   }));
   return [...photos,
-    { kind: 'photo', key: 'protector:size', src: `${MEDIA}/size.webp`, alt: 'Розміри накидки для спинки сидіння Carzo', fallbackSrc: '/placeholder.svg', isPlaceholder: false },
+    { kind: 'photo', key: 'protector:size', src: `${MEDIA}/size.webp`, alt: 'Розміри накидки для спинки сидіння Carzo', fallbackSrc: '/placeholder.svg', isPlaceholder: false, mobileAspectRatio: '1113 / 1413' },
     { kind: 'video', key: 'protector:video', src: `${MEDIA}/cover-video.webp`, videoSrc: `${MEDIA}/global-video.mp4`,
-      title: 'Відеоогляд накидки для спинки сидіння CARZO', alt: 'Відеоогляд накидки для спинки сидіння CARZO', fallbackSrc: '/placeholder.svg', isPlaceholder: false },
+      title: 'Відеоогляд накидки для спинки сидіння CARZO', alt: 'Відеоогляд накидки для спинки сидіння CARZO', fallbackSrc: '/placeholder.svg', isPlaceholder: false, mobileAspectRatio: '1080 / 1300' },
   ];
 }
 

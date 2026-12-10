@@ -115,7 +115,7 @@ export default function SeatBackProtectorOptions({ design, selectedBrandId, offe
               <span className="configurator-logo-info" aria-hidden="true">
                 <span className="overview-btn__icon"><Sparkles size={13} strokeWidth={1.5} fill="none" /></span>
               </span>
-              <span>Легкий догляд<span className="block text-[13px] font-normal tracking-normal text-[#555555]">Достатньо протерти вологою серветкою</span></span>
+              <span>Легкий догляд</span>
             </span>
           </div>
         </section>
@@ -167,7 +167,7 @@ export default function SeatBackProtectorOptions({ design, selectedBrandId, offe
                     unoptimized
                   />
                   {active ? (
-                    <span className="absolute right-1 top-1 z-10 flex h-4 w-4 items-center justify-center rounded-full bg-[#080808]" aria-hidden="true">
+                    <span className="absolute right-1 top-1 z-10 flex h-4 w-4 items-center justify-center rounded-full border border-[#5ce4ab] bg-[#080808]" data-protector-design-check aria-hidden="true">
                       <Check size={9} color="white" strokeWidth={3} />
                     </span>
                   ) : null}

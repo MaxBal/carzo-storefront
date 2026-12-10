@@ -46,7 +46,6 @@ export default async function Page({ params, searchParams }: Props) {
   return <div className="min-h-screen bg-white" data-seat-back-protector={design.slug}>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, '\\u003c') }} />
     <Header siteFlag={content.siteFlag} />
-    {previewOnly && <p className="mx-auto max-w-[1280px] px-3 py-2 text-xs text-[#555555]">Попередній перегляд · оформлення замовлень вимкнено</p>}
     <ConfiguratorInfoProvider>
       <main className="has-msb">
         <div className="hidden md:block max-w-[1280px] mx-auto px-4 pb-12 pt-6">
@@ -59,7 +58,7 @@ export default async function Page({ params, searchParams }: Props) {
           {gallery}
           <div className="px-3 pt-4">{options}</div>
         </div>
-        <VideoReviewsSection data={content.videoReviews} />
+        <VideoReviewsSection data={content.videoReviews} showVideos={false} />
       </main>
     </ConfiguratorInfoProvider>
   </div>;

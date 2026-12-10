@@ -6,6 +6,8 @@ interface GalleryMediaBase {
   alt: string;
   fallbackSrc: string;
   isPlaceholder: boolean;
+  /** Optional intrinsic ratio for portrait galleries that must meet the mobile screen edges. */
+  mobileAspectRatio?: string;
 }
 
 export interface GalleryPhoto extends GalleryMediaBase { kind: 'photo' }

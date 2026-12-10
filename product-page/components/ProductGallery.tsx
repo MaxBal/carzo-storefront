@@ -98,7 +98,7 @@ export default function ProductGallery({ images, media, selectionKey, aspectRati
     </div>
 
     <div className="w-full md:hidden" data-product-gallery="mobile" data-gallery-selection={selectionKey} data-gallery-active-index={safeActive}>
-      <div className="relative overflow-hidden bg-gray-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5ce4ab]" style={{ aspectRatio }} tabIndex={0} role="region" aria-label={label} onKeyDown={keyDown}
+      <div className="relative overflow-hidden bg-gray-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5ce4ab]" style={{ aspectRatio: activeItem.mobileAspectRatio ?? aspectRatio }} tabIndex={0} role="region" aria-label={label} onKeyDown={keyDown}
         onTouchStart={event => { setMobileInteracted(true); touch.current = { x: event.touches[0].clientX, y: event.touches[0].clientY }; }}
         onTouchCancel={() => { touch.current = null; }}
         onTouchEnd={event => {

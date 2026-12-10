@@ -87,6 +87,10 @@
   max-width: 480px;
 }
 
+.vr-root--social-only .vr-social {
+  margin-top: 0;
+}
+
 .vr-badge {
   width: 44px;
   height: 44px;
