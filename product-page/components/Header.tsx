@@ -22,6 +22,7 @@ const navigation: NavItem[] = [
     children: [
       { label: 'Автокейси', href: '/case/design/m/2-0' },
       { label: 'Автокилимки', href: '/catalog-carmat' },
+      { label: 'Накидки на спинку сидіння', href: '/products/seat-back-protector-2-0' },
     ],
   },
   {

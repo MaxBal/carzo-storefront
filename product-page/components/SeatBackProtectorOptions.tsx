@@ -18,6 +18,31 @@ import type { BenefitModalData, BrandInfo, DiscountTier, LogoSettings } from '@/
 import type { CatalogCartItem } from '@/lib/commerce/types';
 
 const selectClasses = 'w-full appearance-none rounded-[12px] border border-gray-200 bg-white px-4 py-3 pr-10 text-sm text-[#111111] cursor-pointer focus:border-gray-400 focus:outline-none';
+const MOBILE_VIEWPORT_QUERY = '(max-width: 767px)';
+
+// A client navigation can remount both responsive configurators. Keep only the
+// latest explicit design-click intent until the matching gallery has committed.
+let pendingDesignScroll: { slug: string; expiresAt: number } | null = null;
+
+function scrollToProtectorPhoto(designSlug: string) {
+  const galleries = document.querySelectorAll<HTMLElement>('[data-product-gallery="mobile"]');
+  const gallery = Array.from(galleries).find(element =>
+    element.dataset.gallerySelection === `protector:${designSlug}` && element.getBoundingClientRect().height > 0);
+  const photo = gallery?.querySelector<HTMLElement>('[role="region"]');
+  if (!photo) return;
+  const rect = photo.getBoundingClientRect();
+  const viewportTop = window.visualViewport?.offsetTop ?? 0;
+  const headerElement = document.querySelector('header');
+  const header = headerElement?.getBoundingClientRect();
+  const headerPosition = headerElement ? window.getComputedStyle(headerElement).position : '';
+  const pinnedHeader = headerPosition === 'fixed' || headerPosition === 'sticky';
+  const visibleTop = pinnedHeader && header && header.top <= viewportTop && header.bottom > viewportTop ? header.bottom : viewportTop;
+  window.scrollTo({
+    top: Math.max(0, window.scrollY + rect.top + rect.height * 0.2 - visibleTop),
+    behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+  });
+}
+
 function SelectChevron() {
   return <div className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[#777777]" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg></div>;
 }
@@ -67,6 +92,24 @@ export default function SeatBackProtectorOptions({ design, selectedBrandId, offe
     ? 'Від 2 шт. −' + money(secondItemTier.amount) + ' ₴ · Кожна наступна ще −' + money(ADDITIONAL_ITEM_DISCOUNT) + ' ₴' : '';
   useEffect(() => { if (!isOpen) buyStartedRef.current = false; }, [isOpen]);
   useEffect(() => {
+    const request = pendingDesignScroll;
+    if (!request) return;
+    if (request.expiresAt <= Date.now() || !window.matchMedia(MOBILE_VIEWPORT_QUERY).matches) {
+      pendingDesignScroll = null;
+      return;
+    }
+    if (request.slug !== designSlug) return;
+    let secondFrame = 0;
+    const firstFrame = window.requestAnimationFrame(() => {
+      secondFrame = window.requestAnimationFrame(() => {
+        if (pendingDesignScroll !== request) return;
+        pendingDesignScroll = null;
+        if (request.expiresAt > Date.now() && window.matchMedia(MOBILE_VIEWPORT_QUERY).matches) scrollToProtectorPhoto(designSlug);
+      });
+    });
+    return () => { window.cancelAnimationFrame(firstFrame); window.cancelAnimationFrame(secondFrame); };
+  }, [designSlug]);
+  useEffect(() => {
     if (!metaReady) { lastMetaView.current = ''; return; }
     const signature = `${offer.sku}:${currentPrice}`;
     if (!offer.sku || !metaOptionsRef.current?.getClientRects().length || lastMetaView.current === signature) return;
@@ -76,7 +119,10 @@ export default function SeatBackProtectorOptions({ design, selectedBrandId, offe
   const navigate = (nextDesign: ProtectorDesign, logo: string) => router.push(protectorUrl(nextDesign, logo), { scroll: false });
   const handleDesignChange = (slug: string) => {
     const next = designs.find(candidate => candidate.slug === slug);
-    if (next && next.slug !== designSlug) navigate(next, selectedBrandId);
+    if (!next || next.slug === designSlug) return;
+    pendingDesignScroll = window.matchMedia(MOBILE_VIEWPORT_QUERY).matches
+      ? { slug: next.slug, expiresAt: Date.now() + 10_000 } : null;
+    navigate(next, selectedBrandId);
   };
   const handleBrandChange = (logo: string) => navigate(design, logo);
   const handleBuy = () => {
