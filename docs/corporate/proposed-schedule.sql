@@ -1,3 +1,5 @@
+-- HISTORICAL PROPOSAL: superseded by applied migrations 20261214224709 / 20261214224725.
+-- Do not apply this file. Scheduler jobs already exist and are intentionally inactive.
 -- REVIEW PROPOSAL ONLY. Never execute before separate owner approval and
 -- deployment of the Production API. Existing pg_cron, pg_net and Vault are reused.
 -- First store CORPORATE_DELIVERY_SECRET in Vault under corporate_delivery_secret

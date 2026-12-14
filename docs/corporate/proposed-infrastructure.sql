@@ -1,3 +1,5 @@
+-- HISTORICAL PROPOSAL: superseded by applied migrations 20261214224709 / 20261214224725.
+-- Do not apply this file. Scheduler jobs already exist and are intentionally inactive.
 -- REVIEW PROPOSAL ONLY. Not a migration and not applied to any hosted database.
 -- Owner approval is required by section 9 of the corporate form brief.
 begin;
