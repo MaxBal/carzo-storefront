@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { getImageProps } from 'next/image';
 import { Factory, Handshake, Stamp } from 'lucide-react';
 import Header from '@/components/Header';
+import CorporateQuoteTrigger from '@/components/CorporateQuoteTrigger';
 import { getSiteFlag } from '@/lib/content/site-flag';
 import { absoluteSiteUrl } from '@/lib/seo';
 import '@/app/carmat.css';
@@ -80,7 +81,7 @@ export default async function CorporatePage() {
               <li><Factory className="cm-feat-svg" aria-hidden="true" />Власне виробництво</li>
               <li><Handshake className="cm-feat-svg" aria-hidden="true" />Індивідуальні умови для бізнесу</li>
             </ul>
-            <button className="cm-cta" type="button">Замовити прорахунок</button>
+            <CorporateQuoteTrigger />
           </div>
         </section>
       </main>
