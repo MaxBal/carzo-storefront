@@ -38,6 +38,10 @@ body:has(.corporate-hero) {
     max-height: calc(100vw - 60px);
   }
 
+  .corporate-hero .cm-cover-img {
+    transform: translateY(clamp(-18px, -4vw, -12px));
+  }
+
   .corporate-hero .cm-cover-gradient {
     display: none;
   }
@@ -58,8 +62,8 @@ body:has(.corporate-hero) {
       180deg,
       rgba(8, 8, 8, 0) 0,
       rgba(8, 8, 8, 0.08) calc(var(--corporate-mobile-fade) * 0.3),
-      rgba(8, 8, 8, 0.5) calc(var(--corporate-mobile-fade) * 0.65),
-      rgba(8, 8, 8, 0.9) calc(var(--corporate-mobile-fade) * 0.85),
+      rgba(8, 8, 8, 0.4) calc(var(--corporate-mobile-fade) * 0.65),
+      rgba(8, 8, 8, 0.82) calc(var(--corporate-mobile-fade) * 0.85),
       #080808 var(--corporate-mobile-fade)
     );
   }
