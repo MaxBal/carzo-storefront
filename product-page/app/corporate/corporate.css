@@ -1,0 +1,97 @@
+/* Reuse the car-mat hero; all composition overrides stay on this page. */
+body:has(.corporate-hero) {
+  background: #000;
+}
+
+.corporate-hero .cm-cover-img {
+  max-height: none;
+}
+
+.corporate-hero .cm-content {
+  padding-bottom: 24px;
+}
+
+.corporate-hero .cm-h1 {
+  width: auto;
+  white-space: normal;
+}
+
+.corporate-description {
+  margin: 0 0 14px;
+  color: #a2a2a2;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.55;
+}
+
+@media (max-width: 900px) {
+  .corporate-hero {
+    display: grid;
+    grid-template-rows: minmax(0, max-content) auto;
+    align-content: start;
+    height: calc(100svh - 56px);
+    min-height: min-content;
+  }
+
+  .corporate-hero .cm-cover {
+    min-height: 0;
+    max-height: calc(100vw - 60px);
+  }
+
+  .corporate-hero .cm-cover-img {
+    transform: translateY(clamp(-18px, -4vw, -12px));
+  }
+
+  .corporate-hero .cm-cover-gradient {
+    display: none;
+  }
+
+  .corporate-hero .cm-content {
+    --corporate-mobile-fade: clamp(140px, 26svh, 240px);
+    margin-top: 0;
+  }
+
+  /* Follow the actual text height, including wrapping on shorter phones. */
+  .corporate-hero .cm-content::before {
+    content: '';
+    position: absolute;
+    inset: calc(-1 * var(--corporate-mobile-fade)) 0 0;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(
+      180deg,
+      rgba(8, 8, 8, 0) 0,
+      rgba(8, 8, 8, 0.08) calc(var(--corporate-mobile-fade) * 0.3),
+      rgba(8, 8, 8, 0.4) calc(var(--corporate-mobile-fade) * 0.65),
+      rgba(8, 8, 8, 0.82) calc(var(--corporate-mobile-fade) * 0.85),
+      #080808 var(--corporate-mobile-fade)
+    );
+  }
+}
+
+@media (min-width: 901px) {
+  .corporate-hero {
+    /* Keep the car-mat minimum while preserving the scene on tall tablets. */
+    height: min(calc(100vh - 56px), 56.25vw);
+  }
+
+  .corporate-hero .cm-cover-img {
+    object-position: center;
+  }
+
+  .corporate-hero .cm-cover-gradient {
+    height: 100%;
+    background:
+      linear-gradient(180deg, rgba(8, 8, 8, 0) 70%, #080808 100%),
+      linear-gradient(90deg, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0.12) 35%, rgba(0, 0, 0, 0) 58%);
+  }
+
+  .corporate-hero .cm-content {
+    width: min(560px, 50vw);
+    padding-bottom: 0;
+  }
+
+  .corporate-hero .corporate-description {
+    max-width: min(100%, 42vw);
+  }
+}
