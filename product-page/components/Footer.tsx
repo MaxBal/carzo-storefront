@@ -23,7 +23,7 @@ const customerLinks = [
 ];
 
 const b2bLinks = [
-  { label: 'Корпоративні замовлення', href: '#', action: 'b2b' as const },
+  { label: 'Корпоративні замовлення', href: '/corporate', action: 'link' as const },
   { label: 'Гурт для партнерів', href: '#', action: 'b2b' as const },
 ];
 
@@ -114,13 +114,19 @@ export default function Footer({ siteFlag = '/flag-ua.svg' }: FooterProps) {
               <ul className="space-y-3">
                 {b2bLinks.map(link => (
                   <li key={link.label}>
-                    <a
-                      href={link.href}
-                      onClick={(e) => { e.preventDefault(); handleAction(link.action); }}
-                      className="text-[16px] font-normal text-[#A2A2A2] transition-colors hover:text-[#5ce4ab]"
-                    >
-                      {link.label}
-                    </a>
+                    {link.action === 'link' ? (
+                      <Link href={link.href} className="text-[16px] font-normal text-[#A2A2A2] transition-colors hover:text-[#5ce4ab]">
+                        {link.label}
+                      </Link>
+                    ) : (
+                      <a
+                        href={link.href}
+                        onClick={(e) => { e.preventDefault(); handleAction(link.action); }}
+                        className="text-[16px] font-normal text-[#A2A2A2] transition-colors hover:text-[#5ce4ab]"
+                      >
+                        {link.label}
+                      </a>
+                    )}
                   </li>
                 ))}
               </ul>
@@ -203,7 +209,7 @@ export default function Footer({ siteFlag = '/flag-ua.svg' }: FooterProps) {
             {[
               { label: 'Каталог', links: catalogLinks.map(l => ({ label: l.label, type: 'link' as const, href: l.href, action: '' })) },
               { label: 'Покупцеві', links: customerLinks.map(l => ({ label: l.label, type: l.action === 'link' ? 'link' as const : 'action' as const, href: l.href, action: l.action })) },
-              { label: 'B2B', links: b2bLinks.map(l => ({ label: l.label, type: 'action' as const, href: l.href, action: l.action })) },
+              { label: 'B2B', links: b2bLinks.map(l => ({ label: l.label, type: l.action === 'link' ? 'link' as const : 'action' as const, href: l.href, action: l.action })) },
               { label: 'Carzo bonus', links: bonusLinks.map(l => ({ label: l.label, type: 'action' as const, href: l.href, action: l.action })) },
             ].map(section => (
               <div key={section.label} className="border-t border-white/10">

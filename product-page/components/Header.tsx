@@ -29,7 +29,7 @@ const navigation: NavItem[] = [
     label: 'B2B',
     href: '/#b2b',
     children: [
-      { label: 'Корпоративні замовлення', href: '/#b2b', isModal: true },
+      { label: 'Корпоративні замовлення', href: '/corporate' },
       { label: 'Гурт для партнерів', href: '/#b2b', isModal: true },
     ],
   },
