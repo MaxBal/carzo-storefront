@@ -1,9 +1,13 @@
-.corporate-quote-overlay { overflow: clip; }
+.corporate-quote-overlay { bottom: auto; height: 100dvh; overflow: hidden; }
 .corporate-quote-panel {
-  overflow: clip;
-  top: var(--corporate-viewport-top, 0);
-  height: var(--corporate-viewport-height, 100dvh);
-  max-height: var(--corporate-viewport-height, 100dvh);
+  position: absolute;
+  overflow: hidden;
+  top: 0;
+  height: 100%;
+  max-height: 100%;
+}
+@media (max-width: 1023px) {
+  .corporate-quote-overlay.cm-quote-overlay--open { background: #fff; }
 }
 .corporate-quote-fields { margin: 0; padding: 0; border: 0; min-width: 0; }
 .corporate-quote-fields:disabled { opacity: 1; }

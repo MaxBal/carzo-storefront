@@ -5,6 +5,7 @@ import { createPortal } from 'react-dom';
 import { CalendarDays, ChevronDown, FileUp, Paperclip, X } from 'lucide-react';
 import { uk } from 'date-fns/locale';
 import PhoneInput from '@/components/PhoneInput';
+import { useQuoteViewport } from '@/components/useQuoteViewport';
 import { Calendar } from '@/components/ui/calendar';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { corporateSchema, kyivToday } from '@/lib/corporate/validation';
@@ -21,12 +22,6 @@ type Attempt = { credential: RequestCredential; input: CorporateFormInput; logo:
 
 function dateObject(value: string) { const [year, month, day] = value.split('-').map(Number); return new Date(year, month - 1, day); }
 function isoDate(date: Date) { return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`; }
-function revealControl(container: HTMLElement | null, target: HTMLElement) {
-  if (!container?.contains(target)) return; // Calendar content is portalled, not part of the form scroll area.
-  const bounds = container.getBoundingClientRect(), control = target.getBoundingClientRect();
-  if (control.top < bounds.top + 12) container.scrollTop -= bounds.top + 12 - control.top;
-  else if (control.bottom > bounds.bottom - 12) container.scrollTop += control.bottom - bounds.bottom + 12;
-}
 
 function Accordion({ id, title, subtitle, open, onToggle, children }: {
   id: string; title: string; subtitle: string; open: boolean; onToggle: () => void; children: React.ReactNode;
@@ -75,6 +70,7 @@ export default function CorporateQuoteModal({ isOpen, onClose }: { isOpen: boole
   const readingLogoRef = useRef(false);
   closeRef.current = onClose;
   calendarRef.current = calendarOpen;
+  useQuoteViewport(isOpen, overlay, content);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -84,23 +80,10 @@ export default function CorporateQuoteModal({ isOpen, onClose }: { isOpen: boole
     }
     startedAt.current = Date.now();
     previousFocus.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-    const oldOverflow = document.body.style.overflow;
     const oldInert = Array.from(document.body.children).filter((element): element is HTMLElement => element instanceof HTMLElement && element !== overlay.current)
       .map(element => ({ element, inert: element.inert }));
     oldInert.forEach(({ element }) => { element.inert = true; });
-    document.body.style.overflow = 'hidden';
-    const focusFrame = requestAnimationFrame(() => closeButton.current?.focus());
-    const viewport = window.visualViewport;
-    let viewportFrame = 0;
-    const updateViewport = () => {
-      cancelAnimationFrame(viewportFrame);
-      viewportFrame = requestAnimationFrame(() => {
-        panel.current?.style.setProperty('--corporate-viewport-height', `${viewport?.height ?? window.innerHeight}px`);
-        panel.current?.style.setProperty('--corporate-viewport-top', `${viewport?.offsetTop ?? 0}px`);
-        if (document.activeElement instanceof HTMLElement) revealControl(content.current, document.activeElement);
-      });
-    };
-    updateViewport(); viewport?.addEventListener('resize', updateViewport); viewport?.addEventListener('scroll', updateViewport);
+    const focusFrame = requestAnimationFrame(() => closeButton.current?.focus({ preventScroll: true }));
     const keydown = (event: KeyboardEvent) => {
       if (calendarRef.current) return;
       if (event.key === 'Escape') { event.preventDefault(); closeRef.current(); return; }
@@ -113,11 +96,9 @@ export default function CorporateQuoteModal({ isOpen, onClose }: { isOpen: boole
     };
     window.addEventListener('keydown', keydown);
     return () => {
-      cancelAnimationFrame(focusFrame); cancelAnimationFrame(viewportFrame);
-      viewport?.removeEventListener('resize', updateViewport); viewport?.removeEventListener('scroll', updateViewport);
+      cancelAnimationFrame(focusFrame);
       window.removeEventListener('keydown', keydown);
       oldInert.forEach(({ element, inert }) => { element.inert = inert; });
-      document.body.style.overflow = oldOverflow;
       previousFocus.current?.focus({ preventScroll: true });
     };
   }, [isOpen]);
@@ -195,7 +176,7 @@ export default function CorporateQuoteModal({ isOpen, onClose }: { isOpen: boole
         </div></div>
         <footer className="cm-quote-submit"><button type="button" onClick={onClose}>Закрити</button></footer>
       </> : <form className="cm-quote-form" onSubmit={submit} noValidate>
-        <div ref={content} className="cm-quote-content" onFocusCapture={event => { if (event.target instanceof HTMLElement) requestAnimationFrame(() => revealControl(content.current, event.target as HTMLElement)); }}>
+        <div ref={content} className="cm-quote-content">
           <fieldset disabled={submitting || frozen} className="cm-quote-fields corporate-quote-fields">
             <label className="cm-quote-field"><span className="sr-only">Ваше ім’я</span>
               <input name="customerName" required maxLength={120} autoComplete="name" placeholder="Ваше ім’я" value={form.customerName}
