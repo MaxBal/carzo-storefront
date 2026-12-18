@@ -191,7 +191,7 @@ export default function WholesalePartnerModal({ isOpen, onClose }: { isOpen: boo
           <div className="corporate-honeypot" aria-hidden="true"><label>Website<input name="website" tabIndex={-1} autoComplete="off" value={website} onChange={e => setWebsite(e.target.value)} /></label></div>
           {error && <div className="cm-quote-error" role="alert">{error}</div>}
         </div>
-        <footer className="cm-quote-submit"><button type="submit" disabled={submitting || !retryable}>{submitting ? 'Надсилаємо…' : 'Надіслати дані'}</button></footer>
+        <footer className="cm-quote-submit"><button type="submit" disabled={submitting || !retryable}>{submitting ? 'Надсилаємо…' : 'Відправити дані'}</button></footer>
       </form>}
     </section>
   </div>, document.body);
