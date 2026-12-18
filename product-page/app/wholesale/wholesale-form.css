@@ -1,5 +1,3 @@
-.wholesale-quote-panel .cm-quote-submit button { background: #5ce4ab; color: #000; }
-.wholesale-quote-panel .cm-quote-submit button:hover { background: #4bd69c; }
 .wholesale-quote-panel .cm-quote-check input { padding: 0; }
 .wholesale-quantity-label { display: block; margin-bottom: 8px; color: #111827; font-size: 16px; font-weight: 600; line-height: 1.25; }
 .wholesale-quote-panel input:disabled { background: #f3f4f6; cursor: not-allowed; }
