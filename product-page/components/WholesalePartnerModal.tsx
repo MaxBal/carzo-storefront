@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { ChevronDown, X } from 'lucide-react';
 import PhoneInput from '@/components/PhoneInput';
+import { useQuoteViewport } from '@/components/useQuoteViewport';
 import { createCredential } from '@/lib/corporate/client';
 import { wholesaleSchema } from '@/lib/wholesale/validation';
 import { activeWholesaleFields, ONLINE_CHANNELS, SALES_TYPES, WHOLESALE_CONTACT_METHODS, WHOLESALE_MARKETS,
@@ -15,12 +16,6 @@ const INITIAL: WholesaleFormInput = {
   customerName: '', customerPhone: '', company: '', contactMethod: 'whatsapp', salesTypes: [], onlineChannels: [], onlineLinks: '',
   offlineStoreName: '', offlineLocation: '', market: 'ukraine', countries: '', monthlySales: '', undecided: false, comment: '',
 };
-function revealControl(container: HTMLElement | null, target: HTMLElement) {
-  if (!container?.contains(target)) return;
-  const bounds = container.getBoundingClientRect(), control = target.getBoundingClientRect();
-  if (control.top < bounds.top + 12) container.scrollTop -= bounds.top + 12 - control.top;
-  else if (control.bottom > bounds.bottom - 12) container.scrollTop += control.bottom - bounds.bottom + 12;
-}
 
 export default function WholesalePartnerModal({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) {
   const [form, setForm] = useState<WholesaleFormInput>(INITIAL);
@@ -36,6 +31,7 @@ export default function WholesalePartnerModal({ isOpen, onClose }: { isOpen: boo
   const closeRef = useRef(onClose), busy = useRef(false), success = useRef(false), startedAt = useRef(Date.now());
   const attempt = useRef<WholesaleSubmission | null>(null);
   closeRef.current = onClose;
+  useQuoteViewport(isOpen, overlay, content);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -45,23 +41,11 @@ export default function WholesalePartnerModal({ isOpen, onClose }: { isOpen: boo
     }
     startedAt.current = Date.now();
     previousFocus.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-    const oldOverflow = document.body.style.overflow;
     const oldInert = Array.from(document.body.children)
       .filter((element): element is HTMLElement => element instanceof HTMLElement && element !== overlay.current)
       .map(element => ({ element, inert: element.inert }));
     oldInert.forEach(({ element }) => { element.inert = true; });
-    document.body.style.overflow = 'hidden';
-    const focusFrame = requestAnimationFrame(() => closeButton.current?.focus());
-    const viewport = window.visualViewport; let viewportFrame = 0;
-    const updateViewport = () => {
-      cancelAnimationFrame(viewportFrame);
-      viewportFrame = requestAnimationFrame(() => {
-        panel.current?.style.setProperty('--corporate-viewport-height', `${viewport?.height ?? innerHeight}px`);
-        panel.current?.style.setProperty('--corporate-viewport-top', `${viewport?.offsetTop ?? 0}px`);
-        if (document.activeElement instanceof HTMLElement) revealControl(content.current, document.activeElement);
-      });
-    };
-    updateViewport(); viewport?.addEventListener('resize', updateViewport); viewport?.addEventListener('scroll', updateViewport);
+    const focusFrame = requestAnimationFrame(() => closeButton.current?.focus({ preventScroll: true }));
     const keydown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') { event.preventDefault(); closeRef.current(); return; }
       if (event.key !== 'Tab' || !panel.current) return;
@@ -74,11 +58,10 @@ export default function WholesalePartnerModal({ isOpen, onClose }: { isOpen: boo
     };
     window.addEventListener('keydown', keydown);
     return () => {
-      cancelAnimationFrame(focusFrame); cancelAnimationFrame(viewportFrame);
-      viewport?.removeEventListener('resize', updateViewport); viewport?.removeEventListener('scroll', updateViewport);
+      cancelAnimationFrame(focusFrame);
       window.removeEventListener('keydown', keydown);
       oldInert.forEach(({ element, inert }) => { element.inert = inert; });
-      document.body.style.overflow = oldOverflow; previousFocus.current?.focus({ preventScroll: true });
+      previousFocus.current?.focus({ preventScroll: true });
     };
   }, [isOpen]);
 
@@ -135,9 +118,7 @@ export default function WholesalePartnerModal({ isOpen, onClose }: { isOpen: boo
           <h3>Дякуємо за заявку!</h3><p>Наш менеджер зв’яжеться з вами обраним способом для обговорення умов гуртової співпраці.</p>
         </div></div><footer className="cm-quote-submit"><button type="button" onClick={onClose}>Закрити</button></footer>
       </> : <form className="cm-quote-form" onSubmit={submit} noValidate>
-        <div ref={content} className="cm-quote-content" onFocusCapture={event => {
-          if (event.target instanceof HTMLElement) requestAnimationFrame(() => revealControl(content.current, event.target as HTMLElement));
-        }}>
+        <div ref={content} className="cm-quote-content">
           <fieldset disabled={submitting || frozen} className="cm-quote-fields corporate-quote-fields">
             <label className="cm-quote-field"><span>Ваше ім’я</span><input name="customerName" required autoComplete="name" maxLength={120}
               placeholder="Введіть ім’я" value={form.customerName} {...attributes('customerName')} onChange={e => update('customerName', e.target.value)} />{fieldError('customerName')}</label>
