@@ -24,7 +24,7 @@ const customerLinks = [
 
 const b2bLinks = [
   { label: 'Корпоративні замовлення', href: '/corporate', action: 'link' as const },
-  { label: 'Гурт для партнерів', href: '#', action: 'b2b' as const },
+  { label: 'Гуртова співпраця', href: '/wholesale', action: 'link' as const },
 ];
 
 const bonusLinks = [
