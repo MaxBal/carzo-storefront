@@ -62,7 +62,7 @@ export default function WholesaleSampleDetails() {
 
   return (
     <>
-      <button ref={trigger} type="button" className="wholesale-sample-link" aria-haspopup="dialog" aria-expanded={open} onClick={() => setOpen(true)}>Детальніше</button>
+      <button ref={trigger} type="button" className="wholesale-sample-link" aria-haspopup="dialog" aria-expanded={open} onClick={() => setOpen(true)}>детальніше</button>
       {open && createPortal(
         <div className="wholesale-sample-modal">
           <SimpleModal title="Замовлення тестового зразка" onClose={() => setOpen(false)}>

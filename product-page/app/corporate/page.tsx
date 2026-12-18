@@ -74,7 +74,7 @@ export default async function CorporatePage() {
             </div>
             <h1 id="corporate-title" className="cm-h1">Корпоративні замовлення</h1>
             <p className="corporate-description">
-              Для ваших клієнтів, партнерів або команди.
+              Для ваших партнерів або команди.
             </p>
             <ul className="cm-features">
               <li><Stamp className="cm-feat-svg" aria-hidden="true" />Нанесення логотипу вашої компанії</li>

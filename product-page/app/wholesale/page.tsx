@@ -74,7 +74,7 @@ export default async function WholesalePage() {
             <p className="corporate-description">Гуртові ціни при першому замовленні від 5 одиниць.</p>
             <ul className="cm-features">
               <li><RefreshCw className="cm-feat-svg" aria-hidden="true" /><span>Повторні замовлення без обмежень</span></li>
-              <li><Box className="cm-feat-svg" aria-hidden="true" /><span>Замовлення тестового зразка{' '}<WholesaleSampleDetails /></span></li>
+              <li><Box className="cm-feat-svg" aria-hidden="true" /><span>Замовлення зразка{' '}<WholesaleSampleDetails /></span></li>
               <li><Factory className="cm-feat-svg" aria-hidden="true" /><span>Прямі поставки від виробника</span></li>
             </ul>
             <button className="cm-cta" type="button">Стати партнером</button>
