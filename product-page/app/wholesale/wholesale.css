@@ -47,9 +47,10 @@
     min-height: 0;
     grid-template-rows: minmax(0, max-content) max-content;
   }
-  .wholesale-hero .cm-cover { max-height: calc(100vw - 80px); }
-  .wholesale-hero .cm-cover-img { transform: none; }
-  .wholesale-hero .cm-content { --corporate-mobile-fade: clamp(140px, 26svh, 240px); }
+  .wholesale-hero .cm-cover { max-height: calc(100vw - 24px); }
+  .wholesale-hero .cm-cover-img { transform: translateY(-6px); }
+  .wholesale-hero .cm-content { --corporate-mobile-fade: 24px; }
+  .wholesale-hero .wholesale-manufacturer-feature { display: none; }
 }
 
 @media (min-width: 768px) {

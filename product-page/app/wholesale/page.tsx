@@ -75,7 +75,7 @@ export default async function WholesalePage() {
             <ul className="cm-features">
               <li><RefreshCw className="cm-feat-svg" aria-hidden="true" /><span>Повторні замовлення без обмежень</span></li>
               <li><Box className="cm-feat-svg" aria-hidden="true" /><span>Замовлення зразка{' '}<WholesaleSampleDetails /></span></li>
-              <li><Factory className="cm-feat-svg" aria-hidden="true" /><span>Прямі поставки від виробника</span></li>
+              <li className="wholesale-manufacturer-feature"><Factory className="cm-feat-svg" aria-hidden="true" /><span>Прямі поставки від виробника</span></li>
             </ul>
             <button className="cm-cta" type="button">Стати партнером</button>
           </div>
