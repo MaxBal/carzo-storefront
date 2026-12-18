@@ -1,4 +1,5 @@
 import 'server-only';
+import { readClientIp } from './network/client-ip';
 
 import type {
   DeliveryMethod,
@@ -62,7 +63,7 @@ export function isNovaPoshtaRateLimited(
 }
 
 export function extractClientIp(request: Request): string {
-  return request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'unknown';
+  return readClientIp(request.headers) ?? 'unknown';
 }
 
 function getCachedNovaPoshta(cacheKey: string, now: number): NovaRecord[] | null {

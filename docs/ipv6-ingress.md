@@ -4,7 +4,13 @@ Status: application verification is prepared; public IPv6 is enabled only after 
 
 ## Why Cloudflare
 
-The domain currently resolves to Vercel over IPv4. Cloudflare can accept IPv6 on proxied records and connect to the existing Vercel origin over IPv4. Vercel's [Verified Proxy Lite](https://vercel.com/docs/security/reverse-proxy) automatically recognizes supported Cloudflare source ranges and `CF-Connecting-IP` on all plans. The application continues to use Vercel's trusted `x-forwarded-for`; it does not blindly trust incoming Cloudflare headers.
+Cloudflare accepts IPv6 on proxied records and connects to the existing Vercel origin over IPv4. An external IPv6 probe confirmed that, in this deployment, application `x-forwarded-for` still contained an IPv4 proxy address. Automatic provider recognition alone did not preserve the address in that application header.
+
+The server accepts `CF-Connecting-IP` only when running on Vercel and Vercel's platform-owned `x-vercel-forwarded-for` identifies a peer in Cloudflare's official reverse-proxy CIDRs. On other hosts or direct non-Cloudflare requests, CF headers cannot establish trust; the original Vercel XFF behavior applies. Missing/invalid original addresses behind a recognized Cloudflare peer are omitted instead of substituting the proxy. Artificial Pseudo IPv4 addresses are rejected. Native IPv4 and IPv6 are kept unchanged. No IP is logged by this reader.
+
+The allowlist in `lib/network/client-ip.ts` was checked against https://www.cloudflare.com/ips-v4 and https://www.cloudflare.com/ips-v6 on 2026-12-18. Review it when Cloudflare publishes range changes. This trust model depends on Vercel owning its peer header; do not set `VERCEL=1` on an arbitrary untrusted/self-hosted ingress.
+
+Checkout, customer-discount, Nova Poshta autocomplete and B2B intake use the same reader for existing per-IP limits/hashes so visitors are not grouped under a shared Cloudflare proxy address. Thresholds, consent, pricing and order/submission logic are unchanged.
 
 ## Configure the existing Cloudflare zone
 
@@ -27,7 +33,7 @@ DNS-only records do not activate Cloudflare IPv6 compatibility. Adding AAAA to a
 - For external IPv6 measurements, `/.well-known/globalping-ip-version` provides the same response using the exact same handler. Globalping's public API explicitly permits `.well-known` paths without credentials; use HTTPS, `ipVersion: 6` and GET. Require an IPv6 `resolvedAddress`, valid TLS, HTTP 200 and body `{"ipVersion":6}` to confirm the entire ingress path. A successful homepage request alone is not sufficient.
 - The route uses the same reader as CAPI, returns no full IP and writes nothing to storage or analytics. Responses must not be cached by Cloudflare or Vercel. An IPv6 address in DNS or a `CF-Ray` header alone is not proof of the visitor IP arriving correctly.
 - Test homepage, products, gallery/media, cart, checkout quote, certificate/redirect paths and server API reachability. Do not submit a synthetic Purchase to production Meta. Observe subsequent legitimate events for the recommendation's update; disappearance is not guaranteed or immediate.
-- If the IPv6 request reaches Cloudflare but the route still reports `4`, stop: confirm Verified Proxy handling with Vercel rather than adding an untrusted-header fallback. Cloudflare's server IP must not be sent as the customer's IP.
+- If the IPv6 request reaches Cloudflare but the route does not report `6`, inspect the attested peer/header handling rather than adding an untrusted-header fallback. Cloudflare's server IP must not be sent as the customer's IP.
 
 ## Rollback
 

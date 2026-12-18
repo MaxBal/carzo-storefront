@@ -1,5 +1,5 @@
 import 'server-only';
-import { isIP } from 'node:net';
+import { readClientIp } from '@/lib/network/client-ip';
 import { CORPORATE_UNAVAILABLE } from './service';
 import { getCorporateService } from './runtime';
 import { allowCorporateRequest } from './rate';
@@ -31,8 +31,7 @@ async function readJson(request: Request): Promise<unknown> {
 }
 export async function handleCorporateRequest(request: Request, action: 'prepare' | 'submit'): Promise<Response> {
   if (!corporateSameOrigin(request)) return corporateJson({ ok: false, message: 'Не вдалося перевірити джерело запиту.' }, 403);
-  const rawIp = (request.headers.get('x-vercel-forwarded-for') || request.headers.get('x-forwarded-for') || '').split(',')[0].trim();
-  const ip = isIP(rawIp) ? rawIp : 'unknown';
+  const ip = readClientIp(request.headers) ?? 'unknown';
   if (!allowCorporateRequest(ip)) return corporateJson({ ok: false, message: 'Забагато спроб. Спробуйте пізніше.' }, 429);
   let body: unknown;
   try { body = await readJson(request); } catch { return corporateJson({ ok: false, message: 'Перевірте дані заявки.' }, 400); }
