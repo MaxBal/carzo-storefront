@@ -3,6 +3,7 @@ import { getImageProps } from 'next/image';
 import { Box, Factory, RefreshCw } from 'lucide-react';
 import Header from '@/components/Header';
 import WholesaleSampleDetails from '@/components/WholesaleSampleDetails';
+import WholesalePartnerTrigger from '@/components/WholesalePartnerTrigger';
 import { getSiteFlag } from '@/lib/content/site-flag';
 import { absoluteSiteUrl } from '@/lib/seo';
 import '@/app/carmat.css';
@@ -77,7 +78,7 @@ export default async function WholesalePage() {
               <li><Box className="cm-feat-svg" aria-hidden="true" /><span>Замовлення зразка{' '}<WholesaleSampleDetails /></span></li>
               <li className="wholesale-manufacturer-feature"><Factory className="cm-feat-svg" aria-hidden="true" /><span>Прямі поставки від виробника</span></li>
             </ul>
-            <button className="cm-cta" type="button">Стати партнером</button>
+            <WholesalePartnerTrigger />
           </div>
         </section>
       </main>
