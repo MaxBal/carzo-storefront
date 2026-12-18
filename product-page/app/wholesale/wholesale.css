@@ -43,13 +43,32 @@
 @media (max-width: 900px) {
   /* Let the photo extend behind the text while keeping the CTA in view. */
   .wholesale-hero {
+    --wholesale-fade-height: clamp(56px, 16vw, 72px);
     height: calc(100svh - 56px);
     min-height: 0;
     grid-template-rows: minmax(0, max-content) max-content;
   }
-  .wholesale-hero .cm-cover { max-height: calc(100vw - 24px); }
+  .wholesale-hero .cm-cover { max-height: calc(100vw - 12px); }
   .wholesale-hero .cm-cover-img { transform: translateY(-6px); }
-  .wholesale-hero .cm-content { --corporate-mobile-fade: 24px; }
+  .wholesale-hero .cm-cover-gradient {
+    display: block;
+    top: calc(100vw - 6px - var(--wholesale-fade-height));
+    bottom: auto;
+    height: var(--wholesale-fade-height);
+    background: linear-gradient(
+      180deg,
+      rgba(8, 8, 8, 0) 0%,
+      rgba(8, 8, 8, 0.04) 18%,
+      rgba(8, 8, 8, 0.14) 38%,
+      rgba(8, 8, 8, 0.36) 58%,
+      rgba(8, 8, 8, 0.7) 78%,
+      rgba(8, 8, 8, 0.92) 92%,
+      #080808 100%
+    );
+  }
+  .wholesale-hero .cm-content { padding-bottom: 12px; }
+  .wholesale-hero .cm-content::before { content: none; }
+  .wholesale-hero .cm-badges { transform: translateY(-12px); }
   .wholesale-hero .wholesale-manufacturer-feature { display: none; }
 }
 
