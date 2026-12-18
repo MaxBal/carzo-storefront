@@ -5,7 +5,6 @@ import { createPortal } from 'react-dom';
 import { CalendarDays, ChevronDown, FileUp, Paperclip, X } from 'lucide-react';
 import { uk } from 'date-fns/locale';
 import PhoneInput from '@/components/PhoneInput';
-import { useQuoteViewport } from '@/components/useQuoteViewport';
 import { Calendar } from '@/components/ui/calendar';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { corporateSchema, kyivToday } from '@/lib/corporate/validation';
@@ -70,7 +69,6 @@ export default function CorporateQuoteModal({ isOpen, onClose }: { isOpen: boole
   const readingLogoRef = useRef(false);
   closeRef.current = onClose;
   calendarRef.current = calendarOpen;
-  useQuoteViewport(isOpen, overlay, content);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -80,9 +78,12 @@ export default function CorporateQuoteModal({ isOpen, onClose }: { isOpen: boole
     }
     startedAt.current = Date.now();
     previousFocus.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const previousOverflow = document.body.style.overflow;
     const oldInert = Array.from(document.body.children).filter((element): element is HTMLElement => element instanceof HTMLElement && element !== overlay.current)
       .map(element => ({ element, inert: element.inert }));
     oldInert.forEach(({ element }) => { element.inert = true; });
+    document.body.style.overflow = 'hidden';
+    content.current?.scrollTo({ top: 0, left: 0 });
     const focusFrame = requestAnimationFrame(() => closeButton.current?.focus({ preventScroll: true }));
     const keydown = (event: KeyboardEvent) => {
       if (calendarRef.current) return;
@@ -99,9 +100,17 @@ export default function CorporateQuoteModal({ isOpen, onClose }: { isOpen: boole
       cancelAnimationFrame(focusFrame);
       window.removeEventListener('keydown', keydown);
       oldInert.forEach(({ element, inert }) => { element.inert = inert; });
+      document.body.style.overflow = previousOverflow;
       previousFocus.current?.focus({ preventScroll: true });
     };
   }, [isOpen]);
+
+  const keepFocusedControlVisible = (event: React.FocusEvent<HTMLDivElement>) => {
+    const target = event.target;
+    // Calendar content is portalled outside the form's scroll area.
+    if (!(target instanceof HTMLElement) || !event.currentTarget.contains(target)) return;
+    requestAnimationFrame(() => target.scrollIntoView({ block: 'nearest', inline: 'nearest' }));
+  };
 
   const update = <K extends keyof CorporateFormInput>(key: K, value: CorporateFormInput[K]) => {
     setForm(current => ({ ...current, [key]: value }));
@@ -176,7 +185,7 @@ export default function CorporateQuoteModal({ isOpen, onClose }: { isOpen: boole
         </div></div>
         <footer className="cm-quote-submit"><button type="button" onClick={onClose}>Закрити</button></footer>
       </> : <form className="cm-quote-form" onSubmit={submit} noValidate>
-        <div ref={content} className="cm-quote-content">
+        <div ref={content} className="cm-quote-content" onFocusCapture={keepFocusedControlVisible}>
           <fieldset disabled={submitting || frozen} className="cm-quote-fields corporate-quote-fields">
             <label className="cm-quote-field"><span className="sr-only">Ваше ім’я</span>
               <input name="customerName" required maxLength={120} autoComplete="name" placeholder="Ваше ім’я" value={form.customerName}

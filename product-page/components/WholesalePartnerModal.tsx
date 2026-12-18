@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { ChevronDown, X } from 'lucide-react';
 import PhoneInput from '@/components/PhoneInput';
-import { useQuoteViewport } from '@/components/useQuoteViewport';
 import { createCredential } from '@/lib/corporate/client';
 import { wholesaleSchema } from '@/lib/wholesale/validation';
 import { activeWholesaleFields, ONLINE_CHANNELS, SALES_TYPES, WHOLESALE_CONTACT_METHODS, WHOLESALE_MARKETS,
@@ -31,7 +30,6 @@ export default function WholesalePartnerModal({ isOpen, onClose }: { isOpen: boo
   const closeRef = useRef(onClose), busy = useRef(false), success = useRef(false), startedAt = useRef(Date.now());
   const attempt = useRef<WholesaleSubmission | null>(null);
   closeRef.current = onClose;
-  useQuoteViewport(isOpen, overlay, content);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -41,10 +39,13 @@ export default function WholesalePartnerModal({ isOpen, onClose }: { isOpen: boo
     }
     startedAt.current = Date.now();
     previousFocus.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const previousOverflow = document.body.style.overflow;
     const oldInert = Array.from(document.body.children)
       .filter((element): element is HTMLElement => element instanceof HTMLElement && element !== overlay.current)
       .map(element => ({ element, inert: element.inert }));
     oldInert.forEach(({ element }) => { element.inert = true; });
+    document.body.style.overflow = 'hidden';
+    content.current?.scrollTo({ top: 0, left: 0 });
     const focusFrame = requestAnimationFrame(() => closeButton.current?.focus({ preventScroll: true }));
     const keydown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') { event.preventDefault(); closeRef.current(); return; }
@@ -61,9 +62,16 @@ export default function WholesalePartnerModal({ isOpen, onClose }: { isOpen: boo
       cancelAnimationFrame(focusFrame);
       window.removeEventListener('keydown', keydown);
       oldInert.forEach(({ element, inert }) => { element.inert = inert; });
+      document.body.style.overflow = previousOverflow;
       previousFocus.current?.focus({ preventScroll: true });
     };
   }, [isOpen]);
+
+  const keepFocusedControlVisible = (event: React.FocusEvent<HTMLDivElement>) => {
+    const target = event.target;
+    if (!(target instanceof HTMLElement) || !event.currentTarget.contains(target)) return;
+    requestAnimationFrame(() => target.scrollIntoView({ block: 'nearest', inline: 'nearest' }));
+  };
 
   const update = <K extends keyof WholesaleFormInput>(key: K, value: WholesaleFormInput[K]) => {
     setForm(current => ({ ...current, [key]: value }));
@@ -118,7 +126,7 @@ export default function WholesalePartnerModal({ isOpen, onClose }: { isOpen: boo
           <h3>Дякуємо за заявку!</h3><p>Наш менеджер зв’яжеться з вами обраним способом для обговорення умов гуртової співпраці.</p>
         </div></div><footer className="cm-quote-submit"><button type="button" onClick={onClose}>Закрити</button></footer>
       </> : <form className="cm-quote-form" onSubmit={submit} noValidate>
-        <div ref={content} className="cm-quote-content">
+        <div ref={content} className="cm-quote-content" onFocusCapture={keepFocusedControlVisible}>
           <fieldset disabled={submitting || frozen} className="cm-quote-fields corporate-quote-fields">
             <label className="cm-quote-field"><span>Ваше ім’я</span><input name="customerName" required autoComplete="name" maxLength={120}
               placeholder="Введіть ім’я" value={form.customerName} {...attributes('customerName')} onChange={e => update('customerName', e.target.value)} />{fieldError('customerName')}</label>

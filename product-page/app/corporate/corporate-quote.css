@@ -1,14 +1,4 @@
-.corporate-quote-overlay { bottom: auto; height: 100dvh; overflow: hidden; }
-.corporate-quote-panel {
-  position: absolute;
-  overflow: hidden;
-  top: 0;
-  height: 100%;
-  max-height: 100%;
-}
-@media (max-width: 1023px) {
-  .corporate-quote-overlay.cm-quote-overlay--open { background: #fff; }
-}
+/* Keep the drawer viewport/layout identical to the car-mat form in carmat.css. */
 .corporate-quote-fields { margin: 0; padding: 0; border: 0; min-width: 0; }
 .corporate-quote-fields:disabled { opacity: 1; }
 .corporate-quote-fields .cm-quote-field > .corporate-field-error,
