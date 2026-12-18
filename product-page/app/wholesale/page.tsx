@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { getImageProps } from 'next/image';
-import { Box, Factory } from 'lucide-react';
+import { Box, Factory, RefreshCw } from 'lucide-react';
 import Header from '@/components/Header';
 import WholesaleSampleDetails from '@/components/WholesaleSampleDetails';
 import { getSiteFlag } from '@/lib/content/site-flag';
@@ -73,7 +73,7 @@ export default async function WholesalePage() {
             <h1 id="wholesale-title" className="cm-h1">Гуртова співпраця</h1>
             <p className="corporate-description">Гуртові ціни при першому замовленні від 5 одиниць.</p>
             <ul className="cm-features">
-              <li><Box className="cm-feat-svg" aria-hidden="true" /><span>Без мінімальної партії для повторних замовлень</span></li>
+              <li><RefreshCw className="cm-feat-svg" aria-hidden="true" /><span>Повторні замовлення без обмежень</span></li>
               <li><Box className="cm-feat-svg" aria-hidden="true" /><span>Замовлення тестового зразка{' '}<WholesaleSampleDetails /></span></li>
               <li><Factory className="cm-feat-svg" aria-hidden="true" /><span>Прямі поставки від виробника</span></li>
             </ul>
