@@ -1,0 +1,55 @@
+.wholesale-sample-link {
+  display: inline;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #5ce4ab;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.wholesale-sample-link:focus-visible {
+  outline: 2px solid #5ce4ab;
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Scope scrolling to this instance of the existing SimpleModal. */
+.wholesale-sample-modal > [role="dialog"] { padding-top: 24px; }
+.wholesale-sample-modal > [role="dialog"] > div {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100dvh - 24px);
+  overflow: hidden;
+}
+.wholesale-sample-modal > [role="dialog"] > div > div:first-child { flex-shrink: 0; }
+.wholesale-sample-modal > [role="dialog"] > div > div:last-child {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.wholesale-sample-content { color: #4b5563; font-size: 14px; line-height: 1.6; }
+.wholesale-sample-content > * + * { margin-top: 16px; }
+.wholesale-sample-content h3 { margin: 0 0 10px; color: #111827; font-size: 15px; font-weight: 600; }
+.wholesale-sample-example { margin: 0; padding: 16px; border-radius: 12px; background: #303030; color: #fff; }
+.wholesale-sample-example > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 16px; }
+.wholesale-sample-example > div + div { margin-top: 12px; }
+.wholesale-sample-example dt { min-width: 0; }
+.wholesale-sample-example dd { margin: 0; font-weight: 500; white-space: nowrap; }
+.wholesale-sample-example .wholesale-sample-total { padding-top: 12px; border-top: 1px solid #ffffff26; color: #5ce4ab; font-weight: 500; }
+
+@media (max-width: 900px) {
+  /* Keep the square artwork intact; short screens can scroll naturally. */
+  .wholesale-hero { height: auto; min-height: calc(100svh - 56px); }
+  .wholesale-hero .cm-cover { max-height: none; }
+  .wholesale-hero .cm-cover-img { transform: none; }
+  .wholesale-hero .cm-content { --corporate-mobile-fade: clamp(80px, 18vw, 130px); }
+}
+
+@media (min-width: 768px) {
+  .wholesale-sample-modal > [role="dialog"] { padding: 24px; }
+  .wholesale-sample-modal > [role="dialog"] > div { max-height: calc(100dvh - 48px); }
+  .wholesale-sample-content { font-size: 15px; }
+}
