@@ -1,5 +1,5 @@
 import 'server-only';
-import { isIP } from 'node:net';
+import { readClientIp } from '@/lib/network/client-ip';
 import { getMetaPublicConfig, metaHostAllowed } from './config';
 import type { MetaTrackingContext } from './types';
 import { isMetaTrackingEnabled } from './preference';
@@ -26,12 +26,12 @@ export function readMetaContext(headers: Pick<Headers, 'get'>): MetaTrackingCont
   if (page.origin !== new URL(origin).origin) return null;
   const userAgent = headers.get('user-agent')?.slice(0, 512);
   if (!userAgent) return null;
-  const address = headers.get('x-forwarded-for')?.split(',')[0]?.trim();
+  const address = readClientIp(headers);
   const fbp = cookieValue(headers, '_fbp');
   const fbc = cookieValue(headers, '_fbc');
   return {
     consentId, sourceUrl: page.origin + page.pathname, userAgent,
-    ...(address && isIP(address) ? { ip: address } : {}),
+    ...(address ? { ip: address } : {}),
     ...(fbp && /^fb\.\d\.\d{13}\.\d+$/.test(fbp) ? { fbp } : {}),
     ...(fbc && /^fb\.\d\.\d{13}\.[A-Za-z0-9._-]+$/.test(fbc) ? { fbc } : {}),
   };
