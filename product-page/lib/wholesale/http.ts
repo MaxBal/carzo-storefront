@@ -1,5 +1,5 @@
 import 'server-only';
-import { isIP } from 'node:net';
+import { readClientIp } from '@/lib/network/client-ip';
 import { corporateJson, corporateSameOrigin } from '@/lib/corporate/http';
 import { allowCorporateRequest } from '@/lib/corporate/rate';
 import { getWholesaleService } from './runtime';
@@ -7,8 +7,7 @@ import { WHOLESALE_UNAVAILABLE } from './service';
 
 export async function handleWholesaleRequest(request: Request): Promise<Response> {
   if (!corporateSameOrigin(request)) return corporateJson({ ok: false, message: 'Не вдалося перевірити джерело запиту.' }, 403);
-  const rawIp = (request.headers.get('x-vercel-forwarded-for') || request.headers.get('x-forwarded-for') || '').split(',')[0].trim();
-  const ip = isIP(rawIp) ? rawIp : 'unknown';
+  const ip = readClientIp(request.headers) ?? 'unknown';
   if (!allowCorporateRequest(`wholesale:${ip}`)) return corporateJson({ ok: false, message: 'Забагато спроб. Спробуйте пізніше.' }, 429);
   let body: unknown;
   try {

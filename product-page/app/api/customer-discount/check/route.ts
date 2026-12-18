@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { readClientIp } from '@/lib/network/client-ip';
 import { findCustomerByPhone, normalizeCustomerPhone } from '@/lib/cart/customers';
 
 const WINDOW_MS = 60_000;
@@ -17,7 +18,7 @@ function rateLimited(ip: string) {
 }
 
 export async function POST(request: Request) {
-  const ip = request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'unknown';
+  const ip = readClientIp(request.headers) ?? 'unknown';
   if (rateLimited(ip)) {
     return NextResponse.json({ error: 'Too many requests' }, { status: 429 });
   }

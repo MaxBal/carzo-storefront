@@ -1,6 +1,7 @@
 'use server';
 
 import { headers } from 'next/headers';
+import { readClientIp } from '@/lib/network/client-ip';
 import { getMetaPublicConfig } from '@/lib/meta/config';
 import { readMetaContext } from '@/lib/meta/context';
 import { buildMetaPurchaseDrafts } from '@/lib/meta/purchase';
@@ -92,7 +93,7 @@ function rateLimited(ip: string) {
 
 async function clientIp(): Promise<string> {
   const headerList = await headers();
-  return headerList.get('x-forwarded-for')?.split(',')[0]?.trim() || 'unknown';
+  return readClientIp(headerList) ?? 'unknown';
 }
 
 async function resolveDelivery(delivery: CheckoutInput['delivery']): Promise<ResolvedDelivery> {
