@@ -41,11 +41,15 @@
 .wholesale-sample-example .wholesale-sample-total { padding-top: 12px; border-top: 1px solid #ffffff26; color: #5ce4ab; font-weight: 500; }
 
 @media (max-width: 900px) {
-  /* Keep the square artwork intact; short screens can scroll naturally. */
-  .wholesale-hero { height: auto; min-height: calc(100svh - 56px); }
-  .wholesale-hero .cm-cover { max-height: none; }
+  /* Let the photo extend behind the text while keeping the CTA in view. */
+  .wholesale-hero {
+    height: calc(100svh - 56px);
+    min-height: 0;
+    grid-template-rows: minmax(0, max-content) max-content;
+  }
+  .wholesale-hero .cm-cover { max-height: calc(100vw - 80px); }
   .wholesale-hero .cm-cover-img { transform: none; }
-  .wholesale-hero .cm-content { --corporate-mobile-fade: clamp(80px, 18vw, 130px); }
+  .wholesale-hero .cm-content { --corporate-mobile-fade: clamp(140px, 26svh, 240px); }
 }
 
 @media (min-width: 768px) {
