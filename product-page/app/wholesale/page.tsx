@@ -71,7 +71,7 @@ export default async function WholesalePage() {
               <span className="cm-badge"><span className="cm-badge-dot" aria-hidden="true" />PREMIUM АВТОКЕЙСИ</span>
             </div>
             <h1 id="wholesale-title" className="cm-h1">Гуртова співпраця</h1>
-            <p className="corporate-description">Гуртові ціни при першому замовленні від 5 одиниць.</p>
+            <p className="corporate-description">Гуртові ціни від 5 одиниць.</p>
             <ul className="cm-features">
               <li><RefreshCw className="cm-feat-svg" aria-hidden="true" /><span>Повторні замовлення без обмежень</span></li>
               <li><Box className="cm-feat-svg" aria-hidden="true" /><span>Замовлення зразка{' '}<WholesaleSampleDetails /></span></li>
