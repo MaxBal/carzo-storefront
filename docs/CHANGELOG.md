@@ -17,6 +17,8 @@
 - **Пакет постоянного контекста:** обновлён AGENTS, добавлены PROJECT_CONTEXT,
   ARCHITECTURE, DECISIONS, CURRENT_STATE, CHANGELOG, ROADMAP. Изменения только docs;
   подготовка PR не означает production release.
+  Перед слиянием PR #67 сравнён прежний AGENTS: явно восстановлены защита архивов
+  и CRM-выгрузок, рабочий ритм, CSS isolation и правила permanent checkout/веток.
 
 ## 2026-12-18
 

@@ -42,8 +42,14 @@ Lucide. Основной runtime серверных интеграций — Nod
 Все пути таблицы относительны `product-page/`. Общие `Header`, `Footer`,
 `ModalProvider`, `ProductGallery`, `ConfiguratorInfoButton` и cart context задают
 повторно используемые границы. Корзина открывает checkout напрямую из покупки.
+URL кейса — `/case/design/{size}/{design}/{brand?}`, размеры `s/m/l/xl` в нижнем
+регистре. Brand URL не создаёт самостоятельную canonical страницу: canonical и
+JSON-LD формируются для варианта без логотипа. У накидок собственные metadata.
 Gallery media — discriminated union photo/video; видео кейса вставляется после
 первого фото, тогда как накидка использует собственный порядок из PROJECT_CONTEXT.
+Социальные и messenger URLs централизованы в `lib/links.ts` (`CARZO_LINKS`);
+не размножать эти адреса в компонентах. Legacy `/api/directus-assets/[id]` остаётся
+серверным proxy для Directus assets; его токен нельзя переносить в браузер.
 
 ## Слой данных и совместимость
 
@@ -58,6 +64,11 @@ Directus**, неверное значение вызывает ошибку. Н�
 Новый generic product catalog (`lib/data/products/supabase.ts`) — Supabase-only;
 старые flags выбирают adapters соответствующих legacy областей. Переключение
 CATALOG_STORE не является готовым rollback всех новых product types в Directus.
+
+Исторические `directus:setup`, `directus:validate`, `directus:verify` остаются в
+`package.json`; setup сохраняет snapshots в `directus/snapshots/`. Не запускать их
+как стандартную настройку Supabase. Прежнее ограничение количества коллекций
+Directus/Railway относится к legacy контексту, а не к созданию таблиц в Supabase.
 
 Контент: resolver для точного design/size, design/global текста и placeholder.
 Rich-content шаблон общий, изображения привязаны к дизайну/блоку. Нельзя подставлять
