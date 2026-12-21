@@ -1,0 +1,99 @@
+# CARZO — сводная история изменений
+
+Восстановлено 21 декабря 2026 по first-parent Git history, коду и доступному диалогу.
+Это **не полная** история проекта. Merge фиксирует код; live config/проверки указаны
+отдельно в [CURRENT_STATE](CURRENT_STATE.md). Порядок однотипных UI-итераций намеренно
+сжат; точные diff доступны в соответствующих PR.
+
+## 2026-12-21
+
+- **PR #66, merge `7c10d9c`** — fn/ln/ct/country в CAPI Purchase из существующего order,
+  нормализация UTF-8/NFC и SHA-256, отсутствие raw matching data в browser receipt.
+  40 focused tests, typecheck/lint/build; production deploy Ready в истории задачи.
+- **Диагностика ordinary Telegram, без изменения кода:** один заказ 15:08 не дошёл,
+  следующий 15:18 дошёл по сообщению владельца. DB/notification reads — 200;
+  обнаружено отсутствие durable retry. Конкретная runtime-ошибка не получена из-за
+  Vercel 403. Инцидент не помечен исправленным; ручной пересылки не было.
+- **Пакет постоянного контекста:** обновлён AGENTS, добавлены PROJECT_CONTEXT,
+  ARCHITECTURE, DECISIONS, CURRENT_STATE, CHANGELOG, ROADMAP. Изменения только docs;
+  подготовка PR не означает production release.
+
+## 2026-12-18
+
+- **PR #63 → `49f2416`**, **#64 → `5bd01de`**, **#65 → `db2ba8b`** — IP reader,
+  безопасная family-only диагностика, внешний `.well-known` endpoint, затем
+  исправление реальной потери исходного IPv6 на Cloudflare → Vercel. Source IP
+  проверяется по доверенному peer; существующие per-IP limits используют тот же reader.
+  Внешняя IPv6/IPv4-проверка после #65 — 6/4; фиктивных Purchase не было.
+- Владелец настроил Cloudflare: apex/www proxied, IPv6 compatibility on,
+  Pseudo IPv4 off, Full (strict), hostname-scoped bypass site cache. Это
+  подтверждение сессии, не команда повторить DNS/TLS-настройки в новом диалоге.
+- **PR #52–57** — wholesale hero, sample/repeat-order terms, компактный первый
+  mobile экран, видимый органайзер, плавный нижний gradient, окончательные тексты.
+- **PR #58 → `035d065`, #59 → `310755e`** — wholesale application + кнопка
+  `Відправити дані`, чёрный фон/белый текст. Владелец сообщил об успешной тестовой заявке.
+- **PR #60 → `ad5a2f4`, #61 → `cc59d75`** — B2B mobile keyboard; первый подход оказался
+  недостаточным, затем parity с car-mat drawer. Не возвращать промежуточный вариант.
+- **PR #62 → `8701ee7`** — «Гуртова співпраця» в header/footer и отступ под H1.
+
+## 2026-12-15
+
+- **PR #50 → `359681f`** — corporate hero/form, отдельный intake, private logo Storage,
+  lease/receipt и scheduler, исходно paused. Владелец отдельно разрешил создание
+  ресурсов, затем вручную сохранил Vercel secrets/flag и подтвердил включение.
+- **PR #51 → `1f0c235`** — corporate link в меню/footer, зелёный subtitle.
+  Последняя visible редакция текста сокращена до «Для ваших партнерів або команди.».
+
+## 2026-12-10
+
+- **PR #44 → `4dc3b9d`** — три PDP накидок, shared cart/discounts/logo photos,
+  catalog + CRM SKU wiring. Server-side preview exception устранялся public snapshot
+  без неявного доступа preview к рабочей БД и с disabled checkout.
+- **PR #45 → `75a7b7e`** — собственные sharing metadata, отсутствие sticky buy
+  накидки, видимые зелёные selection borders. Видео-отзывы убраны, статистический
+  marketing block оставлен; mobile gallery без внешних полей.
+- **PR #46 → `e327e12`** — сжатые originals под теми же именами и image version;
+  общий `size.webp` заменён владельцем на `sizeuniversal.webp`.
+- **PR #47 → `b675839`, #48 → `257e3b1`** — производительность: local image derivatives,
+  responsive image path и кеширование публичного контента при сохранении live prices.
+  Конкретные сегодняшние LCP/скорости здесь не измерялись и не обещаются.
+- **PR #49 → `01918a3`** — ссылки на накидки в header/footer; mobile design-change
+  scroll с примерно 20% скрытой верхней части фото.
+
+## 2026-12-08
+
+- **PR #38–43** — последовательные правки конфигуратора: заметные info controls,
+  короткие lowercase labels, graphite → final outline style, двухцветные камеры,
+  затем enlarged/static камеры, logo hint/info icon, graphite circles магнита/щита.
+  Финальная UI-спецификация — PROJECT_CONTEXT; не применять все промежуточные дизайны.
+
+## 2026-12-01 — 2026-12-07
+
+- **PR #31/#35/#36** — rich/gallery video, `/videocase`, уточнения страницы сборки.
+- **PR #32 → `dfe083b`** — Microsoft Clarity tracking.
+- **PR #33 → `5fe767c`** — structured Telegram order copy с payment requisites.
+- **PR #34 → `6b5e368`** — порядок вариантов фиксации.
+- **PR #37 → `777248c`** — case catalog feed Meta.
+
+## 2026-11-19 — 2026-11-28
+
+- **PR #13 → `7192b10`** — verified prelaunch release baseline. Старое описание
+  Tilda/Directus как неизменяемого текущего production не переносить на новые задачи.
+- **PR #14–16** — R2 homepage media, framing, быстрый checkout acknowledgement/feedback.
+- **PR #17 → `3e4fdb3`** — shared commerce foundation для mixed products.
+- **PR #18–24** — homepage proportions, quantity UI и characteristics typography.
+- **PR #25 → `2a4787d`** — checkout interactions и labels 16 px.
+- **PR #26 → `bd6db6c`** — progressive bundle discounts и product hints.
+- **PR #27 → `1c02dfd`** — bundle messaging и warranty headline.
+- **PR #28 → `c762b7e`** — Meta Pixel + durable Purchase outbox.
+- **PR #29 → `192097c`** — tracking без первого cookie-баннера: automatic enabled
+  отдельно от explicit granted; настройки/denied/DNT/GPC сохранены.
+- **PR #30 → `4df98f8`** — уточнение Telegram order heading.
+
+## Ранее
+
+Октябрь–ноябрь: Supabase/RLS/customer import и отказ от customer-only конечной
+архитектуры; атомарный orders RPC и fingerprint; shipping/NP; payment options,
+CRM composition/webhook, отдельные car-mat leads, preview isolation. Детализация:
+[архитектурные ADR](adr/), `SUPABASE_STAGE*` и исторические `docs/agent-work/`.
+Импортированные ранее реальные контакты/секреты не включаются в новый контекст.
