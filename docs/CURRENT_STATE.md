@@ -52,6 +52,72 @@ choice за 290. В коде перечёркнутая базовая цена 
 CRM использует SKU и SKU платных options; CSV с первоначальной выгрузкой нельзя
 восстановить по имени вложения. Не генерировать вместо него собственные IDs.
 
+## Новые логотипы — media и привязки keyCRM (PR #68)
+
+21 декабря 2026 UTC из `drafts/carzo/logo/` подготовлены девять PNG (1672×940).
+WebP 1254×705, quality 90/method 6, без обрезки, загружены в существующий
+`carzo-media/content/products/case/logo/brands/`. Каждый публичный GET вернул 200,
+Content-Type image/webp, байты совпали с подготовленным файлом. Общий объём:
+14 297 668 → 283 786 байт. Исходные PNG и остальные префиксы drafts не изменены.
+
+| Slug / WebP filename | Название для списка | Страна | Размер, байт |
+| --- | --- | --- | --- |
+| `amg.webp` | AMG | 🇩🇪 Германия | 32552 |
+| `acura.webp` | Acura | 🇯🇵 Япония | 29304 |
+| `cadillac.webp` | Cadillac | 🇺🇸 США | 37990 |
+| `chevrolet.webp` | Chevrolet | 🇺🇸 США | 30712 |
+| `citroen.webp` | Citroën | 🇫🇷 Франция | 30840 |
+| `infiniti.webp` | Infiniti | 🇯🇵 Япония | 30724 |
+| `li-auto.webp` | Li Auto | 🇨🇳 Китай | 29772 |
+| `opel.webp` | Opel | 🇩🇪 Германия | 31696 |
+| `zeekr.webp` | Zeekr | 🇨🇳 Китай | 30196 |
+
+Полный публичный prefix: `https://media.carzo.com.ua/content/products/case/logo/brands/`.
+Исправления относятся к названиям файлов/меток (`Infinity` → `Infiniti`, `Li` →
+`Li Auto`, `Citroen` → `Citroën`); изображённые надписи визуально проверены,
+перерисовка не выполнялась.
+
+Владелец предоставил CSV `KBoR27iDM9veLzJFOTSMlpJvtgdUlFf7.csv`: проверены
+восемь дополнительных артикулов с ценой 290 ₴. Девятый — Acura, `ST-ACURA`, 290 ₴ —
+подтверждён скриншотом владельца (product ID 308, variation ID 423). Исходная выгрузка
+не изменялась.
+
+| Slug | keyCRM SKU (регистр значим) |
+| --- | --- |
+| `amg` | `AMG-ST` |
+| `acura` | `ST-ACURA` |
+| `cadillac` | `ST-CADILLAC` |
+| `chevrolet` | `ST-CHEVROLET` |
+| `citroen` | `ST-CITROEN` |
+| `infiniti` | `ST-Infiniti` |
+| `li-auto` | `ST-LI` |
+| `opel` | `ST-OPEL` |
+| `zeekr` | `ST-ZEEKR` |
+
+Все девять марок имеют подтверждённые SKU. Остальные позиции CSV без новых
+фотографий (GMC, BYD и другие) не добавляются в рамках этой задачи.
+
+PR #68 добавляет девять SKU в `lib/keycrm/sku.ts`, публичный безопасный preview
+накидок и воспроизводимую операцию
+[`new-brand-logos-2026-12-21.sql`](../supabase/operations/new-brand-logos-2026-12-21.sql).
+Это additive DML: девять brands и 27 choices трёх дизайнов публикуются одной
+транзакцией. Повторный запуск не создаёт дублей; несовпадающие существующие значения
+прерывают транзакцию. Существующие марки/цены/артикулы не заменяются.
+
+Порядок выпуска: сначала deploy CRM mapping, затем операция каталога. Нельзя
+включать published brands заранее: legacy cases требуют `badgeSku`, а
+`protectorOffer` проверяет наличие соответствующих published choices для всех brands.
+Публичный каталог кешируется около 60 секунд, checkout читает актуальные данные.
+После активации ожидаются 34 платные марки + `none`, по 34 logo choices на дизайн.
+Статус публикации/production-проверки фиксируется в [PR #68](https://github.com/MaxBal/carzo-storefront/pull/68).
+
+Проверено локально: 43 focused tests (SKU, case CRM payload, protector quote/payload
+для всех брендов и трёх дизайнов, повторяемость операции, неизменность старых brands,
+безопасный Preview, mixed commerce). Typecheck, lint и build прошли; lint содержит
+существующие предупреждения об `<img>`. Тест каталога ограничен префиксом миграций
+до commerce foundation: более поздние B2B/Meta миграции требуют platform schemas,
+которых нет в plain PGlite. Реальные заказы и сообщения не отправлялись.
+
 ## Read-only срез production: scheduler
 
 Запросил только `jobname`, `schedule`, `active` — без команд Cron, Vault и secrets.

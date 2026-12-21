@@ -34,7 +34,7 @@ describe('keyCRM SKU mapping', () => {
     assert.equal(paidFixationSku('wall', 'M'), null);
   });
 
-  it('maps all 25 site brands to badge SKUs incl. non-formula slugs', () => {
+  it('preserves existing badge SKUs incl. non-formula slugs', () => {
     assert.equal(badgeSku('audi'), 'AUDI-ST');
     assert.equal(badgeSku('bmw-m'), 'BMWM-ST');
     assert.equal(badgeSku('rr'), 'RANGEROVER-ST');
@@ -45,6 +45,18 @@ describe('keyCRM SKU mapping', () => {
     assert.equal(badgeSku('none'), null);
     assert.equal(badgeSku(''), null);
     assert.equal(badgeSku('byd'), null);
+  });
+
+  it('uses exact SKUs confirmed in the new badge CSV and Acura screenshot', () => {
+    assert.equal(badgeSku('amg'), 'AMG-ST');
+    assert.equal(badgeSku('cadillac'), 'ST-CADILLAC');
+    assert.equal(badgeSku('chevrolet'), 'ST-CHEVROLET');
+    assert.equal(badgeSku('citroen'), 'ST-CITROEN');
+    assert.equal(badgeSku('infiniti'), 'ST-Infiniti');
+    assert.equal(badgeSku('li-auto'), 'ST-LI');
+    assert.equal(badgeSku('opel'), 'ST-OPEL');
+    assert.equal(badgeSku('zeekr'), 'ST-ZEEKR');
+    assert.equal(badgeSku('acura'), 'ST-ACURA');
   });
 
   it('maps contact methods to the keyCRM select option labels', () => {

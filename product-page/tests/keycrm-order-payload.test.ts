@@ -121,6 +121,27 @@ describe('keyCRM order payload builder', () => {
     assert.equal(bySku['TOYOTA-ST']?.quantity, 1);
   });
 
+  it('exports the nine verified new badges at 290 without changing their SKU case', () => {
+    const badges = [
+      ['amg', 'AMG', 'AMG-ST'],
+      ['acura', 'Acura', 'ST-ACURA'],
+      ['cadillac', 'Cadillac', 'ST-CADILLAC'],
+      ['chevrolet', 'Chevrolet', 'ST-CHEVROLET'],
+      ['citroen', 'Citroën', 'ST-CITROEN'],
+      ['infiniti', 'Infiniti', 'ST-Infiniti'],
+      ['li-auto', 'Li Auto', 'ST-LI'],
+      ['opel', 'Opel', 'ST-OPEL'],
+      ['zeekr', 'Zeekr', 'ST-ZEEKR'],
+    ];
+    for (const [brandSlug, brandName, sku] of badges) {
+      const payload = buildKeyCrmOrder(input({ lines: [line({ brandSlug, brandName, logoExtra: 290, unitPrice: 2539 })] }), CONFIG);
+      assert.equal(payload.products.length, 2);
+      assert.equal(payload.products.find(item => item.sku === sku)?.price, 290);
+      assert.equal(payload.products.find(item => item.sku === sku)?.quantity, 1);
+      assert.equal(payload.products.reduce((sum, item) => sum + item.price * item.quantity, 0), 2539);
+    }
+  });
+
   it('aggregates paid fixations across different case SKUs of the same size', () => {
     const payload = buildKeyCrmOrder(input({
       lines: [

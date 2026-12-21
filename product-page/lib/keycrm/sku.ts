@@ -1,6 +1,8 @@
 /**
  * keyCRM SKU mapping tables.
- * SKUs verified against the live keyCRM catalog (GET /offers) on 2026-11-06.
+ * Original SKUs verified against keyCRM GET /offers on 2026-11-06.
+ * Eight additional badges verified against the owner-provided CSV on 2026-12-21;
+ * Acura confirmed in the owner-provided keyCRM screenshot on the same date.
  * Unknown combinations resolve to null — the payload builder must fail closed.
  */
 
@@ -63,6 +65,15 @@ const BADGE_SKUS: Record<string, string> = {
   's-line': 'SLINE-ST',
   subaru: 'SUBARU-ST',
   volkswagen: 'VOLKSWAGEN-ST',
+  amg: 'AMG-ST',
+  acura: 'ST-ACURA',
+  cadillac: 'ST-CADILLAC',
+  chevrolet: 'ST-CHEVROLET',
+  citroen: 'ST-CITROEN',
+  infiniti: 'ST-Infiniti',
+  'li-auto': 'ST-LI',
+  opel: 'ST-OPEL',
+  zeekr: 'ST-ZEEKR',
 };
 
 /** Free fixation keys — never separate keyCRM positions. */

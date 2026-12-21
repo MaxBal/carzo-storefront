@@ -208,6 +208,78 @@
         "price": 290,
         "logoImage": "https://media.carzo.com.ua/content/products/case/logo/brands/volkswagen.webp",
         "sort": 25
+      },
+      {
+        "id": "amg",
+        "name": "AMG",
+        "flag": "🇩🇪",
+        "price": 290,
+        "logoImage": "https://media.carzo.com.ua/content/products/case/logo/brands/amg.webp",
+        "sort": 26
+      },
+      {
+        "id": "acura",
+        "name": "Acura",
+        "flag": "🇯🇵",
+        "price": 290,
+        "logoImage": "https://media.carzo.com.ua/content/products/case/logo/brands/acura.webp",
+        "sort": 27
+      },
+      {
+        "id": "cadillac",
+        "name": "Cadillac",
+        "flag": "🇺🇸",
+        "price": 290,
+        "logoImage": "https://media.carzo.com.ua/content/products/case/logo/brands/cadillac.webp",
+        "sort": 28
+      },
+      {
+        "id": "chevrolet",
+        "name": "Chevrolet",
+        "flag": "🇺🇸",
+        "price": 290,
+        "logoImage": "https://media.carzo.com.ua/content/products/case/logo/brands/chevrolet.webp",
+        "sort": 29
+      },
+      {
+        "id": "citroen",
+        "name": "Citroën",
+        "flag": "🇫🇷",
+        "price": 290,
+        "logoImage": "https://media.carzo.com.ua/content/products/case/logo/brands/citroen.webp",
+        "sort": 30
+      },
+      {
+        "id": "infiniti",
+        "name": "Infiniti",
+        "flag": "🇯🇵",
+        "price": 290,
+        "logoImage": "https://media.carzo.com.ua/content/products/case/logo/brands/infiniti.webp",
+        "sort": 31
+      },
+      {
+        "id": "li-auto",
+        "name": "Li Auto",
+        "flag": "🇨🇳",
+        "price": 290,
+        "logoImage": "https://media.carzo.com.ua/content/products/case/logo/brands/li-auto.webp",
+        "sort": 32
+      },
+      {
+        "id": "opel",
+        "name": "Opel",
+        "flag": "🇩🇪",
+        "price": 290,
+        "logoImage": "https://media.carzo.com.ua/content/products/case/logo/brands/opel.webp",
+        "sort": 33
+      },
+      {
+        "id": "zeekr",
+        "name": "Zeekr",
+        "flag": "🇨🇳",
+        "price": 290,
+        "logoImage": "https://media.carzo.com.ua/content/products/case/logo/brands/zeekr.webp",
+        "sort": 34
       }
     ],
     "logoSettings": {
