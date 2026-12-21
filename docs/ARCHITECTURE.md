@@ -142,6 +142,21 @@ Conditional validation удаляет неактивные поля до хра�
 Хранение/права и операторские действия: [корпоративный механизм](corporate/README.md),
 [оптовый механизм](wholesale-partner-form.md). Их release-статусы могут быть историческими.
 
+## Каталожные цены keyCRM
+
+Отдельный поток Supabase source edit → private revision trigger → минутный Cron →
+защищённый Next.js price worker → GET/PUT/GET `/offers`. Outbound CRM credentials
+уже находятся в server env; отдельный worker token хранится в Vault, SHA-256 verifier
+в закрытой `keycrm_price_sync_state`. Новых env vars нет. RLS service-only,
+security invoker, owner-only Vault dispatcher. В Preview/local worker запрещён.
+
+Snapshot RPC читает источники одним SQL statement. SKU mapping тот же, что у orders;
+общие SKU с разными ценами отклоняются. CRM offer ID разрешается по exact SKU перед
+PUT; изменяется только retail price. Неподтверждённый 202 не считается успехом.
+Revision/lease и backoff обеспечивают восстановление; раз в 15 минут полная сверка.
+`brands.logo_extra` — canonical для связанных protector logo choices, которые
+обновляются в том же source transaction. [Контракт и операции](keycrm-price-sync.md).
+
 ## Meta Pixel + CAPI
 
 Браузерные события: PageView, ViewContent, AddToCart, InitiateCheckout,
