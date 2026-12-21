@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { it } from 'node:test';
 import { allocateDiscount, buildMetaPurchaseDrafts } from '../lib/meta/purchase';
+import { sendMetaEvent } from '../lib/meta/delivery';
 import { metaContext, metaDestinations, metaOrder } from './fixtures/meta';
 
 it('splits a mixed purchase and quantity discount between owners without sharing other items or free text', () => {
@@ -36,4 +37,86 @@ it('does not invent a destination for unknown product types or send the deposit 
   assert.equal(events[0].custom_data.value, 2880);
   assert.notEqual(events[0].custom_data.value, 200);
   assert.deepEqual(buildMetaPurchaseDrafts(order, metaContext, []), []);
+});
+
+it('normalizes and hashes Ukrainian buyer names and the delivery city without sending free text', () => {
+  const order = metaOrder();
+  order.customerName = '  МАР’ЯНА\u00a0  ПЕТРЕНКО-КОВАЛЬ  ';
+  order.deliveryCityName = '  Івано-Франківськ  ';
+  const events = buildMetaPurchaseDrafts(order, metaContext, metaDestinations);
+  const sha = (value: string) => createHash('sha256').update(value, 'utf8').digest('hex');
+  for (const event of events) {
+    assert.deepEqual(event.user_data.fn, [sha('маряна')]);
+    assert.deepEqual(event.user_data.ln, [sha('петренкоковаль')]);
+    assert.deepEqual(event.user_data.ct, [sha('іванофранківськ')]);
+    assert.deepEqual(event.user_data.country, [sha('ua')]);
+    assert.equal(event.user_data.client_ip_address, metaContext.ip);
+    assert.equal(event.user_data.client_user_agent, metaContext.userAgent);
+    assert.equal(event.user_data.fbp, metaContext.fbp);
+    assert.equal(event.user_data.fbc, metaContext.fbc);
+    assert.deepEqual(event.user_data.ph, [sha('380000000000')]);
+  }
+  const payload = JSON.stringify(events);
+  for (const raw of ['МАР’ЯНА', 'маряна', 'ПЕТРЕНКО-КОВАЛЬ', 'петренкоковаль', 'Івано-Франківськ', 'іванофранківськ', 'PRIVATE']) {
+    assert.equal(payload.includes(raw), false);
+  }
+  assert.equal(order.customerName, '  МАР’ЯНА\u00a0  ПЕТРЕНКО-КОВАЛЬ  ', 'Do not rewrite the order or CRM recipient');
+});
+
+it('matches Meta official UTF-8 test vectors and omits an unprovided surname or city', () => {
+  for (const [name, digest] of [
+    ['Mary', '6915771be1c5aa0c886870b6951b03d7eafc121fea0e80a5ea83beb7c449f4ec'],
+    ['Valéry', '08e1996b5dd49e62a4b4c010d44e4345592a863bb9f8e3976219bac29417149c'],
+    ['정', '8fa8cd9c440be61d0151429310034083132b35975c4bea67fdd74158eb51db14'],
+  ]) {
+    const order = { ...metaOrder(), customerName: name, deliveryCityName: null };
+    const { user_data } = buildMetaPurchaseDrafts(order, metaContext, metaDestinations)[0];
+    assert.deepEqual(user_data.fn, [digest]);
+    for (const key of ['ln', 'ct', 'country', 'em']) assert.equal(key in user_data, false);
+  }
+});
+
+it('keeps canonical Unicode, compound surnames and multiword cities deterministic', () => {
+  const sha = (value: string) => createHash('sha256').update(value, 'utf8').digest('hex');
+  const cases = [
+    { customerName: 'Йосип Петренко'.normalize('NFD'), deliveryCityName: 'Біла Церква', fn: 'йосип', ln: 'петренко', ct: 'білацерква' },
+    { customerName: 'Mary de la Cruz', deliveryCityName: 'New York', fn: 'mary', ln: 'de la cruz', ct: 'newyork' },
+    { customerName: 'Марʼяна Лук’яненко', deliveryCityName: 'Камʼянець-Подільський', fn: 'маряна', ln: 'лукяненко', ct: 'камянецьподільський' },
+  ];
+  for (const value of cases) {
+    const data = buildMetaPurchaseDrafts({ ...metaOrder(), ...value }, metaContext, metaDestinations)[0].user_data;
+    assert.deepEqual(data.fn, [sha(value.fn)]); assert.deepEqual(data.ln, [sha(value.ln)]);
+    assert.deepEqual(data.ct, [sha(value.ct)]);
+  }
+});
+
+it('omits unusable matching text without losing the purchase or existing identifiers', () => {
+  for (const value of ['', '   ', '123', 'Іван 123', '---', '\u0301', '<script>', '😀', 'name@example.test']) {
+    const events = buildMetaPurchaseDrafts({ ...metaOrder(), customerName: value, deliveryCityName: value }, metaContext, metaDestinations);
+    for (const { user_data, custom_data } of events) {
+      for (const key of ['fn', 'ln', 'ct', 'country', 'em']) assert.equal(key in user_data, false);
+      assert.equal(user_data.client_ip_address, metaContext.ip);
+      assert.ok(user_data.ph?.length); assert.equal(custom_data.currency, 'UAH');
+    }
+    assert.equal(events.length, 2);
+  }
+});
+
+it('delivers the enriched payload with a mocked transport and the same Purchase identity and commerce data', async () => {
+  const draft = buildMetaPurchaseDrafts(metaOrder(), metaContext, metaDestinations)[0];
+  const row = { id: 'synthetic', lease_id: 'lease', destination: draft.destination, pixel_id: draft.pixel_id,
+    event_id: 'purchase:synthetic:carzo', attempts: 1,
+    payload: { event_name: 'Purchase', event_id: 'purchase:synthetic:carzo', event_time: 1764000000,
+      action_source: 'website', event_source_url: draft.event_source_url, user_data: draft.user_data, custom_data: draft.custom_data } };
+  let calls = 0;
+  const result = await sendMetaEvent(row, 'SYNTHETIC_TOKEN', async (_url, init) => {
+    calls++;
+    const sent = JSON.parse(String(init?.body)).data[0];
+    assert.deepEqual(sent, row.payload);
+    for (const key of ['fn', 'ln', 'ct'] as const) assert.match(sent.user_data[key]?.[0] ?? '', /^[0-9a-f]{64}$/);
+    assert.deepEqual(sent.custom_data.content_ids, ['case:4-0:l']);
+    assert.equal(sent.custom_data.value, 2880); assert.equal(sent.event_id, row.event_id);
+    return Response.json({ events_received: 1 });
+  });
+  assert.equal(calls, 1); assert.deepEqual(result, { status: 'delivered', code: 'accepted' });
 });

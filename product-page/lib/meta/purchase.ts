@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import type { OrderSnapshot } from '@/lib/data/orders/types';
 import type { MetaDestination, MetaEventDraft, MetaTrackingContext } from './types';
 import { allocateDiscount } from './allocation';
+import { metaCustomerData } from './customer-data';
 export { allocateDiscount } from './allocation';
 
 export function buildMetaPurchaseDrafts(order: OrderSnapshot, context: MetaTrackingContext, destinations: MetaDestination[]): MetaEventDraft[] {
@@ -15,6 +16,7 @@ export function buildMetaPurchaseDrafts(order: OrderSnapshot, context: MetaTrack
   if (net.reduce((sum, amount) => sum + amount, 0) !== order.total) throw new Error('Invalid Meta order total');
   const phone = order.customerPhone.replace(/\D/g, '');
   const userData: MetaEventDraft['user_data'] = {
+    ...metaCustomerData(order),
     client_user_agent: context.userAgent,
     ...(/^380\d{9}$/.test(phone) ? { ph: [createHash('sha256').update(phone).digest('hex')] } : {}),
     ...(context.ip ? { client_ip_address: context.ip } : {}),
