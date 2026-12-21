@@ -36,7 +36,9 @@ it('seeds the confirmed SKUs once, reads authoritative offers, and exports mixed
   try {
     await db.exec('CREATE ROLE anon; CREATE ROLE authenticated; CREATE ROLE service_role BYPASSRLS;');
     const dir = resolve('../supabase/migrations');
-    for (const file of (await readdir(dir)).filter(file => file.endsWith('.sql')).sort()) await db.exec(await readFile(resolve(dir, file), 'utf8'));
+    // Only the catalog's migration prefix is needed; later B2B/Meta migrations
+    // require Supabase platform schemas that a plain PGlite instance does not have.
+    for (const file of (await readdir(dir)).filter(file => file.endsWith('.sql') && file <= '20261119143401_multi_product_commerce_foundation.sql').sort()) await db.exec(await readFile(resolve(dir, file), 'utf8'));
     for (const design of PROTECTOR_DESIGNS) await db.query('insert into designs(slug,label,version) values($1,$2,$3)', [design.slug, design.label, design.version]);
     for (const brand of DEFAULT_CONTENT_SOURCE.brands) await db.query('insert into brands(slug,name,logo_extra) values($1,$2,$3)', [brand.id, brand.name, brand.id === 'none' ? 0 : 290]);
     const before = (await db.query('select * from designs order by slug')).rows;
@@ -45,7 +47,14 @@ it('seeds the confirmed SKUs once, reads authoritative offers, and exports mixed
     assert.deepEqual((await db.query('select * from designs order by slug')).rows, before);
     assert.equal((await db.query('select * from products')).rows.length, 3);
     assert.equal((await db.query('select * from product_variants')).rows.length, 3);
-    const brands = DEFAULT_CONTENT_SOURCE.brands.map(brand => ({ ...brand, price: brand.id === 'none' ? 0 : 290 }));
+    const existingBrands = (await db.query('select * from brands order by slug')).rows;
+    const additionalLogos = await readFile(resolve('../supabase/operations/new-brand-logos-2026-12-21.sql'), 'utf8');
+    await db.exec(additionalLogos); await db.exec(additionalLogos);
+    const storedBrands = (await db.query<{ slug: string; name: string | null; flag: string | null; logo_extra: number; logo_image_url: string | null; sort: number }>('select * from brands order by sort')).rows;
+    assert.equal(storedBrands.length, existingBrands.length + 9);
+    assert.deepEqual((await db.query("select * from brands where slug not in ('amg','acura','cadillac','chevrolet','citroen','infiniti','li-auto','opel','zeekr') order by slug")).rows, existingBrands);
+    assert.equal((await db.query('select * from product_option_choices')).rows.length, (existingBrands.length - 1 + 9) * 3);
+    const brands = storedBrands.map(brand => ({ id: brand.slug, name: brand.name, flag: brand.flag ?? '', price: brand.logo_extra, logoImage: brand.logo_image_url ?? '', sort: brand.sort }));
     process.env.SUPABASE_URL = 'http://127.0.0.1:5455'; process.env.SUPABASE_SECRET_KEY = 'local-only';
     delete process.env.VERCEL; delete process.env.VERCEL_ENV;
     resetSupabaseAdminClientForTests();
@@ -97,6 +106,10 @@ it('seeds the confirmed SKUs once, reads authoritative offers, and exports mixed
         const line = quoteCatalogItem({ ...item, options: { logo: brand.id } }, product);
         assert.equal(line.unitPrice, 1139);
         assert.equal(line.catalogItem!.selectedOptions[0].crmSku, badgeSku(brand.id));
+        const logoPayload = buildKeyCrmOrder({ orderNumber: 'CZ-LOCAL-LOGO-ONLY', customerName: 'Synthetic buyer', customerPhone: '+380000000000', contactMethod: 'phone', deliveryMethod: 'BRANCH', subtotal: 1139, quantityDiscount: 0, loyaltyDiscountAmount: 0, total: 1139,
+          lines: [{ sizeCode: '', designSlug: '', brandSlug: '', brandName: '', fixationKey: '', fixationLabel: '', quantity: 1, unitPrice: line.unitPrice, basePrice: line.basePrice, logoExtra: 0, fixationExtra: 0, catalogItem: line.catalogItem, title: line.title }] }, { sourceId: 1, deliveryServiceId: 1 });
+        assert.equal(logoPayload.products.find(item => item.sku === badgeSku(brand.id))?.price, 290);
+        assert.equal(logoPayload.products.reduce((sum, item) => sum + item.price * item.quantity, 0), 1139);
       }
       const branded = quoteCatalogItem({ ...item, options: { logo: 'bmw' } }, product);
       const mixed = calculateCartTotals([{ unitPrice: 2349, quantity: 1, quantityDiscountEligible: true }, { unitPrice: branded.unitPrice, quantity: 1, quantityDiscountEligible: true }], tiers);

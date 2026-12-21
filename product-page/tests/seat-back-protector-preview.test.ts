@@ -17,7 +17,7 @@ it('renders review data in Preview without credentials or database/network acces
       assert.ok(page); assert.equal(page.previewOnly, true);
       assert.equal(page.offer.price, 849); assert.equal(page.offer.canOrder, false);
       assert.equal(page.offer.productId, ''); assert.equal(page.offer.variantId, '');
-      assert.equal(page.content.brands.filter(brand => brand.id !== 'none').length, 25);
+      assert.equal(page.content.brands.filter(brand => brand.id !== 'none').length, 34);
       assert.ok(page.content.brands.filter(brand => brand.id !== 'none').every(brand => brand.price === 290
         && (!brand.logoImage || brand.logoImage.startsWith('https://media.carzo.com.ua/'))));
     }
