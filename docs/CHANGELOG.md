@@ -7,6 +7,14 @@
 
 ## 2026-12-21
 
+- **Meta matching audit / external_id:** подтверждены две доставленные покупки после
+  PR #66 и семь более старых из последних девяти; 22,22% соответствует 2/9, точное
+  окно Meta неизвестно. Владелец сообщил score 7.4. Добавлен CAPI-only hashed cookie
+  external_id без новых полей/хранилищ; scoped per dataset, действует в существующей
+  privacy-ветке. 27 Meta/network tests и tsc/lint/build прошли; Meta SQL harness
+  ограничен относящимися к нему миграциями. Статус выпуска — PR задачи.
+  Подробности: [аудит](meta-matching-audit-2026-12-21.md).
+
 - **PR #68 — новые logo assets и keyCRM mapping:** девять PNG из `drafts/carzo/logo/`
   подготовлены в WebP 1254×705 quality 90 и загружены в production media prefix
   (суммарно 14.3 MB → 284 KB). Восемь артикулов/цен 290 ₴ подтверждены CSV владельца, Acura — отдельным скриншотом;

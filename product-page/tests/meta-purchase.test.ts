@@ -30,6 +30,31 @@ it('allocates loyalty after quantity savings and keeps the exact saved total wit
   assert.throws(() => buildMetaPurchaseDrafts(order, metaContext, metaDestinations));
 });
 
+it('keeps a consented visitor external ID stable across purchases and scoped to its dataset', () => {
+  const first = buildMetaPurchaseDrafts(metaOrder(), metaContext, metaDestinations);
+  const repeat = buildMetaPurchaseDrafts({ ...metaOrder(), customerName: 'Another recipient', customerPhone: '+380000000002' }, metaContext, metaDestinations);
+  const expected = createHash('sha256').update(`carzo:meta:external:v1:111111111111111:${metaContext.consentId}`).digest('hex');
+  assert.deepEqual(first[0].user_data.external_id, [expected]);
+  assert.deepEqual(repeat[0].user_data.external_id, first[0].user_data.external_id);
+  assert.notDeepEqual(first[0].user_data.external_id, first[1].user_data.external_id, 'Independent datasets must not share an external cookie ID');
+  assert.equal(JSON.stringify(first).includes(metaContext.consentId), false, 'Never send the raw revocation capability');
+  assert.notDeepEqual(first[0].user_data.external_id, first[0].user_data.ph, 'This is a cookie identity, not a renamed phone hash');
+});
+
+it('rotates the external ID with a new marketing session and omits invalid or absent identities', () => {
+  const context = { ...metaContext, consentId: 'abcdef12-3456-4567-89ab-123456789abc' };
+  const get = (consentId: string) => buildMetaPurchaseDrafts(metaOrder(), { ...context, consentId }, metaDestinations)[0];
+  assert.deepEqual(get(context.consentId.toUpperCase()), get(context.consentId), 'UUID spelling does not create another identity');
+  assert.notDeepEqual(get(context.consentId).user_data.external_id, get(metaContext.consentId).user_data.external_id);
+  for (const invalid of ['', 'not-a-uuid', 'name@example.test', '00000000-0000-0000-0000-000000000000']) {
+    const event = get(invalid);
+    assert.equal('external_id' in event.user_data, false);
+    assert.deepEqual(event.custom_data, get(context.consentId).custom_data);
+    assert.equal(event.user_data.fbc, metaContext.fbc);
+    assert.ok(event.user_data.ph?.length);
+  }
+});
+
 it('does not invent a destination for unknown product types or send the deposit as order value', () => {
   const order = metaOrder();
   const events = buildMetaPurchaseDrafts(order, metaContext, [metaDestinations[0]]);
@@ -113,7 +138,7 @@ it('delivers the enriched payload with a mocked transport and the same Purchase 
     calls++;
     const sent = JSON.parse(String(init?.body)).data[0];
     assert.deepEqual(sent, row.payload);
-    for (const key of ['fn', 'ln', 'ct'] as const) assert.match(sent.user_data[key]?.[0] ?? '', /^[0-9a-f]{64}$/);
+    for (const key of ['fn', 'ln', 'ct', 'external_id'] as const) assert.match(sent.user_data[key]?.[0] ?? '', /^[0-9a-f]{64}$/);
     assert.deepEqual(sent.custom_data.content_ids, ['case:4-0:l']);
     assert.equal(sent.custom_data.value, 2880); assert.equal(sent.event_id, row.event_id);
     return Response.json({ events_received: 1 });

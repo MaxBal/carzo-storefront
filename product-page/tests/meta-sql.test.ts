@@ -15,7 +15,9 @@ it('atomically saves order+events, keeps RPC compatibility, rejects public acces
   try {
     await db.exec('CREATE ROLE anon; CREATE ROLE authenticated; CREATE ROLE service_role BYPASSRLS;');
     const dir = resolve(process.cwd(), '../supabase/migrations');
-    for (const file of (await readdir(dir)).filter(file => file.endsWith('.sql')).sort()) await db.exec(await readFile(resolve(dir, file), 'utf8'));
+    // Exercise the complete Meta schema prefix, without unrelated later B2B
+    // migrations that require Supabase Storage/Vault schemas absent in PGlite.
+    for (const file of (await readdir(dir)).filter(file => file.endsWith('.sql') && file <= '20261125185110_meta_recovery_extensions.sql').sort()) await db.exec(await readFile(resolve(dir, file), 'utf8'));
     await db.exec('SET ROLE anon');
     await assert.rejects(db.query('select * from public.meta_event_outbox'));
     await assert.rejects(db.query("select public.claim_meta_events(array['carzo'],10)"));
@@ -42,6 +44,7 @@ it('atomically saves order+events, keeps RPC compatibility, rejects public acces
     const created = await repository.createOrder(order);
     assert.equal(created.created, true); assert.equal(created.metaEvents?.length, 2);
     assert.deepEqual(created.metaEvents?.map(event => event.data.value), [2880, 1920]);
+    assert.equal(JSON.stringify(created.metaEvents).includes('external_id'), false, 'Browser receipts exclude matching data');
     const replay = await repository.createOrder(order);
     assert.equal(replay.created, false); assert.deepEqual(replay.metaEvents, created.metaEvents);
     assert.equal((await db.query<{ count: number }>('select count(*)::int as count from public.meta_event_outbox')).rows[0].count, 2);
@@ -50,8 +53,9 @@ it('atomically saves order+events, keeps RPC compatibility, rejects public acces
     assert.equal((await db.query<{ count: number }>('select count(*)::int as count from public.orders')).rows[0].count, before, 'outbox failure rolls the order transaction back');
     const legacy = await repository.createOrder({ ...order, checkoutAttemptId: '80000000-0000-4000-8000-000000000003', meta: undefined });
     assert.equal(legacy.created, true); assert.equal(legacy.metaEvents, undefined);
-    const claimed = (await db.query<{ id: string; lease_id: string; event_id: string; payload: Record<string, unknown> }>("select * from public.claim_meta_events(array['carzo','partner'],10)")).rows;
+    const claimed = (await db.query<{ id: string; lease_id: string; event_id: string; destination: string; payload: Record<string, unknown> }>("select * from public.claim_meta_events(array['carzo','partner'],10)")).rows;
     assert.equal(claimed.length, 2);
+    for (const event of claimed) assert.deepEqual(event.payload.user_data, drafts.find(draft => draft.destination === event.destination)!.user_data, 'RPC and queue preserve the complete matching payload');
     assert.equal((await db.query("select * from public.claim_meta_events(array['carzo','partner'],10)")).rows.length, 0);
     const first = claimed[0];
     await db.query("update public.meta_event_outbox set locked_until=now()-interval '1 second' where id=$1", [first.id]);

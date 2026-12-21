@@ -158,6 +158,12 @@ Cron вызывает Next.js worker; Supabase Edge Function для этой ц�
 - `ph`, `fn`, `ln`, `ct`, `country` — SHA-256 после нормализации. UA/cookies/IP не хешируются.
   `fn/ln` выводятся из порядка общей строки формы; `ct` — проверенный город; `country=ua`
   допустим для текущей украинской доставки. В браузерную receipt matching data не возвращается.
+- CAPI-only `external_id` — SHA-256 от versioned namespace + pixel ID + lowercase
+  валидного `carzo_marketing_id`. Стабилен для того же cookie и dataset, меняется
+  при новой маркетинговой сессии; не выводится из телефона, loyalty или order ID.
+  Это внешний cookie ID, не customer/account ID. Новых cookies/хранилищ нет.
+  Отказ по-прежнему запрещает enqueue, отзыв отменяет pending payload. В Pixel
+  поле не добавлено; будущее добавление должно использовать тот же формат.
 - **Текущая privacy-модель:** без первоначального баннера устанавливается `enabled`,
   явный выбор включения — `granted`; оба разрешают tracking. Предыдущий `denied`,
   DNT или GPC запрещают его. `enabled` нельзя описывать как явный opt-in. Это описание

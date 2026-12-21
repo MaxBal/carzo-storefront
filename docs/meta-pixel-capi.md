@@ -55,6 +55,16 @@ or send events to the existing production Dataset by itself.
   only event identifiers and commerce data. No form, consent, deduplication or
   historical-event replay changes are required. Normalization follows Meta's
   [customer information parameters](https://developers.facebook.com/docs/marketing-api/conversions-api/parameters/customer-information-parameters/).
+- CAPI Purchase also includes a server-only `external_id`: SHA-256 of
+  `carzo:meta:external:v1:<pixel_id>:<lowercase carzo_marketing_id UUID>`.
+  This is a first-party external cookie ID, not an authenticated customer/account
+  identity. It is stable across orders in that marketing session, scoped per dataset,
+  rotates with a new session, and is omitted for an invalid ID. No new cookie,
+  PII input or storage is introduced. It is not derived from a contact/loyalty phone,
+  order number, IP or device fingerprint. Existing tracking/revocation gates apply.
+  The raw revocation capability and hashed external ID stay out of browser receipts.
+  Pixel does not currently send external_id; a future implementation must use this
+  exact format, consistent with Meta's [External ID documentation](https://developers.facebook.com/documentation/ads-commerce/conversions-api/parameters/external-id).
 - Delivery/cancellation immediately scrubs stored matching data. Scheduled purge
   expires pending data at 24 hours and removes advertising receipts at 30 days.
   Revocation cancels queued events; it cannot recall an already in-flight/accepted
