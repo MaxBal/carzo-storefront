@@ -30,6 +30,11 @@ production migration, отправки или перенос внешних ак
 
 ## P1 — наблюдение после последних релизов
 
+- Контролировать приватную price-sync state: `VERIFIED`, revision/synced_revision,
+  bounded backoff и отсутствующие/дублированные SKU. При конфликтах менять canonical
+  цену Supabase, а не импортировать CSV/править конкурирующую CRM цену.
+  Начальный запуск и release-статус — [runbook](keycrm-price-sync.md) / PR задачи.
+
 - Наблюдать fn/ln/ct/country и новый CAPI external_id на будущих естественных Purchase.
   Аудит 21 декабря: после PR #66 доставлены две покупки, 2 из последних 9; скриншот
   владельца показывает 22,22% и score 7.4. Payload после доставки очищается штатно,

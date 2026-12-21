@@ -1,0 +1,115 @@
+# Supabase → keyCRM: розничные цены
+
+Источник цен — опубликованный каталог Supabase. После установки миграции
+`20261221234932_keycrm_catalog_price_sync.sql` механизм остаётся выключенным
+до проверенного production deployment и начальной сверки. Статус выпуска — PR задачи.
+
+## Что менять в Supabase
+
+| Цена | Источник |
+| --- | --- |
+| Автокейс без доплат | `variants.price`, нужный дизайн и размер |
+| Накидка / другой catalog variant | `product_variants.price`, нужный SKU |
+| Логотип | **`brands.logo_extra`** — один раз для марки |
+| Платная фиксация | `fixation_size_extras.extra`, нужный размер; fallback `fixations.extra` |
+| Другие платные catalog choices с SKU | `product_option_groups.price_extra + product_option_choices.price_extra` |
+
+Для связанных логотипов накидок trigger в той же транзакции обновляет
+`product_option_choices.price_extra`. Это относится только к группам `logo` типа
+`choice`, с нулевой общей доплатой, у товаров `seat-back-protector`, связанных через
+`brand_id`. Остальные группы не переписываются. Не редактировать эти три дубликата
+цены логотипа отдельно. Если общий SKU имеет разные цены в других источниках,
+синхронизация останавливается с `CONFLICTING_PRICE`, а не выбирает произвольную цену.
+
+Синхронизируется текущая розничная `price` в гривнах за единицу. `old_price`
+(зачёркнутая цена), скидки за количество/лояльность и индивидуальные доплаты без
+отдельного SKU не являются базовой ценой каталога CRM. Заказ продолжает передавать
+фактические цены и скидки своим прежним механизмом. Расчётные заявки на коврики
+не имеют опубликованного SKU/фиксированной цены и в этот список не входят.
+
+## Как работает
+
+1. Изменение источников увеличивает приватную revision; запрос покупателя не ждёт CRM.
+2. Cron каждую минуту проверяет dirty revision и вызывает защищённый Next.js worker.
+3. SQL RPC возвращает единый согласованный snapshot. Код использует прежние точные
+   `caseSku` / `badgeSku` / `paidFixationSku`, а новые товары — сохранённые CRM SKU.
+4. Worker читает `GET /offers` по SKU, проверяет полный ответ, уникальность и цены.
+   Нераспознанный/отсутствующий/дублированный SKU блокирует запись.
+5. `PUT /offers` содержит **только `{id, price}`**, где ID заново найден по точному SKU.
+   Отправляются лишь различия. Закупочная цена, остатки, вес, размеры, изображения,
+   товары и существующие заказы этим вызовом не редактируются.
+6. Ответ `202/status:true` означает принятие. Успех фиксируется только после GET,
+   подтвердившего все текущие цены. При задержке — `VERIFY_PENDING` и повторная сверка.
+7. Каждые 15 минут проводится полная сверка, даже если Supabase не менялся.
+   Поэтому ручная правка цены в keyCRM будет заменена ценой Supabase.
+
+Обычно изменение начинает обрабатываться в течение минуты; применение в keyCRM
+может быть асинхронным. Сбой даёт backoff 1–30 минут; следующее чтение сравнивает
+актуальные цены и не требует CSV. Новый edit источника сбрасывает задержку.
+Lease на 3 минуты исключает штатный параллельный запуск; перед PUT проверяется
+revision/lease. Прерванный запуск восстанавливается, запись цены идемпотентна.
+Изменение Supabase во время внешнего PUT оставляет новую revision dirty, затем
+повторная сверка приводит CRM к последнему источнику. Это eventual convergence,
+не распределённая транзакция между Postgres и CRM.
+
+## Защита и запуск
+
+- Route: `POST https://carzo.com.ua/api/keycrm/prices/sync`, только Vercel Production
+  на основном домене; Preview/local не выполняют эту интеграцию.
+- Отдельный случайный bearer хранится в encrypted Vault, verifier — в
+  `keycrm_price_sync_state`. API-ключ keyCRM берётся из уже существующего server env.
+- RLS и отсутствие anon/authenticated grants защищают state/snapshot/RPC. Invoker
+  functions имеют фиксированный search_path. Vault dispatcher доступен только owner.
+- Новых Vercel secrets не требуется. Скрипт initialize генерирует секрет внутри БД,
+  не возвращает его и не включает worker. Не печатать `decrypted_secret`/`token_hash`.
+- Нет вызовов из браузера, Telegram-уведомлений, тестовых заказов или Meta событий.
+
+Порядок установки:
+
+1. Миграция (dormant), затем `supabase/operations/keycrm-price-sync-initialize.sql`
+   и `keycrm-price-sync-scheduler.sql`. При disabled Cron не делает HTTP-запросов.
+2. Выпустить и проверить код Production.
+3. `select public.request_keycrm_price_sync('preview');` — owner-only, CRM GET-only.
+   Проверить результат в `net._http_response` по возвращённому ID: 53 ожидаемых SKU
+   для текущего каталога, различия/ошибки. Сохранить безопасный before/after список цен.
+4. Включить: `update public.keycrm_price_sync_state set enabled=true, next_attempt_at=now() where singleton;`.
+5. Дождаться `last_result.code='VERIFIED'`, проверить revision и повторный no-op запуск.
+
+`preview` не меняет цены и состояние lease; `force` пропускает период ожидания,
+но не enabled gate и не живую lease. `sync` соблюдает расписание/backoff.
+Endpoint не принимает цены, SKU или URL от вызывающей стороны.
+
+## Наблюдение и остановка
+
+Безопасный SQL без секрета:
+
+```sql
+select enabled, revision, synced_revision, last_attempt_at, last_success_at,
+       failures, next_attempt_at, locked_until, last_result
+from public.keycrm_price_sync_state;
+```
+
+Остановить новые запуски:
+
+```sql
+update public.keycrm_price_sync_state set enabled=false where singleton;
+```
+
+Уже принятый CRM PUT может завершиться. Остановка не переписывает исходные цены
+и не меняет работающий checkout. Для отката цен изменить их в Supabase и снова
+включить синхронизацию. Не возвращать CSV как второй конкурирующий источник.
+
+## Проверки
+
+76 keyCRM tests прошли: прежние заказы/loyalty/webhook, новые mapping/конфликты,
+CRM transport/202 verification, preview/no-op/retry/lease, private HTTP endpoint,
+SQL snapshot 53 SKU и атомарное обновление трёх logo choices. Typecheck/lint/build
+прошли; lint содержит существующие `<img>` warnings. Полный общий suite не заявлен.
+Production ACL проверен SELECT: anon/authenticated не читают state/snapshot;
+service_role не может вызвать Vault dispatcher. Security advisor сообщает INFO
+`RLS enabled no policy` для закрытых service-only таблиц — это ожидаемое отсутствие
+публичной политики, а не причина открыть таблицу.
+
+Источники: [официальная схема keyCRM](https://docs.keycrm.app/api.yaml), `GET/PUT /offers`;
+[Supabase pg_net](https://supabase.com/docs/guides/database/extensions/pg_net) и
+[database webhooks](https://supabase.com/docs/guides/database/webhooks).
