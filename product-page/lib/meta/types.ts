@@ -42,7 +42,8 @@ export interface MetaEventDraft {
   destination: string;
   pixel_id: string;
   event_source_url: string;
-  user_data: { ph?: string[]; client_user_agent: string; client_ip_address?: string; fbp?: string; fbc?: string };
+  user_data: { ph?: string[]; fn?: string[]; ln?: string[]; ct?: string[]; country?: string[];
+    client_user_agent: string; client_ip_address?: string; fbp?: string; fbc?: string };
   custom_data: MetaCustomData;
 }
 

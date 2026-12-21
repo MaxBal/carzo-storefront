@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { it } from 'node:test';
 import { metaEnv } from './fixtures/meta';
 
@@ -53,6 +54,11 @@ it('checkout returns the durable receipt before Meta delivery, reuses it on repl
     assert.equal(deliveries, 1);
     assert.equal(state.tasks.length, 2);
     assert.equal(state.writes[0].meta.events[0].event_source_url.includes('?'), false);
+    const sha = (value: string) => createHash('sha256').update(value, 'utf8').digest('hex');
+    const data = state.writes[0].meta.events[0].user_data;
+    assert.deepEqual(data.fn, [sha('synthetic')]); assert.deepEqual(data.ln, [sha('buyer')]);
+    assert.deepEqual(data.ct, [sha('syntheticcity')]); assert.deepEqual(data.country, [sha('ua')]);
+    assert.equal(JSON.stringify(saved.metaEvents).includes('user_data'), false, 'Matching data stays out of browser receipts');
     state.existing = { id: 'synthetic-id', orderNumber: 'CZ-SYNTHETIC', total: 2249, requestFingerprint: state.writes[0].requestFingerprint };
     assert.deepEqual((await createOrder(input)).metaEvents, saved.metaEvents);
     assert.equal(deliveries, 1, 'replay must not enqueue or wake a second Meta delivery');

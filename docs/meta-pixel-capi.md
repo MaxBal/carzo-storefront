@@ -41,8 +41,20 @@ or send events to the existing production Dataset by itself.
   Permanent errors require intervention; no indefinite replay beyond Meta deduplication
   windows. At-least-once transport plus stable IDs is not an exactly-once guarantee.
 - Phone matching uses only the contact phone, normalized and SHA-256 hashed. It never
-  uses the separate loyalty phone. Comments, address, name and personalization are
-  excluded. Real IP/UA/fbp/fbc remain unhashed as required by Meta.
+  uses the separate loyalty phone. Consented Purchase also includes SHA-256 hashes of
+  the order's first name (`fn`), surname (`ln`) and validated delivery city (`ct`).
+  The existing "Ім’я та прізвище" input is interpreted in its displayed order: the
+  first word is the given name, remaining words form the surname; a single name has
+  no invented surname. Names are lowercased, punctuation removed and Unicode NFC
+  UTF-8 preserved (including Ukrainian letters and accents). City spaces are removed
+  too. Empty/unusable values are omitted. A city also supplies hashed `country=ua`,
+  because all supported checkout delivery methods resolve Ukrainian Nova Poshta
+  locations. Revisit this country mapping before adding international delivery.
+  Comments, street/branch addresses, personalization and raw names/cities are excluded.
+  Real IP/UA/fbp/fbc remain unhashed as required by Meta. Browser receipts still carry
+  only event identifiers and commerce data. No form, consent, deduplication or
+  historical-event replay changes are required. Normalization follows Meta's
+  [customer information parameters](https://developers.facebook.com/docs/marketing-api/conversions-api/parameters/customer-information-parameters/).
 - Delivery/cancellation immediately scrubs stored matching data. Scheduled purge
   expires pending data at 24 hours and removes advertising receipts at 30 days.
   Revocation cancels queued events; it cannot recall an already in-flight/accepted
