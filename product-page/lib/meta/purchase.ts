@@ -4,6 +4,7 @@ import type { OrderSnapshot } from '@/lib/data/orders/types';
 import type { MetaDestination, MetaEventDraft, MetaTrackingContext } from './types';
 import { allocateDiscount } from './allocation';
 import { metaCustomerData } from './customer-data';
+import { metaExternalId } from './external-id';
 export { allocateDiscount } from './allocation';
 
 export function buildMetaPurchaseDrafts(order: OrderSnapshot, context: MetaTrackingContext, destinations: MetaDestination[]): MetaEventDraft[] {
@@ -29,8 +30,10 @@ export function buildMetaPurchaseDrafts(order: OrderSnapshot, context: MetaTrack
       const line = lines[index];
       return { id: line.catalogItem?.sku ?? `case:${line.designSlug}:${line.sizeCode?.toLowerCase()}`, quantity: line.quantity, item_price: line.unitPrice };
     });
+    const externalId = metaExternalId(context.consentId, destination.pixelId);
     return [{
-      destination: destination.key, pixel_id: destination.pixelId, event_source_url: context.sourceUrl, user_data: userData,
+      destination: destination.key, pixel_id: destination.pixelId, event_source_url: context.sourceUrl,
+      user_data: { ...userData, ...(externalId ? { external_id: externalId } : {}) },
       custom_data: { currency: 'UAH', value: indices.reduce((sum, index) => sum + net[index], 0), content_type: 'product',
         content_ids: contents.map(item => item.id), contents, num_items: contents.reduce((sum, item) => sum + item.quantity, 0) },
     }];

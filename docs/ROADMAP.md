@@ -30,9 +30,13 @@ production migration, отправки или перенос внешних ак
 
 ## P1 — наблюдение после последних релизов
 
-- Проверить на новых реальных Meta Purchase заполнение fn/ln/ct/country и сохранение
-  phone/IP/fbp/fbc/dedup/catalog IDs. Не генерировать тестовые purchases в живую рекламу.
-  Снижение количества рекомендаций не гарантирует рост score; цель — корректные данные.
+- Наблюдать fn/ln/ct/country и новый CAPI external_id на будущих естественных Purchase.
+  Аудит 21 декабря: после PR #66 доставлены две покупки, 2 из последних 9; скриншот
+  владельца показывает 22,22% и score 7.4. Payload после доставки очищается штатно,
+  агрегатное окно Meta неизвестно. Не переотправлять исторические покупки и не
+  генерировать тестовые purchases в живую рекламу. external_id — cookie ID, не
+  аккаунт/кросс-девайс ID. Поля phone/IP/fbp/fbc/dedup/catalog IDs сохраняются;
+  цель — корректность, будущий score не гарантирован.
 - Проверить META_DESTINATIONS и каталог перед расширением отслеживания новых категорий.
   Case XML feed не обещает coverage накидок/будущих подушек.
 - Обслуживать Cloudflare allowlist при обновлении диапазонов; использовать внешний
@@ -48,8 +52,10 @@ production migration, отправки или перенос внешних ак
   focus/close/footer/vertical scroll. На 320/375/390/430 px проверить hero CTA и видимость товара.
 - При отдельном согласовании выровнять legacy SEO copy corporate/wholesale с visible
   редакцией. В документационной задаче намеренно не менять metadata приложения.
-- Изолировать SQL test harness для Meta от неподготовленных Storage/Vault/Cron schemas
-  или явно подготовить эти platform fixtures. Не переписывать production DDL ради зелёного теста.
+- Meta SQL harness 21 декабря ограничен префиксом миграций до Meta recovery extensions;
+  SQL outbox/replay/lease/scrub и сохранение matching payload проходят в plain PGlite.
+  Новые тесты других подсистем должны явно готовить нужные platform fixtures;
+  не переписывать production DDL ради зелёного теста.
 - Повторять измерения скорости при изменениях media: фиксировать route, viewport,
   сеть/кеш и метрики. При новых originals обновлять версии и local derivatives.
 - Поддерживать актуальные summary docs; исторические отчёты сохранять, не выдавать их
