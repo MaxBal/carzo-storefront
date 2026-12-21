@@ -35,7 +35,7 @@ SELECT: без запуска delivery worker, переотправки стар
 
 ## Что изменено
 
-Purchase CAPI дополнен `user_data.external_id`: хеш существующего первого
+Purchase CAPI дополнен `user_data.external_id`: хеш существующего first-party
 маркетингового cookie `carzo_marketing_id`, с namespace версии и pixel ID.
 Алгоритм и ограничения описаны в [Meta runbook](meta-pixel-capi.md).
 
@@ -70,7 +70,7 @@ Email, дата рождения и пол не собираются текущ�
 не менялся. Typecheck/lint/build прошли; lint содержит существующие `<img>` warnings.
 Сеть Meta в тестах заменена локальным transport stub, реальная аналитика не затронута.
 
-Статус merge/deployment указывается в PR задачи. После выпуска нужны **естественные
+Статус merge/deployment: [PR #69](https://github.com/MaxBal/carzo-storefront/pull/69). После выпуска нужны **естественные
 новые покупки и пересчёт Meta**, а не нажатие «Начать» или replay старых событий.
 Будущая оценка не гарантируется. Не изменять retention и не хранить PII/payload
 дольше ради доказательства балла. Если показатели останутся низкими после новых

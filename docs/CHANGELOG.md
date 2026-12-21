@@ -12,7 +12,7 @@
   окно Meta неизвестно. Владелец сообщил score 7.4. Добавлен CAPI-only hashed cookie
   external_id без новых полей/хранилищ; scoped per dataset, действует в существующей
   privacy-ветке. 27 Meta/network tests и tsc/lint/build прошли; Meta SQL harness
-  ограничен относящимися к нему миграциями. Статус выпуска — PR задачи.
+  ограничен относящимися к нему миграциями. Статус выпуска — [PR #69](https://github.com/MaxBal/carzo-storefront/pull/69).
   Подробности: [аудит](meta-matching-audit-2026-12-21.md).
 
 - **PR #68 — новые logo assets и keyCRM mapping:** девять PNG из `drafts/carzo/logo/`
