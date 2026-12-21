@@ -7,6 +7,11 @@
 
 ## 2026-12-21
 
+- **Новые logo assets, активация ожидает SKU:** девять PNG из `drafts/carzo/logo/`
+  конвертированы в WebP 1254×705 quality 90 и загружены в production media prefix.
+  Публичные ссылки проверены; имена и страны подготовлены. Brands, CRM mapping и
+  селекты пока не менялись: ожидаются реальные SKU от владельца. Детали — CURRENT_STATE.
+
 - **PR #66, merge `7c10d9c`** — fn/ln/ct/country в CAPI Purchase из существующего order,
   нормализация UTF-8/NFC и SHA-256, отсутствие raw matching data в browser receipt.
   40 focused tests, typecheck/lint/build; production deploy Ready в истории задачи.

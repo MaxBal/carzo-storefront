@@ -52,6 +52,41 @@ choice за 290. В коде перечёркнутая базовая цена 
 CRM использует SKU и SKU платных options; CSV с первоначальной выгрузкой нельзя
 восстановить по имени вложения. Не генерировать вместо него собственные IDs.
 
+## Подготовленные новые логотипы — активация ожидает CRM SKU
+
+21 декабря 2026 UTC из `drafts/carzo/logo/` подготовлены девять PNG (1672×940).
+WebP 1254×705, quality 90/method 6, без обрезки, загружены в существующий
+`carzo-media/content/products/case/logo/brands/`. Каждый публичный GET вернул 200,
+Content-Type image/webp, байты совпали с подготовленным файлом. Общий объём:
+14 297 668 → 283 786 байт. Исходные PNG и остальные префиксы drafts не изменены.
+
+| Slug / WebP filename | Название для списка | Страна | Размер, байт |
+| --- | --- | --- | --- |
+| `amg.webp` | AMG | 🇩🇪 Германия | 32552 |
+| `acura.webp` | Acura | 🇯🇵 Япония | 29304 |
+| `cadillac.webp` | Cadillac | 🇺🇸 США | 37990 |
+| `chevrolet.webp` | Chevrolet | 🇺🇸 США | 30712 |
+| `citroen.webp` | Citroën | 🇫🇷 Франция | 30840 |
+| `infiniti.webp` | Infiniti | 🇯🇵 Япония | 30724 |
+| `li-auto.webp` | Li Auto | 🇨🇳 Китай | 29772 |
+| `opel.webp` | Opel | 🇩🇪 Германия | 31696 |
+| `zeekr.webp` | Zeekr | 🇨🇳 Китай | 30196 |
+
+Полный публичный prefix: `https://media.carzo.com.ua/content/products/case/logo/brands/`.
+Исправления относятся к названиям файлов/меток (`Infinity` → `Infiniti`, `Li` →
+`Li Auto`, `Citroen` → `Citroën`); изображённые надписи визуально проверены,
+перерисовка не выполнялась.
+
+**Не опубликовано в селектах.** У владельца запрошены реальные SKU девяти позиций
+keyCRM. Не создавать предполагаемые артикулы и не включать неполную конфигурацию:
+legacy cases требуют `badgeSku`, а `protectorOffer` требует соответствующих
+published logo choices с crmSku для всех published brands. После получения SKU
+обновить mapping, brands и choices трёх дизайнов накидки согласованно, проверить
+quote/CRM payload локально без создания реальных заказов. Текущие цены существующих
+логотипов — 290 ₴; подготовленные новые опции предполагают тот же тариф.
+Сначала выпустить проверенный CRM mapping, затем атомарно опубликовать brands и
+связанные catalog choices; не включать новые published brands до готовности кода.
+
 ## Read-only срез production: scheduler
 
 Запросил только `jobname`, `schedule`, `active` — без команд Cron, Vault и secrets.
