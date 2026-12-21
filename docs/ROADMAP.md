@@ -33,7 +33,7 @@ production migration, отправки или перенос внешних ак
 - Контролировать приватную price-sync state: `VERIFIED`, revision/synced_revision,
   bounded backoff и отсутствующие/дублированные SKU. При конфликтах менять canonical
   цену Supabase, а не импортировать CSV/править конкурирующую CRM цену.
-  Начальный запуск и release-статус — [runbook](keycrm-price-sync.md) / PR задачи.
+  Начальный запуск и release-статус — [runbook](keycrm-price-sync.md) / [PR #70](https://github.com/MaxBal/carzo-storefront/pull/70).
 
 - Наблюдать fn/ln/ct/country и новый CAPI external_id на будущих естественных Purchase.
   Аудит 21 декабря: после PR #66 доставлены две покупки, 2 из последних 9; скриншот

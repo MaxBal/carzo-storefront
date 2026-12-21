@@ -2,7 +2,7 @@
 
 Источник цен — опубликованный каталог Supabase. После установки миграции
 `20261221234932_keycrm_catalog_price_sync.sql` механизм остаётся выключенным
-до проверенного production deployment и начальной сверки. Статус выпуска — PR задачи.
+до проверенного production deployment и начальной сверки. Статус выпуска — [PR #70](https://github.com/MaxBal/carzo-storefront/pull/70).
 
 ## Что менять в Supabase
 
@@ -51,6 +51,11 @@ revision/lease. Прерванный запуск восстанавливает
 Изменение Supabase во время внешнего PUT оставляет новую revision dirty, затем
 повторная сверка приводит CRM к последнему источнику. Это eventual convergence,
 не распределённая транзакция между Postgres и CRM.
+
+Публичные страницы используют 60-секундный кеш каталога. Накидка при расхождении
+кешированной цены логотипа с live choice перечитывает обе стороны без кеша, затем
+снова проверяет все инварианты. Обычный путь не получает дополнительных запросов;
+постоянная ошибка конфигурации по-прежнему останавливает некорректное предложение.
 
 ## Защита и запуск
 
@@ -101,7 +106,7 @@ update public.keycrm_price_sync_state set enabled=false where singleton;
 
 ## Проверки
 
-76 keyCRM tests прошли: прежние заказы/loyalty/webhook, новые mapping/конфликты,
+80 focused keyCRM/protector tests прошли: прежние заказы/loyalty/webhook, новые mapping/конфликты,
 CRM transport/202 verification, preview/no-op/retry/lease, private HTTP endpoint,
 SQL snapshot 53 SKU и атомарное обновление трёх logo choices. Typecheck/lint/build
 прошли; lint содержит существующие `<img>` warnings. Полный общий suite не заявлен.

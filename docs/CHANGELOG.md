@@ -11,8 +11,8 @@
   минутная обработка и 15-минутная сверка, GET/PUT/GET exact offers, только price по ID.
   Canonical logo price атомарно обновляет связанные protector choices. Подготовлены
   dedicated Vault token и private SQL state (dormant до сверки); миграция применена.
-  76 keyCRM tests и tsc/lint/build прошли. [Runbook](keycrm-price-sync.md);
-  статус включения и CRM-проверки — PR задачи.
+  80 focused keyCRM/protector tests и tsc/lint/build прошли. [Runbook](keycrm-price-sync.md);
+  статус включения и CRM-проверки — [PR #70](https://github.com/MaxBal/carzo-storefront/pull/70).
 
 - **Meta matching audit / external_id:** подтверждены две доставленные покупки после
   PR #66 и семь более старых из последних девяти; 22,22% соответствует 2/9, точное
