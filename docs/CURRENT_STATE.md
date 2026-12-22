@@ -64,9 +64,16 @@ revision=synced_revision=1, failures=0, lease снята. Отдельная п�
 
 Источник цен — Supabase; canonical `brands.logo_extra` обновляет три связанные
 logo choices накидок атомарно. CRM PUT содержит только ID и retail price; GET перед
-и после записи, exact SKU checks, lease/revision/backoff, сверка раз в 15 минут.
-80 focused keyCRM/protector tests, typecheck/lint/build прошли. Новых Vercel env и доступа к аккаунту
-не нужно; capability генерируется в Vault внутри БД. [Как менять цены / runbook](keycrm-price-sync.md).
+и после записи, exact SKU checks, lease/revision/backoff, сверка раз в сутки.
+При исходном выпуске 80 focused keyCRM/protector tests, typecheck/lint/build прошли.
+Новых Vercel env и доступа к аккаунту не нужно; capability генерируется в Vault внутри БД. [Как менять цены / runbook](keycrm-price-sync.md).
+
+22 декабря по уточнению владельца применена миграция
+`20261222001204_keycrm_daily_price_reconciliation.sql`: полный audit — раз в 24 часа,
+dirty revision по-прежнему обрабатывается поминутно. SQL regression прошёл
+(23/25 часов, обе функции, новый edit внутри суток). Production SELECT подтвердил
+суточный интервал, прежние ACL, enabled=true, failures=0 и активный минутный Cron;
+цены и исходный last_success_at этим изменением не затронуты.
 
 ## Read-only срез production: накидки
 

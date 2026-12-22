@@ -165,5 +165,5 @@ Dedicated private worker + Supabase Cron выбраны, чтобы исполь
 server-side API key и не запрашивать доступ к Vercel/не добавлять новый env secret.
 Capability генерируется в Vault, verifier service-only, функции security invoker.
 Source trigger не вызывает CRM внутри checkout/редактирования. Минутная обработка
-изменений и полная 15-минутная сверка восстанавливают временные сбои/ручной CRM drift.
+изменений и полная суточная сверка восстанавливают временные сбои/ручной CRM drift.
 При 202 успех подтверждается GET; CSV не становится вторым источником.

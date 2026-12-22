@@ -18,6 +18,11 @@ failures=0, lease отсутствует. Initial `202` дал `VERIFY_PENDING`;
 Это dated verification, а не фиксация будущих коммерческих цен в документации.
 Реальные заказы, сообщения Telegram и Meta-события для проверки не создавались.
 
+22 декабря применена отдельная миграция
+`20261222001204_keycrm_daily_price_reconciliation.sql`: контрольная сверка выполняется
+раз в 24 часа от последнего успеха, изменения источников обрабатываются поминутно.
+Production SELECT подтвердил обе проверки интервала и сохранение прежних ACL.
+
 ## Что менять в Supabase
 
 | Цена | Источник |
@@ -54,7 +59,7 @@ failures=0, lease отсутствует. Initial `202` дал `VERIFY_PENDING`;
    товары и существующие заказы этим вызовом не редактируются.
 6. Ответ `202/status:true` означает принятие. Успех фиксируется только после GET,
    подтвердившего все текущие цены. При задержке — `VERIFY_PENDING` и повторная сверка.
-7. Каждые 15 минут проводится полная сверка, даже если Supabase не менялся.
+7. Раз в сутки проводится полная сверка, даже если Supabase не менялся.
    Поэтому ручная правка цены в keyCRM будет заменена ценой Supabase.
 
 Обычно изменение начинает обрабатываться в течение минуты; применение в keyCRM
@@ -85,7 +90,7 @@ revision/lease. Прерванный запуск восстанавливает
 
 Порядок установки:
 
-1. Миграция (dormant), затем `supabase/operations/keycrm-price-sync-initialize.sql`
+1. Миграции каталога и суточного интервала (dormant), затем `supabase/operations/keycrm-price-sync-initialize.sql`
    и `keycrm-price-sync-scheduler.sql`. При disabled Cron не делает HTTP-запросов.
 2. Выпустить и проверить код Production.
 3. `select public.request_keycrm_price_sync('preview');` — owner-only, CRM GET-only.
@@ -124,6 +129,10 @@ update public.keycrm_price_sync_state set enabled=false where singleton;
 CRM transport/202 verification, preview/no-op/retry/lease, private HTTP endpoint,
 SQL snapshot 53 SKU и атомарное обновление трёх logo choices. Typecheck/lint/build
 прошли; lint содержит существующие `<img>` warnings. Полный общий suite не заявлен.
+Дополнительно после изменения интервала SQL regression прошёл: обе функции
+не запускают audit на 23 часах, запускают после 25 часов; новый edit запускается
+внутри суток. Для этой SQL/docs-правки приложение не менялось, предыдущие
+typecheck/lint/build повторно не запускались.
 Production ACL проверен SELECT: anon/authenticated не читают state/snapshot;
 service_role не может вызвать Vault dispatcher. Security advisor сообщает INFO
 `RLS enabled no policy` для закрытых service-only таблиц — это ожидаемое отсутствие

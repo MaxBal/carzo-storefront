@@ -153,7 +153,7 @@ security invoker, owner-only Vault dispatcher. В Preview/local worker запр�
 Snapshot RPC читает источники одним SQL statement. SKU mapping тот же, что у orders;
 общие SKU с разными ценами отклоняются. CRM offer ID разрешается по exact SKU перед
 PUT; изменяется только retail price. Неподтверждённый 202 не считается успехом.
-Revision/lease и backoff обеспечивают восстановление; раз в 15 минут полная сверка.
+Revision/lease и backoff обеспечивают восстановление; раз в сутки полная сверка.
 `brands.logo_extra` — canonical для связанных protector logo choices, которые
 обновляются в том же source transaction. [Контракт и операции](keycrm-price-sync.md).
 

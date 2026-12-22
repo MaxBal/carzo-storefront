@@ -24,6 +24,8 @@ it('snapshots all 53 current SKUs, propagates shared logo edits, gates access an
     await db.exec(await readFile(resolve('../supabase/operations/new-brand-logos-2026-12-21.sql'), 'utf8'));
     const migration = (await readdir(dir)).find(f => f.endsWith('_keycrm_catalog_price_sync.sql'))!;
     await db.exec(await readFile(resolve(dir,migration),'utf8'));
+    const daily = (await readdir(dir)).find(f => f.endsWith('_keycrm_daily_price_reconciliation.sql'))!;
+    await db.exec(await readFile(resolve(dir,daily),'utf8'));
     const rpc = async (sql: string, args: any[] = []) => (await db.query<{ value: any }>(`select ${sql} as value`,args)).rows[0].value;
     for (const role of ['anon','authenticated']) {
       await db.exec(`set role ${role}`);
@@ -52,8 +54,10 @@ it('snapshots all 53 current SKUs, propagates shared logo edits, gates access an
     assert.equal(await rpc('claim_keycrm_price_sync(false)'),null,'bounded retry delay');
     const second=await rpc('claim_keycrm_price_sync(true)');
     await rpc("finish_keycrm_price_sync($1,$2,true,'{\"code\":\"VERIFIED\"}')",[second.lease_id,snapshot.revision]);
-    assert.equal(await rpc('claim_keycrm_price_sync(false)'),null,'no needless full audit before 15 minutes');
-    await db.exec("update keycrm_price_sync_state set last_success_at=now()-interval '16 minutes'");
+    assert.equal(await rpc('claim_keycrm_price_sync(false)'),null,'no needless full audit before a day');
+    await db.exec("update keycrm_price_sync_state set last_success_at=now()-interval '23 hours'");
+    assert.equal(await rpc('claim_keycrm_price_sync(false)'),null,'23 hours is still inside the daily interval');
+    await db.exec("update keycrm_price_sync_state set last_success_at=now()-interval '25 hours'");
     const audit=await rpc('claim_keycrm_price_sync(false)'); assert.ok(audit);
     await db.exec("update keycrm_price_sync_state set locked_until=now()-interval '1 second'");
     const recovered=await rpc('claim_keycrm_price_sync(true)'); assert.notEqual(recovered.lease_id,audit.lease_id);
@@ -74,5 +78,13 @@ it('snapshots all 53 current SKUs, propagates shared logo edits, gates access an
     assert.equal(await rpc("request_keycrm_price_sync('preview')"),42);
     const call=(await db.query<{url:string;body:unknown}>('select url,body from net.calls')).rows[0];
     assert.equal(call.url,'https://carzo.com.ua/api/keycrm/prices/sync');assert.deepEqual(call.body,{action:'preview'});
+    await db.exec("update keycrm_price_sync_state set enabled=true,lease_id=null,locked_until=null,next_attempt_at=now(),last_success_at=now()-interval '23 hours',synced_revision=revision");
+    assert.equal(await rpc("request_keycrm_price_sync('sync')"),null,'dispatcher also enforces the daily interval');
+    await db.exec("update keycrm_price_sync_state set last_success_at=now()-interval '25 hours'");
+    assert.equal(await rpc("request_keycrm_price_sync('sync')"),42,'daily reconciliation is dispatched when due');
+    await db.exec("update keycrm_price_sync_state set last_success_at=now(),synced_revision=revision");
+    await db.exec("update variants set price=price+1 where key='4-0:M'");
+    assert.equal(await rpc("request_keycrm_price_sync('sync')"),42,'fresh price changes are dispatched immediately within the day');
+    assert.ok(await rpc('claim_keycrm_price_sync(false)'),'daily audit interval does not delay dirty source processing');
   } finally { await db.close(); }
 });
