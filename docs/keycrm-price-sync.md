@@ -4,6 +4,20 @@
 `20261221234932_keycrm_catalog_price_sync.sql` механизм остаётся выключенным
 до проверенного production deployment и начальной сверки. Статус выпуска — [PR #70](https://github.com/MaxBal/carzo-storefront/pull/70).
 
+## Выпуск и начальная проверка
+
+[PR #70](https://github.com/MaxBal/carzo-storefront/pull/70), merge `7a88fd6`,
+Vercel Production success 21 декабря 2026 23:58:46 UTC. Миграция применена,
+private Vault capability настроен, worker **включён**, Cron active каждую минуту.
+
+Из 53 существующих offers у 12 автокейсов были старые цены. После синхронизации
+и повторного GET все 53 совпадают с Supabase. Последний подтверждённый запуск
+22 декабря **00:01:11 UTC**: `VERIFIED`, changed=0, revision=synced_revision=1,
+failures=0, lease отсутствует. Initial `202` дал `VERIFY_PENDING`; успех был отмечен
+только после фактического применения. Повторный запуск не повторял PUT.
+Это dated verification, а не фиксация будущих коммерческих цен в документации.
+Реальные заказы, сообщения Telegram и Meta-события для проверки не создавались.
+
 ## Что менять в Supabase
 
 | Цена | Источник |

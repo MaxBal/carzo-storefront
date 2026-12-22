@@ -5,6 +5,14 @@
 отдельно в [CURRENT_STATE](CURRENT_STATE.md). Порядок однотипных UI-итераций намеренно
 сжат; точные diff доступны в соответствующих PR.
 
+## 2026-12-22
+
+- **PR #70 выпущен и активирован**, merge `7a88fd6`, production success 21 декабря
+  23:58:46 UTC. GET-only preview нашёл 53 offers и 12 старых цен автокейсов; цены
+  синхронизированы. На 00:01:11 UTC: VERIFIED / total 53 / changed 0, revision
+  synced, failures=0. Cron active, latest execution succeeded; повторный запуск
+  не менял цены. Никаких новых Vercel env/заказов/сообщений/Meta событий.
+
 ## 2026-12-21
 
 - **Supabase → keyCRM retail prices:** отдельный price worker, source revision/lease,
