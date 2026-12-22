@@ -52,9 +52,15 @@ Pixel пока не отправляет external_id; при будущей ре
 
 Реализован отдельный защищённый worker и SQL state/dirty triggers. Начальный
 production snapshot даёт **53 уникальных SKU** (15 базовых + 38 доплат), конфликтов
-цен нет. Миграция `20261221234932_keycrm_catalog_price_sync.sql` применена dormant;
-Vault capability и Cron подготовлены, `enabled=false` до проверки API и выпуска кода.
-Статус активации/сверки с CRM фиксируется в [PR #70](https://github.com/MaxBal/carzo-storefront/pull/70), не подразумевается этим срезом.
+цен нет. Выпущено [PR #70](https://github.com/MaxBal/carzo-storefront/pull/70), merge
+`7a88fd6`, Vercel Production success 21 декабря 23:58:46 UTC. Миграция
+`20261221234932_keycrm_catalog_price_sync.sql` применена; Vault capability настроен,
+**enabled=true**, Cron active каждую минуту, latest run succeeded.
+
+Начальная GET-only сверка выявила 12 старых case prices; они приведены к Supabase.
+На 22 декабря **00:01:11 UTC**: `VERIFIED`, total=53, changed=0,
+revision=synced_revision=1, failures=0, lease снята. Отдельная последующая GET-only
+сверка также показала ноль различий. Реальные заказы/уведомления не создавались.
 
 Источник цен — Supabase; canonical `brands.logo_extra` обновляет три связанные
 logo choices накидок атомарно. CRM PUT содержит только ID и retail price; GET перед
