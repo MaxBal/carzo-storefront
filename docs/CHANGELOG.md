@@ -5,6 +5,16 @@
 отдельно в [CURRENT_STATE](CURRENT_STATE.md). Порядок однотипных UI-итераций намеренно
 сжат; точные diff доступны в соответствующих PR.
 
+## 2026-12-23
+
+- UTM Meta сохраняются при переходе, при оформлении атомарно записываются вместе
+  с заказом и передаются в native marketing fields keyCRM. Дополнительные `utm_id`,
+  `ad_id`, `placement` из существующих шаблонов владельца сохраняются в заметке CRM.
+  Last tagged visit / 30-day cookie, deny/DNT/GPC, неизменность replay; старые
+  заказы не пересылаются. 133 focused tests, typecheck, lint и локальная build
+  с GET-only public fixture прошли.
+  [Контракт](keycrm-utm.md).
+
 ## 2026-12-22
 
 - По уточнению владельца полный keyCRM price audit выполняется **раз в 24 часа**

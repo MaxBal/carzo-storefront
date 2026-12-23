@@ -42,6 +42,7 @@ export interface KeyCrmOrderPayload {
   shipping: KeyCrmShipping;
   products: KeyCrmProductLine[];
   custom_fields?: KeyCrmCustomField[];
+  marketing?: Pick<import('@/lib/marketing/utm').MarketingUtm, typeof import('@/lib/marketing/utm').UTM_KEYS[number]>;
 }
 
 /** One cart line with the price split needed to avoid double-charging add-ons. */
@@ -63,6 +64,7 @@ export interface KeyCrmSourceLine {
 }
 
 export interface KeyCrmOrderInput {
+  marketingUtm?: import('@/lib/marketing/utm').MarketingUtm | null;
   orderNumber: string;
   customerName: string;
   customerPhone: string;

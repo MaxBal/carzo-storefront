@@ -6,6 +6,7 @@ import type {
   OrderSnapshot,
 } from './types';
 import { OrderStoreError } from './types';
+import { normalizeUtm } from '@/lib/marketing/utm';
 
 /**
  * Stage 6 Supabase order writer — atomic RPC only.
@@ -97,7 +98,13 @@ export function createSupabaseOrderRepository(): OrderRepository {
           'WRITE_FAILED',
         );
       }
-      const { data, error } = snapshot.meta?.events.length
+      const marketing = normalizeUtm(snapshot.marketingUtm);
+      const { data, error } = marketing
+        ? await getSupabaseAdminClient().rpc('create_order_with_attribution', {
+          p_order: rpcParams(snapshot), p_marketing: marketing,
+          p_events: snapshot.meta?.events ?? [], p_consent_id: snapshot.meta?.consentId ?? null,
+        })
+        : snapshot.meta?.events.length
         ? await getSupabaseAdminClient().rpc('create_order_with_meta', {
           p_order: rpcParams(snapshot), p_events: snapshot.meta.events, p_consent_id: snapshot.meta.consentId,
         })

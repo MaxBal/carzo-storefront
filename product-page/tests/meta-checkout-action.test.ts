@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { it } from 'node:test';
 import { metaEnv } from './fixtures/meta';
+import { encodeUtmCookie, UTM_COOKIE } from '../lib/marketing/utm';
 
 it('checkout returns the durable receipt before Meta delivery, reuses it on replay and respects denial', { timeout: 5000 }, async () => {
   const Module = require('node:module');
@@ -16,11 +17,12 @@ it('checkout returns the durable receipt before Meta delivery, reuses it on repl
   let denied = false;
   let receiptUnavailable = false;
   let receipt: unknown[] = [];
+  const marketing = { utm_source: 'fb', utm_medium: 'paid_social', utm_campaign: 'synthetic-campaign', utm_term: 'synthetic-group', utm_content: 'synthetic-ad' };
   Module._load = function (request: string, ...args: unknown[]) {
     if (request === 'next/headers') return { headers: () => new Headers({
       origin: 'https://carzo.test', referer: 'https://carzo.test/case/design/m/4-0?private=excluded',
       'user-agent': 'Synthetic browser', 'x-forwarded-for': '192.0.2.1',
-      cookie: `carzo_marketing_v1=${denied ? 'denied' : 'enabled'}; carzo_marketing_id=90000000-0000-4000-8000-000000000001`,
+      cookie: `carzo_marketing_v1=${denied ? 'denied' : 'enabled'}; carzo_marketing_id=90000000-0000-4000-8000-000000000001; ${UTM_COOKIE}=${encodeUtmCookie(marketing)}`,
     }) };
     if (request === '@/lib/meta/delivery') return { deliverMetaEvents: async () => {
       assert.equal(state.writes.length, 1, 'Meta cannot run before the order commit');
@@ -54,6 +56,7 @@ it('checkout returns the durable receipt before Meta delivery, reuses it on repl
     assert.equal(deliveries, 1);
     assert.equal(state.tasks.length, 2);
     assert.equal(state.writes[0].meta.events[0].event_source_url.includes('?'), false);
+    assert.deepEqual(state.writes[0].marketingUtm, marketing, 'checkout persists the original campaign snapshot');
     const sha = (value: string) => createHash('sha256').update(value, 'utf8').digest('hex');
     const data = state.writes[0].meta.events[0].user_data;
     assert.deepEqual(data.fn, [sha('synthetic')]); assert.deepEqual(data.ln, [sha('buyer')]);
@@ -71,9 +74,11 @@ it('checkout returns the durable receipt before Meta delivery, reuses it on repl
     assert.equal((await createOrder(input)).metaEvents, undefined);
     release(); state.telegram.resolve(); state.crm.resolve();
     await Promise.all(state.tasks);
+    assert.deepEqual(state.crmPayload.marketingUtm, marketing, 'the same labels reach the keyCRM builder');
     state.existing = null;
     assert.equal((await createOrder({ ...input, checkoutAttemptId: '44444444-4444-4444-8444-444444444444' })).ok, true);
     assert.equal(state.writes[1].meta, undefined);
+    assert.equal(state.writes[1].marketingUtm, null, 'denied marketing cannot reach storage or CRM');
     assert.equal(deliveries, 1);
   } finally {
     release(); installed.restore(); globalThis.fetch = originalFetch;

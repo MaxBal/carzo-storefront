@@ -16,6 +16,7 @@ import {
   paidFixationSku,
 } from './sku';
 import { catalogConfiguration } from '@/lib/commerce/types';
+import { AD_EXTRA_KEYS, normalizeUtm, UTM_KEYS } from '@/lib/marketing/utm';
 import type {
   KeyCrmOrderConfig,
   KeyCrmOrderInput,
@@ -219,6 +220,10 @@ export function buildKeyCrmOrder(
   const buyerComment = input.customerComment?.trim();
   const managerNote = input.managerNote?.trim();
   const contactLabel = contactMethodLabel(input.contactMethod);
+  const attribution = normalizeUtm(input.marketingUtm);
+  const marketing = attribution && Object.fromEntries(UTM_KEYS.filter(key => attribution[key]).map(key => [key, attribution[key]]));
+  const adDetails = attribution ? AD_EXTRA_KEYS.filter(key => attribution[key]).map(key => `${key}: ${attribution[key]}`) : [];
+  const managerComment = [managerNote, adDetails.length ? `Рекламні параметри:\n${adDetails.join('\n')}` : null].filter(Boolean).join('\n\n');
 
   const payload: KeyCrmOrderPayload = {
     source_id: config.sourceId,
@@ -230,9 +235,10 @@ export function buildKeyCrmOrder(
     },
     shipping: buildShipping(input, config.deliveryServiceId),
     products,
+    ...(marketing && Object.keys(marketing).length ? { marketing } : {}),
     ...(buyerComment ? { buyer_comment: buyerComment } : {}),
-    // Real manager notes only — discount breakdowns go to custom fields.
-    ...(managerNote ? { manager_comment: managerNote } : {}),
+    // Preserve manager notes; extra ad labels have no native marketing API fields.
+    ...(managerComment ? { manager_comment: managerComment } : {}),
     ...(discountAmount > 0 ? { discount_amount: discountAmount } : {}),
   };
 
