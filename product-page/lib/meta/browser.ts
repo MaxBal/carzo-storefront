@@ -4,6 +4,7 @@ import type { CartQuote } from '@/lib/cart/types';
 import type { MetaBrowserEvent, MetaCustomData, MetaDestination, MetaEventName, MetaPublicConfig } from './types';
 import { allocateDiscount } from './allocation';
 import { isMetaTrackingEnabled } from './preference';
+import { encodeUtmCookie, UTM_COOKIE, UTM_MAX_AGE_SECONDS, utmFromSearch } from '@/lib/marketing/utm';
 
 type Fbq = ((...args: unknown[]) => void) & { queue: unknown[][]; loaded: boolean; version: string; push?: Fbq; callMethod?: (...args: unknown[]) => void };
 declare global { interface Window { fbq?: Fbq; _fbq?: Fbq } }
@@ -37,7 +38,7 @@ export function writeMarketingCookie(name: string, value: string) {
 }
 
 export function clearMarketingIdentifiers(clearConsentId = true) {
-  for (const name of [...(clearConsentId ? [CONSENT_ID_COOKIE] : []), '_fbp', '_fbc']) {
+  for (const name of [...(clearConsentId ? [CONSENT_ID_COOKIE] : []), '_fbp', '_fbc', UTM_COOKIE]) {
     document.cookie = `${name}=; Path=/; Max-Age=0; SameSite=Lax; Secure`;
     const parts = location.hostname.split('.');
     for (let index = 0; index < parts.length - 1; index++) {
@@ -63,6 +64,12 @@ export async function revokeQueuedMetaEvents() {
 
 export function captureMetaClick() {
   if (!allowed()) return;
+  // Last tagged visit wins as a whole. Untagged internal navigation preserves it.
+  try {
+    const utm = utmFromSearch(new URL(location.href).search);
+    const encoded = utm && encodeUtmCookie(utm);
+    if (encoded) document.cookie = `${UTM_COOKIE}=${encoded}; Path=/; Max-Age=${UTM_MAX_AGE_SECONDS}; SameSite=Lax; Secure`;
+  } catch { /* Attribution must never prevent navigation or checkout. */ }
   const clickId = new URL(location.href).searchParams.get('fbclid');
   if (clickId && /^[A-Za-z0-9._-]{1,1500}$/.test(clickId)) {
     const current = browserCookie('_fbc');

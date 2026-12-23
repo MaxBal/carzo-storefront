@@ -126,6 +126,13 @@ keyCRM использует стабильные SKU/номера, отдель�
 клиента для лояльности. Конкретный payload и распределение сумм — `lib/keycrm/`,
 не свободный пересчёт по тексту менеджера.
 
+Рекламные метки сохраняются в host-only `carzo_utm_v1` на 30 суток при разрешённом
+маркетинге. Сервер добавляет snapshot к order; новый service-only RPC атомарно
+сохраняет `orders.marketing_utm` вместе с прежним order/items/Meta outbox. Пять
+стандартных полей идут в `marketing` keyCRM; `utm_id`, `ad_id`, `placement` — в
+дополнительный блок manager_comment, сохраняя прежнюю заметку. Replay не меняет
+атрибуцию. [Контракт, privacy и проверки](keycrm-utm.md).
+
 ## B2B
 
 Corporate: prepare/reserve → private signed upload → проверка оригинала → очередь →

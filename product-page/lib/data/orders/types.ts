@@ -84,6 +84,8 @@ export interface OrderSnapshot {
   discountTierKey: string | null;
   /** Human freeform note only. Never loyalty JSON on the Supabase path. */
   managerNote: string | null;
+  /** Validated campaign labels captured before checkout; not part of attempt identity. */
+  marketingUtm?: import('@/lib/marketing/utm').MarketingUtm | null;
   items: OrderItemSnapshot[];
   /** Optional, server-built advertising events. Never sourced from checkout input. */
   meta?: { consentId: string; events: import('@/lib/meta/types').MetaEventDraft[] };

@@ -59,6 +59,20 @@ function input(overrides: Partial<KeyCrmOrderInput> = {}): KeyCrmOrderInput {
 }
 
 describe('keyCRM order payload builder', () => {
+  it('uses native marketing fields without changing money, products or source identity', () => {
+    const baseline = buildKeyCrmOrder(input(), CONFIG);
+    const marketing = { utm_source: 'fb', utm_medium: 'paid_social', utm_campaign: '120001', utm_term: '120002', utm_content: '120003' };
+    const payload = buildKeyCrmOrder(input({ marketingUtm: marketing }), CONFIG);
+    assert.deepEqual(payload, { ...baseline, marketing });
+    assert.equal(buildKeyCrmOrder(input({ marketingUtm: {} }), CONFIG).marketing, undefined);
+  });
+  it('keeps extra ad labels in the CRM note and preserves an existing manager note', () => {
+    const payload=buildKeyCrmOrder(input({managerNote:'Existing note',marketingUtm:{utm_source:'instagram',utm_campaign:'Named campaign',utm_id:'120001',ad_id:'120003',placement:'Instagram_Stories'}}),CONFIG);
+    assert.deepEqual(payload.marketing,{utm_source:'instagram',utm_campaign:'Named campaign'});
+    assert.equal(payload.manager_comment,'Existing note\n\nРекламні параметри:\nutm_id: 120001\nad_id: 120003\nplacement: Instagram_Stories');
+    const extraOnly=buildKeyCrmOrder(input({marketingUtm:{placement:'Facebook_Mobile_Feed'}}),CONFIG);
+    assert.equal(extraOnly.marketing,undefined); assert.match(extraOnly.manager_comment!,/Facebook_Mobile_Feed/);
+  });
   it('sends a plain case as one position with the default composition comment', () => {
     const payload = buildKeyCrmOrder(input(), CONFIG);
     assert.equal(payload.source_id, 6);

@@ -4,6 +4,7 @@ import { headers } from 'next/headers';
 import { readClientIp } from '@/lib/network/client-ip';
 import { getMetaPublicConfig } from '@/lib/meta/config';
 import { readMetaContext } from '@/lib/meta/context';
+import { readMarketingUtm } from '@/lib/marketing/utm-context';
 import { buildMetaPurchaseDrafts } from '@/lib/meta/purchase';
 import { loadMetaBrowserPurchases } from '@/lib/meta/repository';
 import { deliverMetaEvents } from '@/lib/meta/delivery';
@@ -365,7 +366,9 @@ export async function createOrder(input: CheckoutInput): Promise<CheckoutResult>
           quote,
           pricing,
         });
-        const metaContext = orderStore === 'supabase' ? readMetaContext(await headers()) : null;
+        const requestHeaders = await headers();
+        snapshot.marketingUtm = readMarketingUtm(requestHeaders);
+        const metaContext = orderStore === 'supabase' ? readMetaContext(requestHeaders) : null;
         const metaConfig = metaContext ? getMetaPublicConfig() : null;
         if (metaContext && metaConfig) {
           try {
@@ -424,6 +427,7 @@ export async function createOrder(input: CheckoutInput): Promise<CheckoutResult>
               customerPhone: snapshot.customerPhone,
               customerComment: snapshot.customerComment,
               managerNote: snapshot.managerNote,
+              marketingUtm: snapshot.marketingUtm,
               contactMethod: snapshot.contactMethod,
               paymentOptionLabel: paymentOptionLabel(snapshot.paymentOption),
               deliveryMethod: snapshot.deliveryMethod,
